@@ -1,0 +1,600 @@
+/* ---------------------------------------------------------------------------
+   Le socle du site : les polices et les jetons, et rien d'autre.
+
+   Ce fichier est la source unique. scripts/socle.py le recopie dans les quatre
+   pages, a l'interieur de leur balise de style portant l'identifiant « socle ».
+   Il ne faut donc pas modifier ces blocs dans les pages : ils sont ecrases au
+   prochain passage du script. Tout se change ici, puis
+   `python -I scripts/socle.py` repose le socle partout.
+
+   Ce fichier ne doit jamais ecrire une balise de style fermante, meme dans un
+   commentaire : elle couperait la balise de la page qui l'accueille. Le script
+   refuse d'ecrire si le cas se presente.
+
+   Les quatre pages restent autonomes, chacune portant sa copie. C'est
+   necessaire : la page du planning est aussi publiee en Artifact, et un
+   hebergeur statique ne fournit pas d'enveloppe.
+
+   Ce que ces jetons veulent dire et quand les employer : dossier/design-systeme.md
+   Comment reprendre ce socle dans un autre projet : socle/LISEZ-MOI.md
+
+   Deux passages de ce fichier appartiennent a ce planning et se jettent si on
+   le reprend ailleurs : les douze teintes de matiere et les trois mesures de
+   l'agenda. Les deux portent la mention PROPRE A CE PLANNING.
+   --------------------------------------------------------------------------- */
+
+/* Les trois familles sont servies depuis app/polices/ et non depuis Google, pour
+   qu'ouvrir la page n'envoie l'adresse IP de personne a un tiers. Les regles
+   ci-dessous sont celles que Google servait, a l'adresse des fichiers pres, donc
+   la page rend exactement la meme chose. Plages latin et latin-ext seulement.
+   Les licences voyagent avec les fichiers, voir app/polices/LISEZ-MOI.txt. */
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-italique-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-italique-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/spectral-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/spectral-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Coquille d'agenda : un rail de navigation a gauche, la grille a droite, comme
+   dans les agendas que tout le monde connait. Sous 68rem le rail disparait et
+   la page redevient une colonne a onglets. Tout etat est ecrit en mots et porte
+   par une forme en plus d'etre colore, pour que la page reste lisible en noir
+   et blanc, ce que le fichier d'origine ne permet pas. */
+:root {
+  --fond: #f1f4f8;
+  --surface: #ffffff;
+  --surface-creuse: #e7ebf2;
+  --surface-pose: #fbfcfe;
+  --encre: #11161f;
+  --encre-douce: #455063;
+  --encre-tenue: #606b7c;
+  --trait: #d4dae4;
+  --trait-fort: #a9b3c3;
+  --accent: #1f4f8f;
+  --accent-vif: #2a66b8;
+  --accent-doux: #e3ecf9;
+  --retard: #94202f;
+  --retard-fond: #fbeaec;
+  --proche: #74460a;
+  --proche-fond: #fbf2e1;
+  --calme: #1d5742;
+  --calme-fond: #e4f0ea;
+  --maintenant: #c0392b;
+  --ombre: 0 1px 2px rgba(17, 22, 31, .05), 0 6px 16px -10px rgba(17, 22, 31, .22);
+  --ombre-haute: 0 2px 4px rgba(17, 22, 31, .06), 0 18px 40px -16px rgba(17, 22, 31, .3);
+
+  /* PROPRE A CE PLANNING, a jeter si vous reprenez ce socle ailleurs :
+     les douze teintes de matiere et les deux encres qui s'y posent.
+     Douze teintes de matiere. Elles ne portent jamais une information a elles
+     seules : le nom de la matiere est toujours ecrit dedans ou a cote.
+     Elles sont reparties sur quatre niveaux de clarte, repetes trois fois sur
+     la roue, si bien que deux matieres quelconques different soit par la
+     clarte, soit de 120 degres de nuance. La clarte est le canal qui survit a
+     un petit ecran en plein jour ; la nuance est le premier a tomber. */
+  --m0: #555c64;
+  --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+  --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+  --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+  /* l'encre qui se pose sur une teinte pleine, et la direction qui renforce ce
+     contraste au lieu de l'eroder */
+  --sur-teinte: #ffffff;
+  --sous-teinte: #000000;
+
+  --titre: "Spectral", Georgia, "Times New Roman", serif;
+  --corps: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --donnee: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Treize degres d'espacement, de 2 px a 48 px.
+
+     Il y en avait sept, et ils ne suffisaient pas. Mesure faite sur les quatre
+     pages avant de toucher a quoi que ce soit : 231 declarations de marge, de
+     remplissage ou d'ecart, pour 34 valeurs distinctes, dont 193 occurrences
+     hors de l'echelle. La raison saute aux yeux une fois le relevé fait :
+     entre 0 et 16 px, l'echelle n'offrait que 4, 8 et 12 px, alors qu'une
+     interface dense passe son temps dans le fin. Les valeurs les plus
+     employees etaient 4,8 px, 3,2 px, 5,6 px et 7,2 px, c'est-a-dire quatre
+     degres qui n'existaient pas.
+
+     Le pas est de 2 px jusqu'a 16, puis il s'ouvre. Les sept anciens degres
+     sont tous dans la nouvelle echelle, a la meme valeur : --e1 d'hier est le
+     --e2 d'aujourd'hui, --e2 est --e4, --e3 est --e6, --e4 est --e8, --e5 est
+     --e10, --e6 est --e11 et --e7 est --e13. Les 219 usages ont ete renommes
+     d'un coup, sans qu'un seul pixel bouge pour eux.
+
+     Les 229 valeurs ecrites en clair ont rejoint le degre le plus proche.
+     L'ecart moyen est de 0,56 px et le plus grand de 1,6 px. */
+  --e1: .125rem;  /*  2 px */
+  --e2: .25rem;   /*  4 px */
+  --e3: .375rem;  /*  6 px */
+  --e4: .5rem;    /*  8 px */
+  --e5: .625rem;  /* 10 px */
+  --e6: .75rem;   /* 12 px */
+  --e7: .875rem;  /* 14 px */
+  --e8: 1rem;     /* 16 px */
+  --e9: 1.25rem;  /* 20 px */
+  --e10: 1.5rem;  /* 24 px */
+  --e11: 2rem;    /* 32 px */
+  --e12: 2.5rem;  /* 40 px */
+  --e13: 3rem;    /* 48 px */
+  --r1: 4px; --r2: 7px; --r3: 11px;
+  /* Deux formes qui ne sont pas des degres de l'echelle : le cercle parfait des
+     pastilles et la pilule des etiquettes. Elles sont nommees pour qu'on
+     n'ecrive pas 9999px ailleurs en croyant faire pareil. */
+  --r-cercle: 50%; --r-pilule: 999px;
+
+  /* Le rayon de tout ce qui se clique ou se saisit : bouton, champ, groupe de
+     segments, onglet. Il vaut la pilule, comme dans les agendas d'aujourd'hui.
+     Il porte son propre nom plutot que --r-pilule pour qu'on puisse changer la
+     forme des commandes sans toucher aux etiquettes, qui sont des pilules pour
+     une autre raison. Un coin n'a jamais porte d'information : c'est ce qui se
+     reprend d'un autre produit sans rien risquer. */
+  --r-commande: var(--r-pilule);
+  /* PROPRE A CE PLANNING, a jeter aussi : les trois mesures de l'agenda.
+
+     L'echelle est calee sur le creneau le plus court du fichier, un quart
+     d'heure, dont il y a 29. A 3,6 rem l'heure il mesurait 20 px de contenu,
+     moins que la ligne de texte qu'il devait porter, et la case tombait sur sa
+     hauteur minimale ; son intitule passait sous le bord. A 6,5 rem il mesure
+     26 px, soit une ligne pleine a la taille normale, et la hauteur minimale ne
+     sert plus : toutes les cases retrouvent leur duree exacte.
+
+     Ce que les autres durees y gagnent : une case d'une heure passe de 47 a
+     94 px de contenu, donc de son seul intitule a la salle et aux enseignants ;
+     une heure et demie atteint 146 px et montre la modalite avec. La journee de
+     9h a 18h fait 936 px au lieu de 518. C'est un ecran de plus a parcourir, et
+     c'est le prix d'un planning qui se lit sans ouvrir chaque case. */
+  --h-heure: 6.5rem;      /* hauteur d'une heure dans la grille semaine */
+  --axe: 3.4rem;          /* largeur de la colonne des horaires */
+  --rail: 17rem;
+
+  /* Neuf degres de taille, de l'etiquette dense au titre de page.
+
+     Ils remplacent 43 valeurs distinctes, comptees sur les quatre pages pour
+     199 declarations, etalees de 8,5 px a 25,6 px. Quarante-trois valeurs dans
+     un intervalle ou l'oeil en distingue neuf, c'etait la premiere raison pour
+     laquelle les quatre pages ne se ressemblaient pas : chacune reinventait sa
+     taille a chaque regle.
+
+     Le plancher monte de 8,5 px a 11 px. Aucun critere des WCAG n'impose de
+     taille minimale, donc 8,5 px n'etait pas une non-conformite ; c'etait
+     seulement trop petit pour un nom de matiere lu sur un telephone. 11 px
+     plutot que 12 parce que la grille d'agenda est dense et qu'un degre de
+     plus l'aurait fait deborder, ce qui aurait coute au critere 10.4.
+
+     --t4 vaut 16 px et c'est la taille du corps, celle du body. */
+  --t0: .6875rem;  /* 11 px, etiquette dans une case d'agenda, mention serree */
+  --t1: .75rem;    /* 12 px, pastille, legende, note de bas de bloc */
+  --t2: .8125rem;  /* 13 px, texte secondaire */
+  --t3: .875rem;   /* 14 px, texte d'interface, bouton, champ */
+  --t4: 1rem;      /* 16 px, corps de texte */
+  --t5: 1.125rem;  /* 18 px, intertitre, chapeau */
+  --t6: 1.25rem;   /* 20 px, titre de section, h2 */
+  --t7: 1.5rem;    /* 24 px, titre de page, h1 */
+  --t8: 2rem;      /* 32 px, titre des pages de texte */
+
+  /* Le corps du texte imprime. Il se mesure en points parce qu'une feuille de
+     papier n'a pas de pixels. Les quatre pages ne disaient pas la meme chose,
+     10,5 pt pour le planning et 11 pt pour les trois autres, sans raison. */
+  --papier: 10.5pt;
+
+  /* Trois graisses, pour que le meme niveau pese pareil d'une page a l'autre. */
+  --g-corps: 400;
+  --g-appuye: 600;
+  --g-fort: 700;
+
+  /* Trois interlignes. 1.55 au corps, parce qu'entre 1.5 et 1.75 un
+     paragraphe se lit sans que l'oeil saute de ligne. */
+  --i-serre: 1.25;
+  --i-corps: 1.55;
+  --i-large: 1.7;
+
+  /* Le focus. L'audit du 31 octobre a verifie qu'il est visible sur les deux
+     pages d'alors ; ces trois jetons sont ce qui empechera quatre pages de le
+     redefinir chacune de son cote. */
+  --focus: var(--accent-vif);
+  --focus-trait: 2px;
+  --focus-ecart: 2px;
+
+  /* La colonne de lecture. Les trois pages de texte etaient a 42rem ou 44rem,
+     et l'on a d'abord pris 42 parce que c'etait la valeur majoritaire. Mesure
+     faite ensuite sur un vrai paragraphe, en comptant les caracteres ligne par
+     ligne dans Source Sans 3 a 16 px : 91 caracteres, quand une ligne se lit
+     confortablement entre 65 et 75. La valeur majoritaire n'etait donc pas la
+     bonne. 34rem en donne environ 74. */
+  --lecture: 34rem;
+
+  /* La plus petite cible admise, critere 2.5.8 des WCAG 2.2 en niveau AA.
+     Les liens poses dans une phrase en sont exemptes par le critere lui-meme,
+     et ce sont les seuls de la page a passer dessous. */
+  --cible: 24px;
+}
+
+/* Le theme suit l'appareil, et la bascule de la page a le dernier mot : ses
+   deux blocs sont ecrits apres, donc ils l'emportent a specificite egale. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #0f1319;
+    --surface: #171d27;
+    --surface-creuse: #202836;
+    --surface-pose: #1d2531;
+    --encre: #e8ecf3;
+    --encre-douce: #b0bac9;
+    --encre-tenue: #8690a2;
+    --trait: #2b3341;
+    --trait-fort: #434d5d;
+    --accent: #8fb0e2;
+    --accent-vif: #a8c4ef;
+    --accent-doux: #1b2738;
+    --retard: #f0989f;
+    --retard-fond: #311419;
+    --proche: #e3b572;
+    --proche-fond: #2b2113;
+    --calme: #8ccfae;
+    --calme-fond: #14261e;
+    --maintenant: #f2756a;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px -10px rgba(0, 0, 0, .6);
+    --ombre-haute: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 40px -16px rgba(0, 0, 0, .7);
+    --m0: #9ba3ac;
+    --m1: #ba6964;  --m2: #c78752; --m3: #bdac5a; --m4: #acd188;
+    --m5: #458e5e;  --m6: #32a693; --m7: #4eb9d5; --m8: #99cafd;
+    --m9: #6e7cc0;  --m10: #a687cd; --m11: #d797ce; --m12: #feafc9;
+    --sur-teinte: #11161f;
+    --sous-teinte: #ffffff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], :root[data-choix="sombre"] {
+  --fond: #0f1319;
+  --surface: #171d27;
+  --surface-creuse: #202836;
+  --surface-pose: #1d2531;
+  --encre: #e8ecf3;
+  --encre-douce: #b0bac9;
+  --encre-tenue: #8690a2;
+  --trait: #2b3341;
+  --trait-fort: #434d5d;
+  --accent: #8fb0e2;
+  --accent-vif: #a8c4ef;
+  --accent-doux: #1b2738;
+  --retard: #f0989f;
+  --retard-fond: #311419;
+  --proche: #e3b572;
+  --proche-fond: #2b2113;
+  --calme: #8ccfae;
+  --calme-fond: #14261e;
+  --maintenant: #f2756a;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px -10px rgba(0, 0, 0, .6);
+  --ombre-haute: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 40px -16px rgba(0, 0, 0, .7);
+  --m0: #9ba3ac;
+  --m1: #ba6964;  --m2: #c78752; --m3: #bdac5a; --m4: #acd188;
+  --m5: #458e5e;  --m6: #32a693; --m7: #4eb9d5; --m8: #99cafd;
+  --m9: #6e7cc0;  --m10: #a687cd; --m11: #d797ce; --m12: #feafc9;
+  --sur-teinte: #11161f;
+  --sous-teinte: #ffffff;
+  color-scheme: dark;
+}
+:root[data-choix="clair"] {
+  --fond: #f1f4f8;
+  --surface: #ffffff;
+  --surface-creuse: #e7ebf2;
+  --surface-pose: #fbfcfe;
+  --encre: #11161f;
+  --encre-douce: #455063;
+  --encre-tenue: #606b7c;
+  --trait: #d4dae4;
+  --trait-fort: #a9b3c3;
+  --accent: #1f4f8f;
+  --accent-vif: #2a66b8;
+  --accent-doux: #e3ecf9;
+  --retard: #94202f;
+  --retard-fond: #fbeaec;
+  --proche: #74460a;
+  --proche-fond: #fbf2e1;
+  --calme: #1d5742;
+  --calme-fond: #e4f0ea;
+  --maintenant: #c0392b;
+  --ombre: 0 1px 2px rgba(17, 22, 31, .05), 0 6px 16px -10px rgba(17, 22, 31, .22);
+  --ombre-haute: 0 2px 4px rgba(17, 22, 31, .06), 0 18px 40px -16px rgba(17, 22, 31, .3);
+  --m0: #555c64;
+  --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+  --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+  --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+  /* l'encre qui se pose sur une teinte pleine, et la direction qui renforce ce
+     contraste au lieu de l'eroder */
+  --sur-teinte: #ffffff;
+  --sous-teinte: #000000;
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Les quelques recettes qui font exception. Le socle porte des jetons, pas de
+   la mise en page : chaque page garde la sienne. Celles-ci font exception parce
+   qu'une divergence entre les pages y serait un defaut, et qu'elles avaient
+   deja commence a diverger. Le decompte disait « trois » quand il y en avait
+   cinq : c'est le genre de chiffre qu'on n'incremente jamais, donc il n'y en a
+   plus.
+   --------------------------------------------------------------------------- */
+
+/* Masque une information a l'ecran en la laissant lisible a la voix. index.html
+   l'appelait lecteur-seul et aide.html dit-seul, pour exactement les memes huit
+   declarations. Un seul nom, donc, et celui qui dit ce qu'il fait. */
+/* Une touche du clavier. Elle vivait dans index.html, qui etait la seule page a
+   en afficher ; la page d'aide porte maintenant les memes raccourcis, et deux
+   copies d'une meme regle finissent toujours par differer. */
+kbd {
+  font-family: var(--donnee); font-size: var(--t0); font-weight: 600;
+  background: var(--surface-creuse); color: var(--encre);
+  border: 1px solid var(--trait-fort); border-bottom-width: 2px;
+  border-radius: var(--r1); padding: var(--e1) var(--e2); white-space: nowrap;
+}
+.lecteur-seul {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* L'anneau de focus. Il etait a 2px sur trois pages et a 3px sur la quatrieme,
+   avec deux rayons differents. Le critere 10.7 du RGAA demande qu'il soit
+   visible ; il ne dit pas qu'il doit etre le meme partout, mais un anneau qui
+   change d'epaisseur d'une page a l'autre est un defaut de soin.
+
+   Pas de border-radius ici, et c'est une correction. Cette propriete ne dessine
+   pas l'anneau, elle change la forme de l'element lui-meme au moment ou il
+   recoit le focus : mesure dans le navigateur, un segment sans rayon en
+   prenait un de 4 px, et un bouton en pilule retombait de 999 px a 4 px rien
+   qu'en etant atteint au clavier. L'outline suit deja le rayon de l'element
+   dans les navigateurs d'aujourd'hui. */
+:focus-visible {
+  outline: var(--focus-trait) solid var(--focus);
+  outline-offset: var(--focus-ecart);
+}
+
+/* Sans elle, les barres d'outils d'un onglet restent visibles sous l'autre.
+   Le !important est la pour passer devant les display que les composants
+   posent sur eux-memes. */
+[hidden] { display: none !important; }
+
+/* Le lien d'evitement, premier element atteignable au clavier de chaque page,
+   invisible jusqu'a ce qu'il recoive le focus. C'est la cinquieme des six
+   corrections de l'audit du 31 octobre, et il avait quatre formes : avec ou
+   sans bordure, a deux distances du bord. */
+.evite {
+  position: absolute; left: -9999px; top: 0; z-index: 40;
+  background: var(--surface); color: var(--encre);
+  padding: var(--e4) var(--e6);
+  border: 1px solid var(--trait-fort); border-radius: var(--r-commande);
+}
+.evite:focus { left: var(--e6); top: var(--e4); }
+
+/* Le renvoi vers le formulaire de retours. Quatrieme exception, et celle qui
+   illustre le mieux la regle : ce bloc a vecu en trois copies pendant une
+   heure, et les trois avaient deja divergé : filet de 3 px ici, d'un pixel la,
+   deux rayons differents. Une page du site qui demande un retour autrement que
+   les autres n'est pas une variante, c'est un oubli de mise a jour.
+
+   Il est pose sur TOUTES les pages publiees, et non sur le planning seul : on
+   ne sait pas d'avance sur quelle page quelqu'un butera, et c'est justement sur
+   celles qu'on croit finies qu'on n'apprend jamais rien.
+
+   Le filet fait un pixel et porte --trait, pas l'accent. Sur le planning la
+   barre de 3 px veut dire quelque chose (c'est la teinte de la matiere, sur
+   chaque cours et chaque travail), et la reprendre ici pour un bandeau qui ne
+   designe aucune matiere affaiblirait les deux. Ce qui fait voir le bandeau est
+   le fond creux et le bouton plein. Les guides avaient d'ailleurs deja tranche
+   la question pour leurs pannes : « trop peu pour ressembler a un onglet
+   lateral ». */
+.retours-renvoi {
+  margin: var(--e10) 0 0;
+  border: 1px solid var(--trait); border-radius: var(--r1);
+  background: var(--surface-creuse);
+  padding: var(--e8) var(--e9);
+  color: var(--encre);
+}
+/* p + p, et non une marge sur chaque ligne : « .retours-renvoi p » est plus
+   specifique qu'une classe seule, donc une marge posee sur
+   .retours-renvoi-choix serait perdue sans que rien ne le dise. */
+.retours-renvoi p { margin: 0; }
+.retours-renvoi p + p { margin-top: var(--e6); }
+.retours-renvoi-appel { font-size: var(--t4); font-weight: 600; }
+/* Les trois voies. En ligne tant qu'elles tiennent, repliees sinon : sur un
+   telephone en portrait elles passent a la ligne d'elles-memes, et aucune ne
+   descend sous la cible de 24 px du critere 2.5.8 des WCAG 2.2. */
+.retours-renvoi-choix { display: flex; flex-wrap: wrap; gap: var(--e4); }
+.retours-renvoi-choix a {
+  display: inline-flex; align-items: center; min-height: var(--cible);
+  padding: var(--e3) var(--e8);
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  background: var(--surface);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--accent); text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.retours-renvoi-choix a:hover { background: var(--accent); color: var(--sur-teinte); }
+/* Un seul geste est mis en avant, et c'est l'idee : une panne trouve toujours
+   son chemin, une amelioration a besoin qu'on l'invite. */
+.retours-renvoi-choix a.retours-renvoi-fort {
+  background: var(--accent); color: var(--sur-teinte);
+}
+.retours-renvoi-choix a.retours-renvoi-fort:hover {
+  background: var(--accent-vif); border-color: var(--accent-vif);
+}
+.retours-renvoi-note { font-size: var(--t2); color: var(--encre-douce); }
+
+@media print {
+  /* Le reglage de l'ecran ne decide pas de ce qui sort de l'imprimante. Les
+     cinq selecteurs reprennent un a un ceux des deux blocs sombres, choix
+     explicite de la page comme theme suivi de l'appareil : ecrits apres eux et
+     a specificite egale, ils l'emportent. Le deuxieme n'est pas un doublon du
+     premier, c'est celui du bloc prefers-color-scheme, qui pese plus lourd que
+     :root seul. La specification n'oblige pas le navigateur a passer
+     prefers-color-scheme a clair pour une impression, elle l'y encourage
+     seulement : on ne s'appuie pas dessus. */
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-choix="clair"],
+  :root[data-choix="sombre"],
+  :root[data-theme="dark"] {
+    --fond: #ffffff; --surface: #ffffff;
+    --surface-creuse: #ffffff; --surface-pose: #ffffff;
+    --encre: #000000; --encre-douce: #1b1b1b; --encre-tenue: #3a3a3a;
+    --trait: #9a9a9a; --trait-fort: #4a4a4a;
+    --accent: #000000; --accent-vif: #000000; --accent-doux: #ffffff;
+    --retard: #000000; --retard-fond: #ffffff;
+    --proche: #000000; --proche-fond: #ffffff;
+    --calme: #000000; --calme-fond: #ffffff;
+    --maintenant: #000000;
+    --ombre: none; --ombre-haute: none;
+    /* Les douze teintes de matiere reviennent a leur version claire. Celles du
+       theme sombre sont eclaircies pour tenir sur un fond noir : sur du papier
+       blanc elles passeraient en gris pales, et le trait de matiere ne se
+       verrait plus. Elles ne portent jamais une information a elles seules,
+       mais un trait qu'on ne voit pas ne sert a rien non plus. */
+    --m0: #555c64;
+    --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+    --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+    --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+    /* l'encre qui se posait en blanc sur une teinte pleine passe au noir :
+       l'aplat, lui, ne sera pas imprime */
+    --sur-teinte: #000000; --sous-teinte: #000000;
+    color-scheme: light;
+  }
+  /* Un lien pour dire ce qui ne va pas ne sert a rien sur du papier. */
+  .retours-renvoi { display: none; }
+}

@@ -1,0 +1,1525 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//planning PIF-EXFA//scripts/ics.py//FR
+CALSCALE:GREGORIAN
+X-WR-CALNAME:M2 PIF-EXFA : travaux à rendre
+NAME:M2 PIF-EXFA : travaux à rendre
+X-WR-CALDESC:Les travaux à rendre. Ceux dont le fichier ne donne que la se
+ maine occupent la semaine entière\, sur la journée entière\, et leur in
+ titulé dit que le jour n'est pas précisé.
+DESCRIPTION:Les travaux à rendre. Ceux dont le fichier ne donne que la sem
+ aine occupent la semaine entière\, sur la journée entière\, et leur int
+ itulé dit que le jour n'est pas précisé.
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT8H
+X-PUBLISHED-TTL:PT8H
+SOURCE;VALUE=URI:https://jeremyh974.github.io/planning-pif-exfa/travaux.ics
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+LAST-MODIFIED:20261214T000000Z
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:b76af11359ed1885cf3b@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260914
+SUMMARY:M2 Ethique : visionner la conf et lire les docs (voir mail de fin a
+ oût) (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 7 septembre 2026 au 13 septembre 2026\, san
+ s plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail non noté (couleur de police orange\, selon la légende
+  du fichier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit
+  pas.\n\nD'où vient cette ligne : cellule F7 de l'onglet 2026-2027 du fic
+ hier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le d
+ étail et ce qui a changé : https://jeremyh974.github.io/planning-pif-exf
+ a/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:9b1c7840296c989bf203@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260921
+DTEND;VALUE=DATE:20260928
+SUMMARY:M2 Recherche : B0&B1 (à rendre cette semaine\, jour non précisé
+ \, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 21 septembre 2026 au 27 septembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail non noté (couleur de police orange\, selon la légende
+  du fichier).\nMatière : Recherche.\nOù le rendre : le fichier ne le dit
+  pas.\n\nD'où vient cette ligne : cellule F104 de l'onglet 2026-2027 du f
+ ichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le
+  détail et ce qui a changé : https://jeremyh974.github.io/planning-pif-e
+ xfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:37a258654d2d3f278ed1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260922
+DTEND;VALUE=DATE:20260923
+SUMMARY:M2 22 septembre : faire activité Wooclap (A. Battut) Qualité - à
+  faire avant le 29 sept (à rendre\, non noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : mardi 22 septembre 2
+ 026.\nTravail non noté (couleur de police orange\, selon la légende du f
+ ichier).\nMatière : Qualité.\nEnseignant : A. Battut.\nOù le rendre : A
+ ctivité Wooclap.\n\nD'où vient cette ligne : cellule B105 de l'onglet 20
+ 26-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complèt
+ e\, avec le détail et ce qui a changé : https://jeremyh974.github.io/pla
+ nning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:32ce145ba3ea95cbbbc8@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260921
+DTEND;VALUE=DATE:20260928
+SUMMARY:M2 Ethique : A3 + lire documents de cadrage de la matière et du pr
+ ogramme MBER (remplir questionnaire en ligne\, cf. lien dans un de ces doc
+ s)\, 1environ 1h30 (?) (à rendre cette semaine\, jour non précisé\, non
+  noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 21 septembre 2026 au 27 septembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail non noté (couleur de police orange\, selon la légende
+  du fichier).\nMatière : Éthique.\nOù le rendre : Questionnaire en lign
+ e.\nTemps estimé par l'enseignant : 1h30.\n\nD'où vient cette ligne : ce
+ llule F106 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par
+  l'INSPÉ.\nPage complète\, avec le détail et ce qui a changé : https:/
+ /jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:adcf4df3adcb92f3159e@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260928
+DTEND;VALUE=DATE:20261005
+SUMMARY:M2 Recherche : B\, B1\, B0 (HH) (à rendre cette semaine\, jour non
+  précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 28 septembre 2026 au 4 octobre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule F
+ 155 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSP
+ É.\nPage complète\, avec le détail et ce qui a changé : https://jeremy
+ h974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:a3b4d97ab0a309f904ed@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260928
+DTEND;VALUE=DATE:20261005
+SUMMARY:M2 Ethique : A faire A1 et A2 (à rendre cette semaine\, jour non p
+ récisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 28 septembre 2026 au 4 octobre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit pas
+ .\n\nD'où vient cette ligne : cellule D158 de l'onglet 2026-2027 du fichi
+ er EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le dét
+ ail et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:03453d8c75781eb32f52@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20260928
+DTEND;VALUE=DATE:20261005
+SUMMARY:M2 Pédagogie : TD1 H. Hagège (temps estimé 1h dont relecture et
+  appropriation du cours) (à rendre cette semaine\, jour non précisé\, n
+ on noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 28 septembre 2026 au 4 octobre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Pédagogie.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : le fichier ne le dit pas.\nTemps estimé par l'enseignant : 1h.
+ \n\nD'où vient cette ligne : cellule F158 de l'onglet 2026-2027 du fichie
+ r EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le déta
+ il et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:1648b05ced74a2cbca00@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:M2 Pédagogie : TD3 H. Hagège (temps estimé 2h30 dont relecture e
+ t appropriation du cours) (à rendre cette semaine\, jour non précisé\,
+  non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 5 octobre 2026 au 11 octobre 2026\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail non noté (couleur de police orange\, selon la légende du fic
+ hier).\nMatière : Pédagogie.\nEnseignant : Hélène Hagège.\nOù le ren
+ dre : le fichier ne le dit pas.\nTemps estimé par l'enseignant : 2h30.\n
+ \nD'où vient cette ligne : cellule D207 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:b3520ecbea2bc8f8c318@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:M2 Ethique : A4_entraînement MBER séance 2 + suite activité A1 (
+ à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 5 octobre 2026 au 11 octobre 2026\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail non noté (couleur de police orange\, selon la légende du fic
+ hier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule F208 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:cd675ddd097d5e39a0f2@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:M2 Pédagogie : TD2 H. Hagège (temps estimé 1h dont relecture et
+  appropriation du cours) (à rendre cette semaine\, jour non précisé\, n
+ on noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 5 octobre 2026 au 11 octobre 2026\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail non noté (couleur de police orange\, selon la légende du fic
+ hier).\nMatière : Pédagogie.\nEnseignant : Hélène Hagège.\nOù le ren
+ dre : le fichier ne le dit pas.\nTemps estimé par l'enseignant : 1h.\n\nD
+ 'où vient cette ligne : cellule D209 de l'onglet 2026-2027 du fichier EDT
+  PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et
+  ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:ad2ebc30f4f0198c5c5e@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:M2 12 octobre : TD non noté (A. Battut) Qualité (à rendre\, non
+  noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : lundi 12 octobre 202
+ 6.\nTravail non noté (écrit dans l'intitulé).\nMatière : Qualité.\nEn
+ seignant : A. Battut.\nOù le rendre : le fichier ne le dit pas.\nÀ véri
+ fier : La date citée dans l'intitulé (2026-10-12) tombe hors de la semai
+ ne où le travail est inscrit.\nCe travail apparaît deux fois dans votre
+  agenda\, et c'est voulu : le fichier donne deux emplacements qui ne conco
+ rdent pas\, la semaine où il est inscrit et la date écrite dans son inti
+ tulé. L'autre occurrence est la semaine du 5 octobre 2026 au 11 octobre 2
+ 026. Nous ne choisissons pas à la place de l'INSPÉ.\n\nD'où vient cette
+  ligne : cellule H209 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx p
+ artagé par l'INSPÉ.\nPage complète\, avec le détail et ce qui a chang
+ é : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:7661481805a4ec5d8650@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261012
+SUMMARY:M2 12 octobre : TD non noté (A. Battut) Qualité (à rendre cette
+  semaine\, une autre date est citée\, non noté)
+DESCRIPTION:Le fichier inscrit ce travail dans la semaine du 5 octobre 2026
+  au 11 octobre 2026\, et cet événement couvre cette semaine.\nTravail no
+ n noté (écrit dans l'intitulé).\nMatière : Qualité.\nEnseignant : A.
+  Battut.\nOù le rendre : le fichier ne le dit pas.\nÀ vérifier : La dat
+ e citée dans l'intitulé (2026-10-12) tombe hors de la semaine où le tra
+ vail est inscrit.\nCe travail apparaît deux fois dans votre agenda\, et c
+ 'est voulu : le fichier donne deux emplacements qui ne concordent pas\, la
+  semaine où il est inscrit et la date écrite dans son intitulé. L'autre
+  occurrence est le lundi 12 octobre 2026. Nous ne choisissons pas à la pl
+ ace de l'INSPÉ.\n\nD'où vient cette ligne : cellule H209 de l'onglet 202
+ 6-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète
+ \, avec le détail et ce qui a changé : https://jeremyh974.github.io/plan
+ ning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:aabe9eb100aaf504c13e@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261019
+SUMMARY:M2 Ethique : TD à faire suite activité A1 (à rendre cette semain
+ e\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 12 octobre 2026 au 18 octobre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule F261 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:859d9f2c7e550900cc6f@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:M2 Pédagogie : rendu TD2 APC (travail de groupe non noté) à dép
+ oser sur Moodle (R. Partouche et E. Pégourdie). 15 octobre (à rendre\, n
+ on noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : jeudi 15 octobre 202
+ 6.\nTravail non noté (écrit dans l'intitulé).\nMatière : Pédagogie.\n
+ Enseignants : R. Partouche\, E. Pégourdie.\nOù le rendre : Sur Moodle.\n
+ \nD'où vient cette ligne : cellule E262 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:5058fa6cb1727c8eb605@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261026
+SUMMARY:M2 Pédagogie : TD3&4 H. Hagège (temps estimé 4h dont relecture e
+ t appropriation du cours) (à rendre cette semaine\, jour non précisé\,
+  non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 19 octobre 2026 au 25 octobre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Pédagogie.\nEnseignant : Hélène Hagège.\nOù le re
+ ndre : le fichier ne le dit pas.\nTemps estimé par l'enseignant : 4h.\n\n
+ D'où vient cette ligne : cellule C310 de l'onglet 2026-2027 du fichier ED
+ T PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail e
+ t ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:7ccb9117af9d8067c6e5@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261026
+SUMMARY:M2 Ethique : A3 + A4_entrainements de la séance 1 (à rendre cette
+  semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 19 octobre 2026 au 25 octobre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule B311 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:cd4503fe84f113ce21c1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:M2 22 ou 23 octobre : Evaluation présentation en groupe (Pédagogi
+ e\, J. Frauziol) (à rendre\, noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : jeudi 22 octobre 202
+ 6.\nTravail noté (couleur de police rouge\, selon la légende du fichier)
+ .\nMatière : Pédagogie.\nEnseignant : J. Frauziol.\nOù le rendre : le f
+ ichier ne le dit pas.\n\nD'où vient cette ligne : cellule D312 de l'ongle
+ t 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage comp
+ lète\, avec le détail et ce qui a changé : https://jeremyh974.github.io
+ /planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:47066b0935972828427d@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261026
+SUMMARY:M2 Recherche : A1 et A2 (HH) (à rendre cette semaine\, jour non pr
+ écisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 19 octobre 2026 au 25 octobre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le ren
+ dre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule B313
+  de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.
+ \nPage complète\, avec le détail et ce qui a changé : https://jeremyh97
+ 4.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:1c52a2de666d5e99c056@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261019
+DTEND;VALUE=DATE:20261026
+SUMMARY:M2 Recherche : B2 (HH) (à rendre cette semaine\, jour non précis
+ é\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 19 octobre 2026 au 25 octobre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le ren
+ dre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule E313
+  de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.
+ \nPage complète\, avec le détail et ce qui a changé : https://jeremyh97
+ 4.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:9b65b0984d2be730ff82@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261109
+SUMMARY:M2 Ethique : A4_entrainements de la séance 4 (à rendre cette sema
+ ine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 2 novembre 2026 au 8 novembre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule F369 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:33fb713840007f902461@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261109
+SUMMARY:M2 Recherche : B3\, A1 et A2 (HH) (à rendre cette semaine\, jour n
+ on précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 2 novembre 2026 au 8 novembre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le ren
+ dre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule C370
+  de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.
+ \nPage complète\, avec le détail et ce qui a changé : https://jeremyh97
+ 4.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:d194ddafe429d3804b89@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261109
+SUMMARY:M2 Ingénierie : Rendre TD non noté n°1 à MC Pagnoux (à rendre
+  cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 2 novembre 2026 au 8 novembre 2026\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (écrit dans l'intitulé).\nMatière : Ingénierie.
+ \nEnseignant : MC Pagnoux.\nOù le rendre : le fichier ne le dit pas.\n\nD
+ 'où vient cette ligne : cellule F371 de l'onglet 2026-2027 du fichier EDT
+  PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et
+  ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:bdaa6461442f6c239201@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:M2 14 nov : Rendre TD non noté n°1 à M Vaudon (à rendre\, non n
+ oté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : samedi 14 novembre 2
+ 026.\nTravail non noté (écrit dans l'intitulé).\nMatière : Ingénierie
+ .\nEnseignant : M. Vaudon.\nOù le rendre : le fichier ne le dit pas.\nÀ
+  noter : cette date tombe un samedi\, alors que le fichier précise ailleu
+ rs qu'il n'y a jamais cours le samedi. Nous reproduisons la date telle qu'
+ elle est écrite\, sans la corriger.\n\nD'où vient cette ligne : cellule
+  E425 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'IN
+ SPÉ.\nPage complète\, avec le détail et ce qui a changé : https://jere
+ myh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:d3a65cf82bf805eae05d@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261116
+SUMMARY:M2 Recherche : A2_Remplir la grille épistémo (HH) (à rendre cett
+ e semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 9 novembre 2026 au 15 novembre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule F
+ 426 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSP
+ É.\nPage complète\, avec le détail et ce qui a changé : https://jeremy
+ h974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:6b5b6558ff7d38c16dba@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:M2 20 novembre : A1_rendre analyse critique d'article (optionnel\,
+  H. Hagège\, Recherche) (à rendre\, non noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : vendredi 20 novembre
+  2026.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : À remettre à l'enseignant.\n\nD'où vient cette ligne : cellul
+ e D476 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'I
+ NSPÉ.\nPage complète\, avec le détail et ce qui a changé : https://jer
+ emyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:100dfdb8e346cb8aa2e1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:M2 20 nov : Rendre TD non noté n°2 à MC Pagnoux (Ingénierie) (
+ à rendre\, non noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : vendredi 20 novembre
+  2026.\nTravail non noté (écrit dans l'intitulé).\nMatière : Ingénier
+ ie.\nEnseignant : MC Pagnoux.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule F477 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:8f48293240833f8bd4b1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261123
+SUMMARY:M2 Réflexivité : document intermédiaire (non noté) à rendre à
+  P. Humeau (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 16 novembre 2026 au 22 novembre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (écrit dans l'intitulé).\nMatière : Réflexivi
+ té.\nEnseignant : P. Humeau.\nOù le rendre : À remettre à l'enseignant
+ .\n\nD'où vient cette ligne : cellule C478 de l'onglet 2026-2027 du fichi
+ er EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le dét
+ ail et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:77e39e698c1abe873bb4@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:M2 Qualité : début pour évaluation de la matière (A. Battut) -
+  fin le 4 janvier (à rendre\, noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : lundi 4 janvier 2027
+ .\nTravail noté (couleur de police rouge\, selon la légende du fichier).
+ \nMatière : Qualité.\nEnseignant : A. Battut.\nOù le rendre : le fichie
+ r ne le dit pas.\nÀ vérifier : La date citée dans l'intitulé (2027-01-
+ 04) tombe hors de la semaine où le travail est inscrit.\nCe travail appar
+ aît deux fois dans votre agenda\, et c'est voulu : le fichier donne deux
+  emplacements qui ne concordent pas\, la semaine où il est inscrit et la
+  date écrite dans son intitulé. L'autre occurrence est la semaine du 23
+  novembre 2026 au 29 novembre 2026. Nous ne choisissons pas à la place de
+  l'INSPÉ.\n\nD'où vient cette ligne : cellule G527 de l'onglet 2026-2027
+  du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, ave
+ c le détail et ce qui a changé : https://jeremyh974.github.io/planning-p
+ if-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:6a6fa6a69aeea98c62c1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261130
+SUMMARY:M2 Qualité : début pour évaluation de la matière (A. Battut) -
+  fin le 4 janvier (à rendre cette semaine\, une autre date est citée\, n
+ oté)
+DESCRIPTION:Le fichier inscrit ce travail dans la semaine du 23 novembre 20
+ 26 au 29 novembre 2026\, et cet événement couvre cette semaine.\nTravail
+  noté (couleur de police rouge\, selon la légende du fichier).\nMatière
+  : Qualité.\nEnseignant : A. Battut.\nOù le rendre : le fichier ne le di
+ t pas.\nÀ vérifier : La date citée dans l'intitulé (2027-01-04) tombe
+  hors de la semaine où le travail est inscrit.\nCe travail apparaît deux
+  fois dans votre agenda\, et c'est voulu : le fichier donne deux emplaceme
+ nts qui ne concordent pas\, la semaine où il est inscrit et la date écri
+ te dans son intitulé. L'autre occurrence est le lundi 4 janvier 2027. Nou
+ s ne choisissons pas à la place de l'INSPÉ.\n\nD'où vient cette ligne :
+  cellule G527 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé
+  par l'INSPÉ.\nPage complète\, avec le détail et ce qui a changé : htt
+ ps://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:d3d8e33566d4897a3da4@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:M2 27 nov : Rendre TD non noté n°2 à M Vaudon (Ingénierie) (à
+  rendre\, non noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : vendredi 27 novembre
+  2026.\nTravail non noté (écrit dans l'intitulé).\nMatière : Ingénier
+ ie.\nEnseignant : M. Vaudon.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule D528 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:0e38f78f8dca240b23d7@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261130
+SUMMARY:M2 Recherche : B\, A1 et A2 (HH) (à rendre cette semaine\, jour no
+ n précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 23 novembre 2026 au 29 novembre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule B
+ 529 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSP
+ É.\nPage complète\, avec le détail et ce qui a changé : https://jeremy
+ h974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:1ba888f32ee9c1784caa@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261130
+SUMMARY:M2 Recherche : A2 (HH) (à rendre cette semaine\, jour non précis
+ é\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 23 novembre 2026 au 29 novembre 2026\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule F
+ 529 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSP
+ É.\nPage complète\, avec le détail et ce qui a changé : https://jeremy
+ h974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:875698fc8955e8949598@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:M2 7 décembre : lecture du tableau (fin de l'activité A1) Recherc
+ he (HH) (à rendre\, non noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : lundi 7 décembre 20
+ 26.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le ren
+ dre : le fichier ne le dit pas.\nÀ vérifier : La date citée dans l'inti
+ tulé (2026-12-07) tombe hors de la semaine où le travail est inscrit.\nC
+ e travail apparaît deux fois dans votre agenda\, et c'est voulu : le fich
+ ier donne deux emplacements qui ne concordent pas\, la semaine où il est
+  inscrit et la date écrite dans son intitulé. L'autre occurrence est la
+  semaine du 30 novembre 2026 au 6 décembre 2026. Nous ne choisissons pas
+  à la place de l'INSPÉ.\n\nD'où vient cette ligne : cellule G585 de l'o
+ nglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage
+  complète\, avec le détail et ce qui a changé : https://jeremyh974.gith
+ ub.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:d3c799de11937e4c51c5@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261207
+SUMMARY:M2 7 décembre : lecture du tableau (fin de l'activité A1) Recherc
+ he (HH) (à rendre cette semaine\, une autre date est citée\, non noté)
+DESCRIPTION:Le fichier inscrit ce travail dans la semaine du 30 novembre 20
+ 26 au 6 décembre 2026\, et cet événement couvre cette semaine.\nTravail
+  non noté (couleur de police orange\, selon la légende du fichier).\nMat
+ ière : Recherche.\nEnseignant : Hélène Hagège.\nOù le rendre : le fic
+ hier ne le dit pas.\nÀ vérifier : La date citée dans l'intitulé (2026-
+ 12-07) tombe hors de la semaine où le travail est inscrit.\nCe travail ap
+ paraît deux fois dans votre agenda\, et c'est voulu : le fichier donne de
+ ux emplacements qui ne concordent pas\, la semaine où il est inscrit et l
+ a date écrite dans son intitulé. L'autre occurrence est le lundi 7 déce
+ mbre 2026. Nous ne choisissons pas à la place de l'INSPÉ.\n\nD'où vient
+  cette ligne : cellule G585 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.
+ xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et ce qui a
+  changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:67d6aa1a9377adb7882d@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:M2 4 déc : rendu du devoir noté (Ingénierie) (à rendre\, noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : vendredi 4 décembre
+  2026.\nTravail noté (écrit dans l'intitulé).\nMatière : Ingénierie.
+ \nOù le rendre : À remettre à l'enseignant.\n\nD'où vient cette ligne
+  : cellule F586 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partag
+ é par l'INSPÉ.\nPage complète\, avec le détail et ce qui a changé : h
+ ttps://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:47fa10af6567fcfb0654@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:M2 8 déc : rendre le devoir (Ingénierie) (à rendre\, noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : mardi 8 décembre 20
+ 26.\nTravail noté (couleur de police rouge\, selon la légende du fichier
+ ).\nMatière : Ingénierie.\nOù le rendre : À remettre à l'enseignant.
+ \n\nD'où vient cette ligne : cellule C641 de l'onglet 2026-2027 du fichie
+ r EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le déta
+ il et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:4b6bde6b130bb78322e6@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261221
+SUMMARY:M2 Réflexivité : rendu final noté (P. Humeau) (à rendre cette s
+ emaine\, jour non précisé\, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 14 décembre 2026 au 20 décembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail noté (écrit dans l'intitulé).\nMatière : Réflexivi
+ té.\nEnseignant : P. Humeau.\nOù le rendre : le fichier ne le dit pas.\n
+ \nD'où vient cette ligne : cellule C691 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:2b0e7da12c5d625dd4b3@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261221
+SUMMARY:M2 TIC : rendu du portfolio numérique noté (C. Gentil) (à rendre
+  cette semaine\, jour non précisé\, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 14 décembre 2026 au 20 décembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail noté (écrit dans l'intitulé).\nMatière : TIC.\nEnse
+ ignant : C. Gentil.\nOù le rendre : À remettre à l'enseignant.\n\nD'où
+  vient cette ligne : cellule F691 de l'onglet 2026-2027 du fichier EDT PIF
+ -EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et ce
+  qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:265cd7472e5c17b2001c@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261221
+SUMMARY:M2 Recherche : A2-3 (HH) (à rendre cette semaine\, jour non préci
+ sé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 14 décembre 2026 au 20 décembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail non noté (couleur de police orange\, selon la légende
+  du fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù
+  le rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellul
+ e E692 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'I
+ NSPÉ.\nPage complète\, avec le détail et ce qui a changé : https://jer
+ emyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:be25f7737935ee3a7de6@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261221
+SUMMARY:M2 Recherche : A2_remplir tableau idée retenues en éspitémo (Hag
+ ège) (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 14 décembre 2026 au 20 décembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail non noté (couleur de police orange\, selon la légende
+  du fichier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù
+  le rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellul
+ e D693 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'I
+ NSPÉ.\nPage complète\, avec le détail et ce qui a changé : https://jer
+ emyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:95b00b03d9fca6304862@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261221
+SUMMARY:M2 Ethique : avoir rédigé un premier jet du devoir à rendre en j
+ anvier (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 14 décembre 2026 au 20 décembre 2026\, sa
+ ns plus de précision. Cet événement couvre donc la semaine entière. Le
+  poser un jour précis aurait voulu dire une échéance que personne n'a
+  écrite.\nTravail non noté (couleur de police orange\, selon la légende
+  du fichier).\nMatière : Éthique.\nOù le rendre : le fichier ne le dit
+  pas.\n\nD'où vient cette ligne : cellule D694 de l'onglet 2026-2027 du f
+ ichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le
+  détail et ce qui a changé : https://jeremyh974.github.io/planning-pif-e
+ xfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:60f0737a5e9038695b44@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:M2 4 janvier : limite à 12h pour évaluation de la matière Qualit
+ é (A. Battut) - début le 28 novembre (à rendre\, noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : lundi 4 janvier 2027
+ .\nTravail noté (couleur de police rouge\, selon la légende du fichier).
+ \nMatière : Qualité.\nEnseignant : A. Battut.\nOù le rendre : le fichie
+ r ne le dit pas.\n\nD'où vient cette ligne : cellule B745 de l'onglet 202
+ 6-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète
+ \, avec le détail et ce qui a changé : https://jeremyh974.github.io/plan
+ ning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:9e5c57963a25d9885fa3@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270111
+SUMMARY:M2 Ethique : rendu devoir (H. Hagège) (à rendre cette semaine\, j
+ our non précisé\, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 4 janvier 2027 au 10 janvier 2027\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail noté (couleur de police rouge\, selon la légende du fichier)
+ .\nMatière : Éthique.\nEnseignant : Hélène Hagège.\nOù le rendre : l
+ e fichier ne le dit pas.\n\nD'où vient cette ligne : cellule B746 de l'on
+ glet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage c
+ omplète\, avec le détail et ce qui a changé : https://jeremyh974.github
+ .io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:b35df5c580c4671fc209@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270111
+SUMMARY:M2 Recherche : préparer exposé non noté de méthodologie de rech
+ erche (H. Hagège) : envoyer diapo en pdf (à rendre cette semaine\, jour
+  non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 4 janvier 2027 au 10 janvier 2027\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail non noté (écrit dans l'intitulé).\nMatière : Recherche.\nE
+ nseignant : Hélène Hagège.\nOù le rendre : Par mail à l'enseignant.\n
+ \nD'où vient cette ligne : cellule F746 de l'onglet 2026-2027 du fichier
+  EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détai
+ l et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:e3b7d352b63b044926ab@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270111
+SUMMARY:M2 Recherche : rendu de la note de synthèse de recherche (rendre a
+ u directeur de mémoire) (à rendre cette semaine\, jour non précisé\, n
+ oté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 4 janvier 2027 au 10 janvier 2027\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail noté (couleur de police rouge\, selon la légende du fichier)
+ .\nMatière : Recherche.\nOù le rendre : Au directeur de mémoire.\n\nD'o
+ ù vient cette ligne : cellule F747 de l'onglet 2026-2027 du fichier EDT P
+ IF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et c
+ e qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:4e65f42baec429c07ce1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270111
+SUMMARY:M2 Recherche : B3\, B1\, A2 (HH) (à rendre cette semaine\, jour no
+ n précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 4 janvier 2027 au 10 janvier 2027\, sans pl
+ us de précision. Cet événement couvre donc la semaine entière. Le pose
+ r un jour précis aurait voulu dire une échéance que personne n'a écrit
+ e.\nTravail non noté (couleur de police orange\, selon la légende du fic
+ hier).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le rend
+ re : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule F748 d
+ e l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\n
+ Page complète\, avec le détail et ce qui a changé : https://jeremyh974.
+ github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:53df8b7febc775dca71c@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270125
+SUMMARY:M2 Pédagogie 2 : TD non noté à préparer (D Habellion) (à rendr
+ e cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 18 janvier 2027 au 24 janvier 2027\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (écrit dans l'intitulé).\nMatière : Pédagogie.
+ \nEnseignants : D. Habellion\, D Habellion.\nOù le rendre : le fichier ne
+  le dit pas.\n\nD'où vient cette ligne : cellule F844 de l'onglet 2026-20
+ 27 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, a
+ vec le détail et ce qui a changé : https://jeremyh974.github.io/planning
+ -pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:4c527792bb1a1d2b5c4e@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270201
+SUMMARY:M2 Pédagogie 2 : avoir visionné un ou 2 film(s) et renseigné le(
+ s) questionnaire(s) en ligne correspondant(s) - HH (à rendre cette semain
+ e\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 25 janvier 2027 au 31 janvier 2027\, sans p
+ lus de précision. Cet événement couvre donc la semaine entière. Le pos
+ er un jour précis aurait voulu dire une échéance que personne n'a écri
+ te.\nTravail non noté (couleur de police orange\, selon la légende du fi
+ chier).\nMatière : Pédagogie.\nEnseignant : Hélène Hagège.\nOù le re
+ ndre : Questionnaire en ligne.\n\nD'où vient cette ligne : cellule F891 d
+ e l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\n
+ Page complète\, avec le détail et ce qui a changé : https://jeremyh974.
+ github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:bbec0c1a60aec8e2e1d1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270215
+SUMMARY:M2 Pédagogie 2 : TD non noté à préparer (D Habellion) (à rendr
+ e cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 8 février 2027 au 14 février 2027\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (écrit dans l'intitulé).\nMatière : Pédagogie
+ .\nEnseignants : D. Habellion\, D Habellion.\nOù le rendre : le fichier n
+ e le dit pas.\n\nD'où vient cette ligne : cellule F990 de l'onglet 2026-2
+ 027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\,
+  avec le détail et ce qui a changé : https://jeremyh974.github.io/planni
+ ng-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:7d5a208bb52cae912312@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270222
+SUMMARY:M2 Recherche 2 : remplir questionnaire (à rendre cette semaine\, j
+ our non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 15 février 2027 au 21 février 2027\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nOù le rendre : Questionnaire en ligne.
+ \n\nD'où vient cette ligne : cellule B1037 de l'onglet 2026-2027 du fichi
+ er EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le dét
+ ail et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:4c2ade0034df320da93e@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270222
+SUMMARY:M2 Pédagogie : exposés à préparer (HH) (à rendre cette semaine
+ \, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 15 février 2027 au 21 février 2027\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Pédagogie.\nEnseignant : Hélène Hagège.\nOù le
+  rendre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule D
+ 1038 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INS
+ PÉ.\nPage complète\, avec le détail et ce qui a changé : https://jerem
+ yh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:7572bdf449a7d3570948@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270222
+SUMMARY:M2 Recherche 2 : si vous avez des verbatims ou retranscrits à anal
+ yser\, amenez-les (D. Santos Araujo) (à rendre cette semaine\, jour non p
+ récisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 15 février 2027 au 21 février 2027\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Recherche.\nEnseignant : D. Santos Araujo.\nOù le
+  rendre : À apporter en séance.\n\nD'où vient cette ligne : cellule B10
+ 39 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSP
+ É.\nPage complète\, avec le détail et ce qui a changé : https://jeremy
+ h974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:de1af32ded03c74db7b0@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270222
+SUMMARY:M2 Ethique : avoir renseigné sa feuille de pratique (fin de poly d
+ e la séance 5) et son carnet de bord (HH) (à rendre cette semaine\, jour
+  non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 15 février 2027 au 21 février 2027\, sans
+  plus de précision. Cet événement couvre donc la semaine entière. Le p
+ oser un jour précis aurait voulu dire une échéance que personne n'a éc
+ rite.\nTravail non noté (couleur de police orange\, selon la légende du
+  fichier).\nMatière : Éthique.\nEnseignant : Hélène Hagège.\nOù le r
+ endre : le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule B10
+ 40 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSP
+ É.\nPage complète\, avec le détail et ce qui a changé : https://jeremy
+ h974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:5524574dc101f4b61bb9@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270315
+SUMMARY:M2 Recherche 2 : venir avec min. 5 à 10 pages de début de mémoir
+ e rédigé (contenant une ébauche de plan) HH (à rendre cette semaine\,
+  jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 8 mars 2027 au 14 mars 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail non noté (couleur de police orange\, selon la légende du fichier
+ ).\nMatière : Recherche.\nEnseignant : Hélène Hagège.\nOù le rendre :
+  le fichier ne le dit pas.\n\nD'où vient cette ligne : cellule C1140 de l
+ 'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPag
+ e complète\, avec le détail et ce qui a changé : https://jeremyh974.git
+ hub.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:cb5a3e6e3d6d0e49d863@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270322
+SUMMARY:M2 TIC 2 : rendu travail IA noté (C. Trap) (à rendre cette semain
+ e\, jour non précisé\, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 15 mars 2027 au 21 mars 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail noté (écrit dans l'intitulé).\nMatière : TIC.\nEnseignant : C.
+  Trap.\nOù le rendre : le fichier ne le dit pas.\n\nD'où vient cette lig
+ ne : cellule C1189 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx part
+ agé par l'INSPÉ.\nPage complète\, avec le détail et ce qui a changé :
+  https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:8bb6c91192024211cbef@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270329
+SUMMARY:M2 Qualité 2 : renseigner document collaboratif (non noté - V. En
+ rico) (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 22 mars 2027 au 28 mars 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail non noté (écrit dans l'intitulé).\nMatière : Qualité.\nEnseig
+ nant : V. Enrico.\nOù le rendre : Document collaboratif.\n\nD'où vient c
+ ette ligne : cellule C1242 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.x
+ lsx partagé par l'INSPÉ.\nPage complète\, avec le détail et ce qui a c
+ hangé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:89602f3bcb708119fadc@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270405
+SUMMARY:M2 Réflexivité 2 : rendu intermédiaire du portfolio (A. Bernard)
+  (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 29 mars 2027 au 4 avril 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail non noté (couleur de police orange\, selon la légende du fichier
+ ).\nMatière : Réflexivité.\nEnseignant : A. Bernard.\nOù le rendre : l
+ e fichier ne le dit pas.\n\nD'où vient cette ligne : cellule F1297 de l'o
+ nglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage
+  complète\, avec le détail et ce qui a changé : https://jeremyh974.gith
+ ub.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:235e5197cbfc2d8e4d5f@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270405
+SUMMARY:M2 Qualité 2 : renseigner document collaboratif (non noté - Enric
+ o) (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 29 mars 2027 au 4 avril 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail non noté (écrit dans l'intitulé).\nMatière : Qualité.\nOù le
+  rendre : Document collaboratif.\n\nD'où vient cette ligne : cellule C129
+ 8 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ
+ .\nPage complète\, avec le détail et ce qui a changé : https://jeremyh9
+ 74.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:d0c9440b01d00968a5b9@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270405
+SUMMARY:M2 Recherche 2 : avoir réalisé son terrain de recherche avant la
+  fin du mois (à rendre cette semaine\, jour non précisé\, non noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 29 mars 2027 au 4 avril 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail non noté (couleur de police orange\, selon la légende du fichier
+ ).\nMatière : Recherche.\nOù le rendre : le fichier ne le dit pas.\n\nD'
+ où vient cette ligne : cellule B1299 de l'onglet 2026-2027 du fichier EDT
+  PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et
+  ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:762e3a4519ba3458611f@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:M2 2 mai : rendu travail noté Qualité (V. Enrico) (à rendre\, no
+ té)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : dimanche 2 mai 2027.
+ \nTravail noté (écrit dans l'intitulé).\nMatière : Qualité.\nEnseigna
+ nt : V. Enrico.\nOù le rendre : le fichier ne le dit pas.\nÀ noter : cet
+ te date tombe un dimanche\, alors que le fichier précise ailleurs qu'il n
+ 'y a jamais cours le samedi. Nous reproduisons la date telle qu'elle est
+  écrite\, sans la corriger.\n\nD'où vient cette ligne : cellule H1406 de
+  l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nP
+ age complète\, avec le détail et ce qui a changé : https://jeremyh974.g
+ ithub.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:52d43d36be1c368bead9@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270517
+SUMMARY:M2 Ingénierie 2 et Pédagogie 2 : rendre dossier (noté) - MC Pagn
+ oux & D Habellion (à rendre cette semaine\, jour non précisé\, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 10 mai 2027 au 16 mai 2027\, sans plus de p
+ récision. Cet événement couvre donc la semaine entière. Le poser un jo
+ ur précis aurait voulu dire une échéance que personne n'a écrite.\nTra
+ vail noté (écrit dans l'intitulé).\nMatière : Pédagogie.\nEnseignants
+  : MC Pagnoux\, D. Habellion\, D Habellion.\nOù le rendre : À remettre
+  à l'enseignant.\n\nD'où vient cette ligne : cellule H1507 de l'onglet 2
+ 026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complè
+ te\, avec le détail et ce qui a changé : https://jeremyh974.github.io/pl
+ anning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:b3d63749c764a08fd819@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:M2 Pédagogie 2 : TD faire un premier jet du travail noté à rendr
+ e pour séance de feedback du 18 avril et l'envoyer à D Habellion (à ren
+ dre\, noté)
+DESCRIPTION:Date écrite dans l'intitulé du fichier : dimanche 18 avril 20
+ 27.\nTravail noté (écrit dans l'intitulé\, mais la couleur de police in
+ dique le contraire).\nMatière : Pédagogie.\nEnseignants : D. Habellion\,
+  D Habellion.\nOù le rendre : Par mail à l'enseignant.\nÀ noter : cette
+  date tombe un dimanche\, alors que le fichier précise ailleurs qu'il n'y
+  a jamais cours le samedi. Nous reproduisons la date telle qu'elle est éc
+ rite\, sans la corriger.\nÀ vérifier : La date citée dans l'intitulé (
+ 2027-04-18) tombe hors de la semaine où le travail est inscrit.\nÀ véri
+ fier : L'intitulé et la couleur de police se contredisent sur le caractè
+ re noté du travail.\nCe travail apparaît deux fois dans votre agenda\, e
+ t c'est voulu : le fichier donne deux emplacements qui ne concordent pas\,
+  la semaine où il est inscrit et la date écrite dans son intitulé. L'au
+ tre occurrence est la semaine du 17 mai 2027 au 23 mai 2027. Nous ne chois
+ issons pas à la place de l'INSPÉ.\n\nD'où vient cette ligne : cellule F
+ 1555 de l'onglet 2026-2027 du fichier EDT PIF-EXFA.xlsx partagé par l'INS
+ PÉ.\nPage complète\, avec le détail et ce qui a changé : https://jerem
+ yh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:80f663498168e83242da@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270524
+SUMMARY:M2 Pédagogie 2 : TD faire un premier jet du travail noté à rendr
+ e pour séance de feedback du 18 avril et l'envoyer à D Habellion (à ren
+ dre cette semaine\, une autre date est citée\, noté)
+DESCRIPTION:Le fichier inscrit ce travail dans la semaine du 17 mai 2027 au
+  23 mai 2027\, et cet événement couvre cette semaine.\nTravail noté (é
+ crit dans l'intitulé\, mais la couleur de police indique le contraire).\n
+ Matière : Pédagogie.\nEnseignants : D. Habellion\, D Habellion.\nOù le
+  rendre : Par mail à l'enseignant.\nÀ noter : cette date tombe un dimanc
+ he\, alors que le fichier précise ailleurs qu'il n'y a jamais cours le sa
+ medi. Nous reproduisons la date telle qu'elle est écrite\, sans la corrig
+ er.\nÀ vérifier : La date citée dans l'intitulé (2027-04-18) tombe hor
+ s de la semaine où le travail est inscrit.\nÀ vérifier : L'intitulé et
+  la couleur de police se contredisent sur le caractère noté du travail.
+ \nCe travail apparaît deux fois dans votre agenda\, et c'est voulu : le f
+ ichier donne deux emplacements qui ne concordent pas\, la semaine où il e
+ st inscrit et la date écrite dans son intitulé. L'autre occurrence est l
+ e dimanche 18 avril 2027. Nous ne choisissons pas à la place de l'INSPÉ.
+ \n\nD'où vient cette ligne : cellule F1555 de l'onglet 2026-2027 du fichi
+ er EDT PIF-EXFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le dét
+ ail et ce qui a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:044114c9fce1201697ad@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270531
+SUMMARY:M2 Réflexivité 2 : rendre port-folio (noté) - A. Bernard (à ren
+ dre cette semaine\, jour non précisé\, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 24 mai 2027 au 30 mai 2027\, sans plus de p
+ récision. Cet événement couvre donc la semaine entière. Le poser un jo
+ ur précis aurait voulu dire une échéance que personne n'a écrite.\nTra
+ vail noté (écrit dans l'intitulé).\nMatière : Réflexivité.\nEnseigna
+ nt : A. Bernard.\nOù le rendre : À remettre à l'enseignant.\n\nD'où vi
+ ent cette ligne : cellule F1605 de l'onglet 2026-2027 du fichier EDT PIF-E
+ XFA.xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et ce qu
+ i a changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+BEGIN:VEVENT
+UID:5447a7e6fa7483344cc1@planning-pif-exfa.jeremyh974.github.io
+DTSTAMP:20261214T000000Z
+LAST-MODIFIED:20261214T000000Z
+SEQUENCE:104
+CATEGORIES:M2 PIF-EXFA,À rendre
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270614
+SUMMARY:M2 Recherche 2 : rendu mémoire écrit aux membres du jury pour sou
+ tenance en première session (à rendre cette semaine\, jour non précisé
+ \, noté)
+DESCRIPTION:Le fichier de l'INSPÉ ne donne pas de jour pour ce travail : i
+ l l'inscrit dans la semaine du 7 juin 2027 au 13 juin 2027\, sans plus de
+  précision. Cet événement couvre donc la semaine entière. Le poser un
+  jour précis aurait voulu dire une échéance que personne n'a écrite.\n
+ Travail noté (couleur de police rouge\, selon la légende du fichier).\nM
+ atière : Recherche.\nOù le rendre : Aux membres du jury.\n\nD'où vient
+  cette ligne : cellule B1702 de l'onglet 2026-2027 du fichier EDT PIF-EXFA
+ .xlsx partagé par l'INSPÉ.\nPage complète\, avec le détail et ce qui a
+  changé : https://jeremyh974.github.io/planning-pif-exfa/
+TRANSP:TRANSPARENT
+URL:https://jeremyh974.github.io/planning-pif-exfa/
+END:VEVENT
+END:VCALENDAR

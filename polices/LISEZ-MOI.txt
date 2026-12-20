@@ -1,0 +1,53 @@
+Les polices de la page, servies depuis ce dossier
+
+Pourquoi elles sont ici
+-----------------------
+La page et la page d'aide chargeaient leurs trois familles depuis
+fonts.googleapis.com, ce qui envoyait a Google l'adresse IP de chaque personne
+qui ouvrait la page. Elles sont desormais servies a cote de la page, et plus
+aucune requete ne part vers un tiers.
+
+Les trois familles
+------------------
+Spectral, pour les titres.           400, 600, et 400 italique.
+Source Sans 3, pour le corps.        400, 600, 700.
+IBM Plex Mono, pour les chiffres.    400, 600.
+
+Douze fichiers, parce que chaque graisse existe en deux sous-ensembles, latin et
+latin-ext. Le second porte les caracteres que le premier n'a pas, et il faut le
+garder sous peine de voir certains caracteres francais retomber sur une police de
+secours. Source Sans 3 n'occupe que deux fichiers pour ses trois graisses : c'est
+une police variable, un seul fichier par sous-ensemble porte 400, 600 et 700, et
+les trois regles @font-face pointent dessus. Ne pas les dupliquer, sinon le
+navigateur telecharge trois fois les memes octets. Les regles @font-face vivent dans le <style> de chaque page, elles sont
+celles que Google servait a l'adresse des fichiers pres, et elles conservent
+font-display: swap pour qu'aucun texte ne reste invisible le temps du chargement.
+
+D'ou viennent les fichiers
+--------------------------
+Telecharges le 31 octobre 2026 depuis fonts.gstatic.com, via la feuille de style
+que l'API css2 de Google Fonts renvoie pour ces trois familles. Ce sont donc
+exactement les fichiers que les navigateurs recevaient jusqu'ici.
+
+Licences
+--------
+Les trois familles sont sous SIL Open Font License version 1.1, qui autorise la
+redistribution a la condition que la licence voyage avec les fichiers. Les trois
+textes sont donc ici et ne doivent pas etre retires :
+
+  LICENCE-spectral.txt       Copyright 2017 The Spectral Project Authors
+  LICENCE-source-sans-3.txt  Copyright 2010-2024 Adobe, nom reserve Source
+  LICENCE-ibm-plex.txt       Copyright 2017 IBM Corp., nom reserve Plex
+
+Sources amont, si un fichier doit etre regenere :
+  https://github.com/productiontype/Spectral
+  https://github.com/adobe-fonts/source-sans
+  https://github.com/IBM/plex
+
+Ce qu'il ne faut pas faire
+--------------------------
+Ne pas renommer les fichiers sans corriger les regles @font-face des deux pages.
+Ne pas retirer les plages unicode-range : elles evitent de telecharger le
+sous-ensemble latin-ext a qui n'en a pas besoin.
+Ne pas toucher aux valeurs de graisse, de taille ou d'interligne des pages : la
+typographie est reglee ailleurs, ce dossier ne fait que fournir les fichiers.

@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Dire ce que vous pensez du planning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Proposer une idee, signaler un planning faux ou un affichage illisible, en deux lignes et sans compte.">
+<link rel="manifest" href="manifeste.json">
+<meta name="theme-color" content="#f1f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-ios-180.png">
+
+<style id="socle">
+/* ---------------------------------------------------------------------------
+   Le socle du site : les polices et les jetons, et rien d'autre.
+
+   Ce fichier est la source unique. scripts/socle.py le recopie dans les quatre
+   pages, a l'interieur de leur balise de style portant l'identifiant « socle ».
+   Il ne faut donc pas modifier ces blocs dans les pages : ils sont ecrases au
+   prochain passage du script. Tout se change ici, puis
+   `python -I scripts/socle.py` repose le socle partout.
+
+   Ce fichier ne doit jamais ecrire une balise de style fermante, meme dans un
+   commentaire : elle couperait la balise de la page qui l'accueille. Le script
+   refuse d'ecrire si le cas se presente.
+
+   Les quatre pages restent autonomes, chacune portant sa copie. C'est
+   necessaire : la page du planning est aussi publiee en Artifact, et un
+   hebergeur statique ne fournit pas d'enveloppe.
+
+   Ce que ces jetons veulent dire et quand les employer : dossier/design-systeme.md
+   Comment reprendre ce socle dans un autre projet : socle/LISEZ-MOI.md
+
+   Deux passages de ce fichier appartiennent a ce planning et se jettent si on
+   le reprend ailleurs : les douze teintes de matiere et les trois mesures de
+   l'agenda. Les deux portent la mention PROPRE A CE PLANNING.
+   --------------------------------------------------------------------------- */
+
+/* Les trois familles sont servies depuis app/polices/ et non depuis Google, pour
+   qu'ouvrir la page n'envoie l'adresse IP de personne a un tiers. Les regles
+   ci-dessous sont celles que Google servait, a l'adresse des fichiers pres, donc
+   la page rend exactement la meme chose. Plages latin et latin-ext seulement.
+   Les licences voyagent avec les fichiers, voir app/polices/LISEZ-MOI.txt. */
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-italique-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-italique-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/spectral-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/spectral-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Coquille d'agenda : un rail de navigation a gauche, la grille a droite, comme
+   dans les agendas que tout le monde connait. Sous 68rem le rail disparait et
+   la page redevient une colonne a onglets. Tout etat est ecrit en mots et porte
+   par une forme en plus d'etre colore, pour que la page reste lisible en noir
+   et blanc, ce que le fichier d'origine ne permet pas. */
+:root {
+  --fond: #f1f4f8;
+  --surface: #ffffff;
+  --surface-creuse: #e7ebf2;
+  --surface-pose: #fbfcfe;
+  --encre: #11161f;
+  --encre-douce: #455063;
+  --encre-tenue: #606b7c;
+  --trait: #d4dae4;
+  --trait-fort: #a9b3c3;
+  --accent: #1f4f8f;
+  --accent-vif: #2a66b8;
+  --accent-doux: #e3ecf9;
+  --retard: #94202f;
+  --retard-fond: #fbeaec;
+  --proche: #74460a;
+  --proche-fond: #fbf2e1;
+  --calme: #1d5742;
+  --calme-fond: #e4f0ea;
+  --maintenant: #c0392b;
+  --ombre: 0 1px 2px rgba(17, 22, 31, .05), 0 6px 16px -10px rgba(17, 22, 31, .22);
+  --ombre-haute: 0 2px 4px rgba(17, 22, 31, .06), 0 18px 40px -16px rgba(17, 22, 31, .3);
+
+  /* PROPRE A CE PLANNING, a jeter si vous reprenez ce socle ailleurs :
+     les douze teintes de matiere et les deux encres qui s'y posent.
+     Douze teintes de matiere. Elles ne portent jamais une information a elles
+     seules : le nom de la matiere est toujours ecrit dedans ou a cote.
+     Elles sont reparties sur quatre niveaux de clarte, repetes trois fois sur
+     la roue, si bien que deux matieres quelconques different soit par la
+     clarte, soit de 120 degres de nuance. La clarte est le canal qui survit a
+     un petit ecran en plein jour ; la nuance est le premier a tomber. */
+  --m0: #555c64;
+  --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+  --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+  --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+  /* l'encre qui se pose sur une teinte pleine, et la direction qui renforce ce
+     contraste au lieu de l'eroder */
+  --sur-teinte: #ffffff;
+  --sous-teinte: #000000;
+
+  --titre: "Spectral", Georgia, "Times New Roman", serif;
+  --corps: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --donnee: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Treize degres d'espacement, de 2 px a 48 px.
+
+     Il y en avait sept, et ils ne suffisaient pas. Mesure faite sur les quatre
+     pages avant de toucher a quoi que ce soit : 231 declarations de marge, de
+     remplissage ou d'ecart, pour 34 valeurs distinctes, dont 193 occurrences
+     hors de l'echelle. La raison saute aux yeux une fois le relevé fait :
+     entre 0 et 16 px, l'echelle n'offrait que 4, 8 et 12 px, alors qu'une
+     interface dense passe son temps dans le fin. Les valeurs les plus
+     employees etaient 4,8 px, 3,2 px, 5,6 px et 7,2 px, c'est-a-dire quatre
+     degres qui n'existaient pas.
+
+     Le pas est de 2 px jusqu'a 16, puis il s'ouvre. Les sept anciens degres
+     sont tous dans la nouvelle echelle, a la meme valeur : --e1 d'hier est le
+     --e2 d'aujourd'hui, --e2 est --e4, --e3 est --e6, --e4 est --e8, --e5 est
+     --e10, --e6 est --e11 et --e7 est --e13. Les 219 usages ont ete renommes
+     d'un coup, sans qu'un seul pixel bouge pour eux.
+
+     Les 229 valeurs ecrites en clair ont rejoint le degre le plus proche.
+     L'ecart moyen est de 0,56 px et le plus grand de 1,6 px. */
+  --e1: .125rem;  /*  2 px */
+  --e2: .25rem;   /*  4 px */
+  --e3: .375rem;  /*  6 px */
+  --e4: .5rem;    /*  8 px */
+  --e5: .625rem;  /* 10 px */
+  --e6: .75rem;   /* 12 px */
+  --e7: .875rem;  /* 14 px */
+  --e8: 1rem;     /* 16 px */
+  --e9: 1.25rem;  /* 20 px */
+  --e10: 1.5rem;  /* 24 px */
+  --e11: 2rem;    /* 32 px */
+  --e12: 2.5rem;  /* 40 px */
+  --e13: 3rem;    /* 48 px */
+  --r1: 4px; --r2: 7px; --r3: 11px;
+  /* Deux formes qui ne sont pas des degres de l'echelle : le cercle parfait des
+     pastilles et la pilule des etiquettes. Elles sont nommees pour qu'on
+     n'ecrive pas 9999px ailleurs en croyant faire pareil. */
+  --r-cercle: 50%; --r-pilule: 999px;
+
+  /* Le rayon de tout ce qui se clique ou se saisit : bouton, champ, groupe de
+     segments, onglet. Il vaut la pilule, comme dans les agendas d'aujourd'hui.
+     Il porte son propre nom plutot que --r-pilule pour qu'on puisse changer la
+     forme des commandes sans toucher aux etiquettes, qui sont des pilules pour
+     une autre raison. Un coin n'a jamais porte d'information : c'est ce qui se
+     reprend d'un autre produit sans rien risquer. */
+  --r-commande: var(--r-pilule);
+  /* PROPRE A CE PLANNING, a jeter aussi : les trois mesures de l'agenda.
+
+     L'echelle est calee sur le creneau le plus court du fichier, un quart
+     d'heure, dont il y a 29. A 3,6 rem l'heure il mesurait 20 px de contenu,
+     moins que la ligne de texte qu'il devait porter, et la case tombait sur sa
+     hauteur minimale ; son intitule passait sous le bord. A 6,5 rem il mesure
+     26 px, soit une ligne pleine a la taille normale, et la hauteur minimale ne
+     sert plus : toutes les cases retrouvent leur duree exacte.
+
+     Ce que les autres durees y gagnent : une case d'une heure passe de 47 a
+     94 px de contenu, donc de son seul intitule a la salle et aux enseignants ;
+     une heure et demie atteint 146 px et montre la modalite avec. La journee de
+     9h a 18h fait 936 px au lieu de 518. C'est un ecran de plus a parcourir, et
+     c'est le prix d'un planning qui se lit sans ouvrir chaque case. */
+  --h-heure: 6.5rem;      /* hauteur d'une heure dans la grille semaine */
+  --axe: 3.4rem;          /* largeur de la colonne des horaires */
+  --rail: 17rem;
+
+  /* Neuf degres de taille, de l'etiquette dense au titre de page.
+
+     Ils remplacent 43 valeurs distinctes, comptees sur les quatre pages pour
+     199 declarations, etalees de 8,5 px a 25,6 px. Quarante-trois valeurs dans
+     un intervalle ou l'oeil en distingue neuf, c'etait la premiere raison pour
+     laquelle les quatre pages ne se ressemblaient pas : chacune reinventait sa
+     taille a chaque regle.
+
+     Le plancher monte de 8,5 px a 11 px. Aucun critere des WCAG n'impose de
+     taille minimale, donc 8,5 px n'etait pas une non-conformite ; c'etait
+     seulement trop petit pour un nom de matiere lu sur un telephone. 11 px
+     plutot que 12 parce que la grille d'agenda est dense et qu'un degre de
+     plus l'aurait fait deborder, ce qui aurait coute au critere 10.4.
+
+     --t4 vaut 16 px et c'est la taille du corps, celle du body. */
+  --t0: .6875rem;  /* 11 px, etiquette dans une case d'agenda, mention serree */
+  --t1: .75rem;    /* 12 px, pastille, legende, note de bas de bloc */
+  --t2: .8125rem;  /* 13 px, texte secondaire */
+  --t3: .875rem;   /* 14 px, texte d'interface, bouton, champ */
+  --t4: 1rem;      /* 16 px, corps de texte */
+  --t5: 1.125rem;  /* 18 px, intertitre, chapeau */
+  --t6: 1.25rem;   /* 20 px, titre de section, h2 */
+  --t7: 1.5rem;    /* 24 px, titre de page, h1 */
+  --t8: 2rem;      /* 32 px, titre des pages de texte */
+
+  /* Le corps du texte imprime. Il se mesure en points parce qu'une feuille de
+     papier n'a pas de pixels. Les quatre pages ne disaient pas la meme chose,
+     10,5 pt pour le planning et 11 pt pour les trois autres, sans raison. */
+  --papier: 10.5pt;
+
+  /* Trois graisses, pour que le meme niveau pese pareil d'une page a l'autre. */
+  --g-corps: 400;
+  --g-appuye: 600;
+  --g-fort: 700;
+
+  /* Trois interlignes. 1.55 au corps, parce qu'entre 1.5 et 1.75 un
+     paragraphe se lit sans que l'oeil saute de ligne. */
+  --i-serre: 1.25;
+  --i-corps: 1.55;
+  --i-large: 1.7;
+
+  /* Le focus. L'audit du 31 octobre a verifie qu'il est visible sur les deux
+     pages d'alors ; ces trois jetons sont ce qui empechera quatre pages de le
+     redefinir chacune de son cote. */
+  --focus: var(--accent-vif);
+  --focus-trait: 2px;
+  --focus-ecart: 2px;
+
+  /* La colonne de lecture. Les trois pages de texte etaient a 42rem ou 44rem,
+     et l'on a d'abord pris 42 parce que c'etait la valeur majoritaire. Mesure
+     faite ensuite sur un vrai paragraphe, en comptant les caracteres ligne par
+     ligne dans Source Sans 3 a 16 px : 91 caracteres, quand une ligne se lit
+     confortablement entre 65 et 75. La valeur majoritaire n'etait donc pas la
+     bonne. 34rem en donne environ 74. */
+  --lecture: 34rem;
+
+  /* La plus petite cible admise, critere 2.5.8 des WCAG 2.2 en niveau AA.
+     Les liens poses dans une phrase en sont exemptes par le critere lui-meme,
+     et ce sont les seuls de la page a passer dessous. */
+  --cible: 24px;
+}
+
+/* Le theme suit l'appareil, et la bascule de la page a le dernier mot : ses
+   deux blocs sont ecrits apres, donc ils l'emportent a specificite egale. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #0f1319;
+    --surface: #171d27;
+    --surface-creuse: #202836;
+    --surface-pose: #1d2531;
+    --encre: #e8ecf3;
+    --encre-douce: #b0bac9;
+    --encre-tenue: #8690a2;
+    --trait: #2b3341;
+    --trait-fort: #434d5d;
+    --accent: #8fb0e2;
+    --accent-vif: #a8c4ef;
+    --accent-doux: #1b2738;
+    --retard: #f0989f;
+    --retard-fond: #311419;
+    --proche: #e3b572;
+    --proche-fond: #2b2113;
+    --calme: #8ccfae;
+    --calme-fond: #14261e;
+    --maintenant: #f2756a;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px -10px rgba(0, 0, 0, .6);
+    --ombre-haute: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 40px -16px rgba(0, 0, 0, .7);
+    --m0: #9ba3ac;
+    --m1: #ba6964;  --m2: #c78752; --m3: #bdac5a; --m4: #acd188;
+    --m5: #458e5e;  --m6: #32a693; --m7: #4eb9d5; --m8: #99cafd;
+    --m9: #6e7cc0;  --m10: #a687cd; --m11: #d797ce; --m12: #feafc9;
+    --sur-teinte: #11161f;
+    --sous-teinte: #ffffff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], :root[data-choix="sombre"] {
+  --fond: #0f1319;
+  --surface: #171d27;
+  --surface-creuse: #202836;
+  --surface-pose: #1d2531;
+  --encre: #e8ecf3;
+  --encre-douce: #b0bac9;
+  --encre-tenue: #8690a2;
+  --trait: #2b3341;
+  --trait-fort: #434d5d;
+  --accent: #8fb0e2;
+  --accent-vif: #a8c4ef;
+  --accent-doux: #1b2738;
+  --retard: #f0989f;
+  --retard-fond: #311419;
+  --proche: #e3b572;
+  --proche-fond: #2b2113;
+  --calme: #8ccfae;
+  --calme-fond: #14261e;
+  --maintenant: #f2756a;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px -10px rgba(0, 0, 0, .6);
+  --ombre-haute: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 40px -16px rgba(0, 0, 0, .7);
+  --m0: #9ba3ac;
+  --m1: #ba6964;  --m2: #c78752; --m3: #bdac5a; --m4: #acd188;
+  --m5: #458e5e;  --m6: #32a693; --m7: #4eb9d5; --m8: #99cafd;
+  --m9: #6e7cc0;  --m10: #a687cd; --m11: #d797ce; --m12: #feafc9;
+  --sur-teinte: #11161f;
+  --sous-teinte: #ffffff;
+  color-scheme: dark;
+}
+:root[data-choix="clair"] {
+  --fond: #f1f4f8;
+  --surface: #ffffff;
+  --surface-creuse: #e7ebf2;
+  --surface-pose: #fbfcfe;
+  --encre: #11161f;
+  --encre-douce: #455063;
+  --encre-tenue: #606b7c;
+  --trait: #d4dae4;
+  --trait-fort: #a9b3c3;
+  --accent: #1f4f8f;
+  --accent-vif: #2a66b8;
+  --accent-doux: #e3ecf9;
+  --retard: #94202f;
+  --retard-fond: #fbeaec;
+  --proche: #74460a;
+  --proche-fond: #fbf2e1;
+  --calme: #1d5742;
+  --calme-fond: #e4f0ea;
+  --maintenant: #c0392b;
+  --ombre: 0 1px 2px rgba(17, 22, 31, .05), 0 6px 16px -10px rgba(17, 22, 31, .22);
+  --ombre-haute: 0 2px 4px rgba(17, 22, 31, .06), 0 18px 40px -16px rgba(17, 22, 31, .3);
+  --m0: #555c64;
+  --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+  --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+  --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+  /* l'encre qui se pose sur une teinte pleine, et la direction qui renforce ce
+     contraste au lieu de l'eroder */
+  --sur-teinte: #ffffff;
+  --sous-teinte: #000000;
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Les quelques recettes qui font exception. Le socle porte des jetons, pas de
+   la mise en page : chaque page garde la sienne. Celles-ci font exception parce
+   qu'une divergence entre les pages y serait un defaut, et qu'elles avaient
+   deja commence a diverger. Le decompte disait « trois » quand il y en avait
+   cinq : c'est le genre de chiffre qu'on n'incremente jamais, donc il n'y en a
+   plus.
+   --------------------------------------------------------------------------- */
+
+/* Masque une information a l'ecran en la laissant lisible a la voix. index.html
+   l'appelait lecteur-seul et aide.html dit-seul, pour exactement les memes huit
+   declarations. Un seul nom, donc, et celui qui dit ce qu'il fait. */
+/* Une touche du clavier. Elle vivait dans index.html, qui etait la seule page a
+   en afficher ; la page d'aide porte maintenant les memes raccourcis, et deux
+   copies d'une meme regle finissent toujours par differer. */
+kbd {
+  font-family: var(--donnee); font-size: var(--t0); font-weight: 600;
+  background: var(--surface-creuse); color: var(--encre);
+  border: 1px solid var(--trait-fort); border-bottom-width: 2px;
+  border-radius: var(--r1); padding: var(--e1) var(--e2); white-space: nowrap;
+}
+.lecteur-seul {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* L'anneau de focus. Il etait a 2px sur trois pages et a 3px sur la quatrieme,
+   avec deux rayons differents. Le critere 10.7 du RGAA demande qu'il soit
+   visible ; il ne dit pas qu'il doit etre le meme partout, mais un anneau qui
+   change d'epaisseur d'une page a l'autre est un defaut de soin.
+
+   Pas de border-radius ici, et c'est une correction. Cette propriete ne dessine
+   pas l'anneau, elle change la forme de l'element lui-meme au moment ou il
+   recoit le focus : mesure dans le navigateur, un segment sans rayon en
+   prenait un de 4 px, et un bouton en pilule retombait de 999 px a 4 px rien
+   qu'en etant atteint au clavier. L'outline suit deja le rayon de l'element
+   dans les navigateurs d'aujourd'hui. */
+:focus-visible {
+  outline: var(--focus-trait) solid var(--focus);
+  outline-offset: var(--focus-ecart);
+}
+
+/* Sans elle, les barres d'outils d'un onglet restent visibles sous l'autre.
+   Le !important est la pour passer devant les display que les composants
+   posent sur eux-memes. */
+[hidden] { display: none !important; }
+
+/* Le lien d'evitement, premier element atteignable au clavier de chaque page,
+   invisible jusqu'a ce qu'il recoive le focus. C'est la cinquieme des six
+   corrections de l'audit du 31 octobre, et il avait quatre formes : avec ou
+   sans bordure, a deux distances du bord. */
+.evite {
+  position: absolute; left: -9999px; top: 0; z-index: 40;
+  background: var(--surface); color: var(--encre);
+  padding: var(--e4) var(--e6);
+  border: 1px solid var(--trait-fort); border-radius: var(--r-commande);
+}
+.evite:focus { left: var(--e6); top: var(--e4); }
+
+/* Le renvoi vers le formulaire de retours. Quatrieme exception, et celle qui
+   illustre le mieux la regle : ce bloc a vecu en trois copies pendant une
+   heure, et les trois avaient deja divergé : filet de 3 px ici, d'un pixel la,
+   deux rayons differents. Une page du site qui demande un retour autrement que
+   les autres n'est pas une variante, c'est un oubli de mise a jour.
+
+   Il est pose sur TOUTES les pages publiees, et non sur le planning seul : on
+   ne sait pas d'avance sur quelle page quelqu'un butera, et c'est justement sur
+   celles qu'on croit finies qu'on n'apprend jamais rien.
+
+   Le filet fait un pixel et porte --trait, pas l'accent. Sur le planning la
+   barre de 3 px veut dire quelque chose (c'est la teinte de la matiere, sur
+   chaque cours et chaque travail), et la reprendre ici pour un bandeau qui ne
+   designe aucune matiere affaiblirait les deux. Ce qui fait voir le bandeau est
+   le fond creux et le bouton plein. Les guides avaient d'ailleurs deja tranche
+   la question pour leurs pannes : « trop peu pour ressembler a un onglet
+   lateral ». */
+.retours-renvoi {
+  margin: var(--e10) 0 0;
+  border: 1px solid var(--trait); border-radius: var(--r1);
+  background: var(--surface-creuse);
+  padding: var(--e8) var(--e9);
+  color: var(--encre);
+}
+/* p + p, et non une marge sur chaque ligne : « .retours-renvoi p » est plus
+   specifique qu'une classe seule, donc une marge posee sur
+   .retours-renvoi-choix serait perdue sans que rien ne le dise. */
+.retours-renvoi p { margin: 0; }
+.retours-renvoi p + p { margin-top: var(--e6); }
+.retours-renvoi-appel { font-size: var(--t4); font-weight: 600; }
+/* Les trois voies. En ligne tant qu'elles tiennent, repliees sinon : sur un
+   telephone en portrait elles passent a la ligne d'elles-memes, et aucune ne
+   descend sous la cible de 24 px du critere 2.5.8 des WCAG 2.2. */
+.retours-renvoi-choix { display: flex; flex-wrap: wrap; gap: var(--e4); }
+.retours-renvoi-choix a {
+  display: inline-flex; align-items: center; min-height: var(--cible);
+  padding: var(--e3) var(--e8);
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  background: var(--surface);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--accent); text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.retours-renvoi-choix a:hover { background: var(--accent); color: var(--sur-teinte); }
+/* Un seul geste est mis en avant, et c'est l'idee : une panne trouve toujours
+   son chemin, une amelioration a besoin qu'on l'invite. */
+.retours-renvoi-choix a.retours-renvoi-fort {
+  background: var(--accent); color: var(--sur-teinte);
+}
+.retours-renvoi-choix a.retours-renvoi-fort:hover {
+  background: var(--accent-vif); border-color: var(--accent-vif);
+}
+.retours-renvoi-note { font-size: var(--t2); color: var(--encre-douce); }
+
+@media print {
+  /* Le reglage de l'ecran ne decide pas de ce qui sort de l'imprimante. Les
+     cinq selecteurs reprennent un a un ceux des deux blocs sombres, choix
+     explicite de la page comme theme suivi de l'appareil : ecrits apres eux et
+     a specificite egale, ils l'emportent. Le deuxieme n'est pas un doublon du
+     premier, c'est celui du bloc prefers-color-scheme, qui pese plus lourd que
+     :root seul. La specification n'oblige pas le navigateur a passer
+     prefers-color-scheme a clair pour une impression, elle l'y encourage
+     seulement : on ne s'appuie pas dessus. */
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-choix="clair"],
+  :root[data-choix="sombre"],
+  :root[data-theme="dark"] {
+    --fond: #ffffff; --surface: #ffffff;
+    --surface-creuse: #ffffff; --surface-pose: #ffffff;
+    --encre: #000000; --encre-douce: #1b1b1b; --encre-tenue: #3a3a3a;
+    --trait: #9a9a9a; --trait-fort: #4a4a4a;
+    --accent: #000000; --accent-vif: #000000; --accent-doux: #ffffff;
+    --retard: #000000; --retard-fond: #ffffff;
+    --proche: #000000; --proche-fond: #ffffff;
+    --calme: #000000; --calme-fond: #ffffff;
+    --maintenant: #000000;
+    --ombre: none; --ombre-haute: none;
+    /* Les douze teintes de matiere reviennent a leur version claire. Celles du
+       theme sombre sont eclaircies pour tenir sur un fond noir : sur du papier
+       blanc elles passeraient en gris pales, et le trait de matiere ne se
+       verrait plus. Elles ne portent jamais une information a elles seules,
+       mais un trait qu'on ne voit pas ne sert a rien non plus. */
+    --m0: #555c64;
+    --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+    --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+    --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+    /* l'encre qui se posait en blanc sur une teinte pleine passe au noir :
+       l'aplat, lui, ne sera pas imprime */
+    --sur-teinte: #000000; --sous-teinte: #000000;
+    color-scheme: light;
+  }
+  /* Un lien pour dire ce qui ne va pas ne sert a rien sur du papier. */
+  .retours-renvoi { display: none; }
+}
+</style>
+
+<style>
+/* La charpente de cette page. Elle ne recoit que le socle, comme les pages de
+   dossier/a-publier : guides.css porte la charpente des marches a suivre
+   illustrees, avec ses blocs numerotes et ses ecrans dessines, dont une page
+   qui ne porte qu'un formulaire n'a aucun usage. Dix-huit lignes valent mieux
+   que trois invariants a relacher. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fond); color: var(--encre);
+  font-family: var(--corps); font-size: var(--t4); line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.page {
+  max-width: var(--lecture); margin: 0 auto;
+  padding: var(--e11) var(--e8) var(--e13);
+  padding-left: max(var(--e8), env(safe-area-inset-left));
+  padding-right: max(var(--e8), env(safe-area-inset-right));
+}
+h1 { font-family: var(--titre); font-weight: 600; margin: 0; text-wrap: balance;
+     font-size: clamp(var(--t7), 1.2rem + 2vw, var(--t8)); line-height: 1.2; }
+a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: break-word; }
+a:hover { color: var(--accent-vif); }
+.retour { font-size: var(--t3); margin: 0 0 var(--e10); }
+.chapeau { color: var(--encre-douce); margin: var(--e6) 0 0; max-width: 44rem; }
+footer {
+  margin-top: var(--e13); padding-top: var(--e8);
+  border-top: 1px solid var(--trait);
+  font-size: var(--t2); color: var(--encre-tenue);
+}
+</style>
+
+<style>
+/* ---------- formulaire de retours ---------- */
+/* La section porte .bloc comme les huit autres de cette page : elle en recoit
+   le fond, le cadre, le rythme vertical, et son h2 est deja style plus haut.
+   Le fragment titrait avec .periode, qui n'existe que dans index.html :
+   exactement la dependance qu'il prenait soin d'eviter pour le bouton. */
+.retours-intro, .retours-note { max-width: 44rem; color: var(--encre-douce); }
+.retours-note { font-size: var(--t2); margin-top: var(--e6); }
+
+/* Le bloc qui parait apres un envoi reussi, et seulement la. Il reprend la
+   forme de .retours-renvoi sans reprendre sa classe : celle-la vient du socle
+   et designe le renvoi vers cette page-ci, qui n'est pas la meme chose. */
+.retours-suite {
+  max-width: 44rem; margin: var(--e10) 0 0;
+  border: 1px solid var(--trait); border-radius: var(--r1);
+  background: var(--surface-creuse);
+  padding: var(--e8) var(--e9);
+  color: var(--encre);
+}
+.retours-suite h2 { margin: 0; font-size: var(--t4); }
+.retours-suite p { margin: var(--e6) 0 0; color: var(--encre-douce); }
+/* Une classe et non p:last-child : le dernier paragraphe est celui du lien,
+   alors que la phrase a mettre en avant est l'avant-derniere. Mesure faite, le
+   selecteur positionnel colorait le mauvais element sans que rien ne le dise. */
+.retours-suite .sans-condition { color: var(--encre); }
+@media print {
+  /* Un questionnaire a remplir en ligne ne sert a rien sur du papier, pas plus
+     que le renvoi que le socle cache deja pour la meme raison. */
+  .retours-suite { display: none; }
+}
+.retours-form {
+  max-width: 44rem; margin-top: var(--e8);
+  display: flex; flex-direction: column; gap: var(--e8);
+}
+/* Pas de regle [hidden] ici : le socle en pose une avec !important, qui passe
+   donc devant le display:flex ci-dessus. Verifie en la retirant plutot que
+   suppose, et c'est l'un des cinq invariants que socle/injecte.py controle sur
+   chaque page : une regle locale qui en dirait autre chose serait pire. */
+.retours-champ { display: flex; flex-direction: column; gap: var(--e3); }
+.retours-champ label { font-weight: 600; }
+.retours-aide { margin: 0; font-size: var(--t2); color: var(--encre-tenue); }
+/* Le select avec les deux autres champs : le fragment ne le stylait pas, et il
+   restait au dessin du navigateur a cote de deux champs dessines. */
+.retours-form textarea,
+.retours-form input[type="text"],
+.retours-form select {
+  font-family: var(--corps); font-size: var(--t3); color: var(--encre);
+  background: var(--surface); border: 1px solid var(--trait-fort);
+  border-radius: var(--r-commande); padding: var(--e4) var(--e6);
+  min-height: var(--cible); width: 100%; box-sizing: border-box;
+}
+/* Cinq choix courts n'ont pas besoin de quarante-quatre rem de large. */
+.retours-form select { max-width: 22rem; }
+/* La pilule de --r-commande est pour ce qui tient sur une ligne : le champ de
+   recherche du planning, les boutons. Sur un bloc de plusieurs lignes elle
+   produit deux demi-cercles de vingt pixels, et le projet arrondit ces
+   blocs-la en --r2 partout ailleurs. */
+.retours-form textarea {
+  resize: vertical; line-height: 1.5; border-radius: var(--r2);
+}
+.retours-form textarea:hover,
+.retours-form input[type="text"]:hover,
+.retours-form select:hover { border-color: var(--accent-vif); }
+/* L'etat de saisie invalide n'apparait qu'apres une tentative d'envoi : sinon
+   le champ est rouge avant qu'on ait commence a ecrire. */
+.retours-form.tentee textarea:invalid { border-color: var(--retard); }
+.retours-pied { display: flex; align-items: center; gap: var(--e8); flex-wrap: wrap; }
+.retours-etat { margin: 0; font-size: var(--t2); }
+.retours-etat.ok { color: var(--calme); }
+.retours-etat.rate { color: var(--retard); }
+/* Hors de l'ecran plutot que display:none : un champ cache de cette facon est
+   quand meme envoye, ce qui est le but. */
+.retours-piege {
+  position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;
+}
+/* Le bouton porte tout son style plutot que d'emprunter .bouton-fort de cette
+   page : un fragment qui depend de la page ou il tombe est un fragment qu'on
+   casse en le deplacant. La couleur du texte vient de --sur-teinte, que le
+   socle definit dans chacun de ses cinq contextes de theme, au lieu des quatre
+   regles que le fragment ecrivait a la main pour le meme resultat. */
+.retours-envoi {
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--sur-teinte); background: var(--accent);
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  padding: var(--e4) var(--e10); min-height: var(--cible); cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.retours-envoi:hover { background: var(--accent-vif); border-color: var(--accent-vif); }
+.retours-form[data-envoi="en-cours"] .retours-envoi { opacity: .5; cursor: default; }
+/* Tant que le point d'entree n'est pas deploye. Le ton est celui d'un avis et
+   non d'une erreur : il n'y a rien a corriger pour la lectrice. */
+.retours-attente {
+  max-width: 44rem; margin: var(--e8) 0 0;
+  padding: var(--e6) var(--e8);
+  background: var(--surface-pose); border: 1px solid var(--trait);
+  border-radius: var(--r2); color: var(--encre-douce);
+}
+/* La voie du courrier porte .retours-attente (c'est un avis, pas une erreur)
+   plus cette classe, qui n'ajoute que de quoi faire ressortir la phrase qui
+   compte. */
+.retours-courrier strong { color: var(--encre); }
+/* Le filet du courrier. Il ne s'affiche qu'apres un clic, et dans tous les cas,
+   parce qu'un mailto peut ne rien faire du tout : poste sans logiciel de
+   courrier declare, sans lever d'erreur ni changer la page. Il n'y a donc pas
+   d'echec a detecter, seulement un texte a ne jamais perdre. */
+.retours-secours {
+  max-width: 44rem; margin: var(--e8) 0 0;
+  padding: var(--e6) var(--e8);
+  background: var(--surface-pose); border: 1px solid var(--trait);
+  border-radius: var(--r2);
+}
+.retours-secours-dit { margin: 0 0 var(--e6); color: var(--encre-douce); }
+.retours-secours textarea {
+  font-family: var(--corps); font-size: var(--t2); color: var(--encre);
+  background: var(--surface); border: 1px solid var(--trait-fort);
+  border-radius: var(--r2); padding: var(--e4) var(--e6);
+  width: 100%; box-sizing: border-box; resize: vertical; line-height: 1.5;
+}
+.retours-secours-pied {
+  display: flex; align-items: center; gap: var(--e8);
+  flex-wrap: wrap; margin-top: var(--e6);
+}
+/* Le bouton de copie est second : il emprunte la forme du bouton d'envoi et lui
+   laisse la couleur pleine, parce que deux boutons pleins cote a cote ne disent
+   plus lequel est le geste principal. */
+.retours-copie {
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  padding: var(--e4) var(--e10); min-height: var(--cible); cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.retours-copie:hover { background: var(--accent); color: var(--sur-teinte); }
+.retours-adresse { margin: 0; font-size: var(--t2); color: var(--encre-douce); }
+
+/* ---------- ce qui a ete signale, et ce qui a suivi ---------- */
+/* Un site sans serveur n'a qu'un magasin, la page elle-meme : les entrees
+   s'ecrivent donc a la main dans le HTML, sans fichier a charger ni requete a
+   faire. Quelques entrees par trimestre, c'est l'echelle qui convient.
+
+   Pourquoi cette section existe : une personne qui signale quelque chose sans
+   laisser d'adresse n'a aujourd'hui aucun moyen d'apprendre ce qu'on en a fait,
+   et aucun service, relais compris, ne peut joindre quelqu'un qui n'a rien
+   laisse. Reste a rendre la reponse consultable par qui revient.
+
+   CE QU'ELLE PUBLIE EST UNE REGLE, PAS UN GOUT, et dossier/repondre-aux-retours.md
+   la tient au chapitre 6 : le sujet et la suite, ecrits par qui tient la page.
+   Jamais le message recu, ni un morceau de ce message. Dans une promotion de
+   quelques dizaines de personnes qui se connaissent, une phrase recopiee
+   designe souvent qui l'a ecrite, et le nombre de signalements sur un meme
+   sujet en dit autant. Un retour qui parle d'une personne n'entre pas ici, quel
+   qu'en soit le propos.
+
+   Elle vient apres le formulaire, et non avant : on arrive sur cette page pour
+   ecrire, et le lien d'evitement du haut doit continuer de mener au champ. */
+.suivi {
+  max-width: 44rem; margin: var(--e12) 0 0;
+  padding-top: var(--e9); border-top: 1px solid var(--trait);
+}
+.suivi h2 {
+  font-family: var(--titre); font-weight: 600; margin: 0;
+  font-size: var(--t5); line-height: 1.3; text-wrap: balance;
+}
+.suivi-regle { margin: var(--e6) 0 0; font-size: var(--t2); color: var(--encre-tenue); }
+/* Sans puces : chaque entree porte deja sa tete et son titre, et un filet entre
+   deux dit la separation mieux qu'un point noir devant. La liste reste une
+   liste ordonnee : l'ordre antichronologique est une information, pas une mise
+   en forme, et la plus recente est en haut. */
+.suivi-liste { list-style: none; margin: var(--e9) 0 0; padding: 0; }
+.suivi-liste > li + li {
+  margin-top: var(--e9); padding-top: var(--e9);
+  border-top: 1px solid var(--trait);
+}
+
+/* LA TETE D'UNE ENTREE : L'ETAT, PUIS LA DATE.
+
+   L'etat porte un mot, et la pastille ne fait que le doubler. Une couleur seule
+   ne dit rien a qui ne la distingue pas, et c'est le defaut que les audits de
+   pages d'etat relevent le plus souvent ; le critere 1.4.1 des regles
+   d'accessibilite le nomme. La pastille prend donc la couleur du mot, et on
+   peut la retirer sans qu'une information disparaisse.
+
+   LE VOCABULAIRE DES ETATS EST FERME, et c'est ce qui fait la difference entre
+   un historique et une suite de notes. Quatre valeurs, pas une de plus, chacune
+   avec sa classe :
+     « En cours »             suivi-etat--cours    recu, en train d'etre verifie
+     « Corrige »              suivi-etat--corrige  le defaut etait chez nous, repare
+     « Pas de notre ressort » suivi-etat--ailleurs le fichier de l'universite dit
+                                                   ce que la page affiche
+     « Ecarte »               suivi-etat--ecarte   une idee qui ne sera pas suivie
+   Un cinquieme etat invente au moment d'ecrire une entree est le debut de la
+   fin : chacun choisirait sa nuance, et la colonne cesserait de se lire d'un
+   coup d'oeil. S'il en faut un autre un jour, il s'ajoute ici avec sa
+   definition, et le dossier la reprend. */
+.suivi-tete {
+  display: flex; align-items: baseline; gap: var(--e3) var(--e6);
+  flex-wrap: wrap; margin: 0; font-size: var(--t2);
+}
+.suivi-etat { font-weight: 600; color: var(--encre-douce); }
+.suivi-etat::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: .55em; height: .55em; margin-right: var(--e4);
+  border-radius: var(--r-cercle); background: currentColor;
+}
+.suivi-etat--corrige { color: var(--calme); }
+.suivi-etat--cours { color: var(--accent); }
+/* Les deux etats qui ne sont pas une reparation restent dans l'encre du texte :
+   ni vert, qui annoncerait une bonne nouvelle, ni rouge, qui ferait d'une idee
+   ecartee une erreur. */
+.suivi-etat--ailleurs,
+.suivi-etat--ecarte { color: var(--encre-tenue); }
+.suivi-date { color: var(--encre-tenue); }
+
+/* Le sujet, en gras et dans la police du corps : le titre de la section est
+   deja en serif, et deux niveaux de serif l'un sous l'autre se disputent. */
+.suivi-sujet {
+  margin: var(--e4) 0 0; font-size: var(--t4); font-weight: 600;
+  line-height: 1.35; text-wrap: balance;
+}
+
+/* Les deux champs du corps. Une liste de definitions plutot que deux
+   paragraphes : « ce qui n'allait pas » et « ce qui a ete fait » sont des
+   intitules, pas des phrases, et un lecteur d'ecran les annonce comme tels. */
+.suivi-detail { margin: var(--e6) 0 0; }
+.suivi-detail dt {
+  margin: var(--e6) 0 0; font-size: var(--t2); font-weight: 600;
+  color: var(--encre-tenue);
+}
+.suivi-detail dt:first-of-type { margin-top: 0; }
+.suivi-detail dd { margin: var(--e3) 0 0; color: var(--encre-douce); }
+/* La liste n'est pas exhaustive, et le dire fait partie de la regle : sans
+   cette phrase, la section promet une entree par message, ce que le premier
+   retour portant sur une personne obligerait a rompre. */
+.suivi-pied { margin: var(--e9) 0 0; font-size: var(--t2); color: var(--encre-tenue); }
+</style>
+</head>
+<body>
+<a class="evite" href="#debut">Aller au formulaire</a>
+
+<div class="page">
+<header>
+  <p class="retour"><a href="./">Retour au planning</a></p>
+  <h1>Dire ce que vous en pensez</h1>
+  <p class="chapeau">Cette page est faite pour la promotion, et elle s'améliore avec ce
+     que vous en dites. Une idée, un planning faux, un affichage illisible sur votre
+     téléphone : tout est utile, même en une phrase.</p>
+</header>
+
+<main id="debut">
+
+  <noscript>
+    <p class="retours-attente">
+      Le formulaire a besoin de JavaScript, qui est désactivé ici. Il n'est donc
+      pas affiché, plutôt que de vous faire écrire pour rien : dites-le de vive
+      voix à la personne qui tient ce planning.
+    </p>
+  </noscript>
+
+  <!-- Ni action ni adresse ici : elle vient de service.js, et de nulle part
+       ailleurs. Cache par defaut, affiche par le script une fois l'adresse
+       connue : sans script, personne n'ecrit dans un formulaire qui ne part
+       nulle part, et le <noscript> ci-dessus dit pourquoi. -->
+  <form class="retours-form" method="post" id="retours-form" hidden>
+    <div class="retours-champ">
+      <label for="retours-nature">De quoi s'agit-il ?</label>
+      <select id="retours-nature" name="nature">
+        <option value="">Je ne sais pas</option>
+        <option value="gene">Quelque chose de gênant</option>
+        <option value="donnee-fausse">Une donnée fausse</option>
+        <option value="idee">Une idée</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+
+    <div class="retours-champ">
+      <label for="retours-message">Ce que vous voulez dire</label>
+      <textarea id="retours-message" name="message" rows="5"
+                required minlength="10" maxlength="4000"
+                aria-describedby="retours-compte"></textarea>
+      <p class="retours-aide" id="retours-compte" aria-live="polite">
+        Dix caractères au moins, quatre mille au plus.
+      </p>
+    </div>
+
+    <div class="retours-champ">
+      <label for="retours-contact">Pour vous répondre, si vous le souhaitez</label>
+      <input id="retours-contact" name="contact" type="text" maxlength="200"
+             autocomplete="email" aria-describedby="retours-contact-aide">
+      <p class="retours-aide" id="retours-contact-aide">
+        Une adresse, un prénom, ou rien du tout. Sans contact, votre retour est
+        lu mais reste sans réponse.
+      </p>
+    </div>
+
+    <!-- Champ piege. Invisible a l'oeil, masque aux lecteurs d'ecran, hors du
+         parcours au clavier : seul un robot le remplit. -->
+    <div class="retours-piege" aria-hidden="true">
+      <label for="retours-naissance">Année de naissance</label>
+      <input id="retours-naissance" name="annee_de_naissance" type="text"
+             tabindex="-1" autocomplete="off">
+    </div>
+
+    <input type="hidden" name="page" value="">
+
+    <div class="retours-pied">
+      <button type="submit" class="retours-envoi">Envoyer</button>
+      <p class="retours-etat" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="retours-note">
+      Ce que vous écrivez part à la personne qui tient cette page, et nulle part
+      ailleurs. Rien n'est conservé sur le site, aucun compte n'est demandé, et
+      votre retour est supprimé une fois traité.
+    </p>
+  </form>
+
+  <!-- Le suivi. Ni script ni donnees : les entrees s'ecrivent ici, la plus
+       recente en premier, et le bloc de style plus haut dit la regle qui decide
+       de ce qui y entre. Il reste affiche quand le formulaire ne l'est pas :
+       sans JavaScript on ne peut rien signaler, mais on peut lire ce qui a ete
+       fait de ce que d'autres ont signale. -->
+  <section class="suivi" id="suivi" aria-labelledby="suivi-titre">
+    <h2 id="suivi-titre">Ce qui a été signalé, et ce qui a suivi</h2>
+    <p class="suivi-regle">
+      Les retours reçus ne sont pas publiés ici. Ce qui l'est : la date du signalement, le
+      sujet, ce qui n'allait pas et la suite qui a été donnée, écrits par la personne qui
+      tient cette page. La promotion est petite, et une phrase recopiée, même sans nom, peut
+      désigner qui l'a écrite.
+    </p>
+
+    <!-- Une entree, quatre champs, et toujours les quatre : la date du
+         signalement, l'etat, le sujet, puis ce qui n'allait pas et ce qui a ete
+         fait. L'ordre est le meme partout, pour qu'on puisse parcourir la
+         colonne des etats sans lire le reste.
+
+         Ce que ces champs decrivent est l'etat de la page, jamais le message
+         recu : « ce qui n'allait pas » raconte ce que la page affichait, et non
+         ce que quelqu'un en a dit. L'entree ne nomme pas non plus les
+         enseignants des seances en cause ; leurs noms sont dans le planning,
+         ils n'ont rien a faire ici.
+
+         La date est doublee en attribut datetime pour etre lisible par une
+         machine, et ecrite en toutes lettres pour la lectrice. -->
+    <ol class="suivi-liste">
+      <li>
+        <p class="suivi-tete">
+          <span class="suivi-etat suivi-etat--corrige">Corrigé</span>
+          <time class="suivi-date" datetime="2026-11-02">signalé le 2 novembre 2026</time>
+        </p>
+        <h3 class="suivi-sujet">Les horaires du vendredi 6 novembre après-midi.</h3>
+        <dl class="suivi-detail">
+          <dt>Ce qui n'allait pas</dt>
+          <dd>
+            La page donnait Pédagogie 1 de 14h à 16h, puis PIX de 16h à 18h, et ne
+            montrait pas les travaux de groupe. Le fichier de l'université, lui, donne
+            Pédagogie 1 de 14h à 15h, PIX de 15h15 à 16h15, et des travaux de groupe de
+            17h15 à 18h.
+          </dd>
+          <dt>Ce qui a été fait</dt>
+          <dd>
+            L'erreur venait de nous, pas du fichier, qui n'a pas bougé depuis le 20
+            octobre : la page découpait mal les créneaux d'une journée. Elle suit
+            maintenant le découpage que le classeur dessine lui-même. La correction touche
+            29 journées de l'année et fait réapparaître douze créneaux de travaux de
+            groupe qui manquaient. Rien n'a été corrigé à la main, la page continue
+            d'afficher le fichier tel qu'il est, et les bons horaires paraissent à la mise
+            à jour qui suit. Vous n'avez rien à demander à l'université.
+          </dd>
+        </dl>
+      </li>
+    </ol>
+
+    <p class="suivi-pied">
+      Tout ce qui est signalé ne se retrouve pas dans cette liste. Un retour qui parle d'une
+      personne n'y figure jamais, et une idée mise de côté pour plus tard non plus.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Planning M2 PIF-EXFA. <a href="./">Retour au planning</a> &middot;
+     <a href="aide-agenda.html">Ajouter le planning à votre agenda</a></p>
+</footer>
+</div>
+
+<!-- L'adresse du service, et le seul endroit du depot ou elle s'ecrit. Le
+     seul fichier que cette page charge en plus de ses icones. -->
+<script src="service.js"></script>
+<script>
+/* ---------- formulaire de retours ----------
+   Le formulaire a besoin de ce script, et c'est une consequence assumee de
+   l'endroit ou vivent les adresses. Elles sont dans service.js, donc rien ne
+   les ecrit dans le HTML, donc un envoi natif n'aurait nulle part a aller. Le
+   prix est la voie sans JavaScript ; ce qu'elle achete est qu'aucune adresse a
+   demi substituee ne peut partir en ligne.
+
+   TROIS ETATS, ET SERVICE.JS LES DECIDE.
+
+     window.SERVICE posee   le relais. L'envoi part sans quitter la page, la
+                            page sait s'il est arrive, et le retour peut rester
+                            anonyme.
+     window.COURRIEL posee  le logiciel de courrier de la lectrice. Rien a
+                            heberger, rien a payer. Ce que cela coute est dit
+                            dans la page avant qu'elle ecrive : son adresse part
+                            avec le message, et le site ne saura pas s'il est
+                            parti.
+     ni l'une ni l'autre    le formulaire se retire en disant pourquoi.
+
+   L'ordre n'est pas un hasard : le relais est meilleur sur les deux points qui
+   comptent, donc il passe devant des qu'il existe, et sans qu'il y ait rien a
+   defaire ici. La voie du courrier est un premier temps.
+
+   app/retour-envoye.html et app/retour-echec.html sont les pages d'arrivee de
+   la voie sans JavaScript. Elles restent : la route du relais sait encore y
+   rediriger. Aujourd'hui, personne n'y arrive depuis ce site. */
+(function () {
+  "use strict";
+  var form = document.getElementById("retours-form");
+  if (!form) { return; }
+
+  var etat = form.querySelector(".retours-etat");
+  var envoi = form.querySelector(".retours-envoi");
+  var message = form.querySelector("#retours-message");
+  var note = form.querySelector(".retours-note");
+  var CLE = "pif-exfa-retour-brouillon";
+
+  var SERVICE = typeof window.SERVICE === "string"
+    ? window.SERVICE.replace(/\/+$/, "") : "";
+  var COURRIEL = typeof window.COURRIEL === "string" ? window.COURRIEL.trim() : "";
+  var FORMULAIRE = typeof window.FORMULAIRE === "string"
+    ? window.FORMULAIRE.trim() : "";
+
+  /* Les libelles du menu, pour ecrire la nature en francais dans le sujet et le
+     corps de la lettre. Lus dans le menu lui-meme plutot que recopies ici : une
+     liste recopiee se desynchronise de celle qu'on voit. */
+  var NATURES = {};
+  (function () {
+    var choix = form.querySelectorAll('[name="nature"] option');
+    for (var i = 0; i < choix.length; i++) {
+      if (choix[i].value) {
+        NATURES[choix[i].value] = choix[i].textContent.trim().toLowerCase();
+      }
+    }
+  }());
+
+  /* La nature en francais, telle que le menu l'ecrit. */
+  function natureDite() {
+    return NATURES[form.querySelector('[name="nature"]').value] || "non précisée";
+  }
+
+  function dit(texte, classe) {
+    etat.textContent = texte;
+    etat.className = "retours-etat" + (classe ? " " + classe : "");
+  }
+
+  /* L'avis se pose avant le formulaire, dans l'ordre de lecture : un lecteur
+     d'ecran le rencontre en descendant, alors que des champs desactives
+     seraient sautes par la tabulation sans que rien n'explique pourquoi. */
+  /* Apres un envoi reussi, et une seule fois. Le bloc se pose apres le
+     formulaire plutot que dans la ligne d'etat : celle-ci est une region live,
+     qui annonce une phrase et n'est pas faite pour tenir un lien. Il n'attrape
+     pas le focus non plus, parce que la lectrice n'a rien demande : il attend
+     dans l'ordre de lecture, sous un titre, la ou on le trouve en descendant ou
+     en naviguant par titres.
+
+     Lien ordinaire et non target="_blank" : le parcours est fini, il n'y a rien
+     a garder derriere, et cette page n'a pas le script de la RGAA 13.2 qui pose
+     la mention « nouvelle fenetre » sur index.html. Un nouvel onglet sans cette
+     mention serait une faute, et l'ecrire a la main en serait une autre. */
+  var suitePosee = false;
+  function laSuite() {
+    if (suitePosee) { return; }
+    suitePosee = true;
+
+    var bloc = document.createElement("section");
+    bloc.className = "retours-suite";
+
+    var titre = document.createElement("h2");
+    titre.textContent = "Encore une chose, si vous avez huit minutes";
+    bloc.appendChild(titre);
+
+    var quoi = document.createElement("p");
+    quoi.textContent =
+      "La personne qui tient ce planning prépare une formation sur l'IA au "
+      + "travail, et préfère partir de ce dont les gens ont besoin plutôt que "
+      + "de ce qu'elle imagine. Le questionnaire finit par trois cases "
+      + "décochées : la synthèse des résultats et une fiche sur les données à "
+      + "ne pas confier à une IA, un échange de trente minutes, ou être prévenu "
+      + "du lancement de la formation et de son tarif. Votre adresse n'est "
+      + "demandée que si vous en cochez une.";
+    bloc.appendChild(quoi);
+
+    /* La phrase qui compte le plus ici. La lectrice vient d'envoyer un retour :
+       rien ne doit laisser croire qu'il sera lu autrement selon qu'elle repond
+       ou non. */
+    var rien = document.createElement("p");
+    rien.className = "sans-condition";
+    rien.textContent =
+      "Répondre ou non ne change rien à votre retour, qui est lu dans les "
+      + "deux cas.";
+    bloc.appendChild(rien);
+
+    var ou = document.createElement("p");
+    var lien = document.createElement("a");
+    lien.href = "https://tally.so/r/7XXA9P?source=retour";
+    lien.textContent = "Répondre au questionnaire";
+    ou.appendChild(lien);
+    bloc.appendChild(ou);
+
+    form.parentNode.insertBefore(bloc, form.nextSibling);
+  }
+
+  function avis(classes) {
+    var p = document.createElement("p");
+    p.className = classes;
+    form.parentNode.insertBefore(p, form);
+    return p;
+  }
+
+  /* D'ou vient le retour, pour le situer sans rien demander. La lectrice arrive
+     d'une page du site et son navigateur le dit deja ; on ne garde que le
+     chemin, jamais la requete ni le fragment, qui pourraient porter autre
+     chose. Vide si elle est arrivee directement. */
+  function provenance() {
+    try {
+      if (document.referrer) {
+        var u = new URL(document.referrer);
+        if (u.origin === location.origin) { return u.pathname.slice(0, 120); }
+      }
+    } catch (e) { /* un referrer illisible ne vaut pas une panne */ }
+    return "";
+  }
+
+  /* Le brouillon, garde le temps de la session : personne ne doit retaper son
+     message parce qu'un envoi a echoue ou qu'un logiciel de courrier ne s'est
+     pas ouvert. */
+  function gardeLeBrouillon() {
+    try {
+      var garde = sessionStorage.getItem(CLE);
+      if (garde && !message.value) { message.value = garde; }
+    } catch (e) { /* navigation privee, stockage refuse : sans importance */ }
+    message.addEventListener("input", function () {
+      try { sessionStorage.setItem(CLE, message.value); } catch (e) { }
+    });
+  }
+
+  /* La nature choisie dans le bandeau d'une autre page, quand il y en a une.
+     Le bandeau pose « ?nature=idee » : la lectrice a deja repondu a la premiere
+     question, et retrouver le menu sur « Je ne sais pas » lui demanderait de
+     repondre deux fois.
+
+     Lu contre NATURES, qui est construit depuis le menu lui-meme : une valeur
+     inventee dans l'adresse ne peut donc pas creer une nature qui n'existe pas,
+     elle est simplement ignoree. Et la requete ne part pas avec le retour :
+     provenance() ne garde que le chemin du referent.
+
+     Pose par .value et non setAttribute, a l'inverse du champ ci-dessous :
+     apres un envoi reussi, form.reset() doit bien ramener le menu sur « Je ne
+     sais pas ». Un second message ecrit dans la foulee n'herite pas de la
+     nature du premier. */
+  (function () {
+    var demandee = new URLSearchParams(location.search).get("nature");
+    if (demandee && NATURES[demandee]) {
+      form.querySelector('[name="nature"]').value = demandee;
+    }
+  }());
+
+  /* setAttribute et non .value : form.reset(), apres un envoi reussi, rend
+     aux champs la valeur de leur attribut. Pose par .value, le chemin
+     disparaissait des le premier envoi, et un second retour ecrit dans la
+     foulee partait sans dire d'ou il venait. */
+  form.querySelector('[name="page"]').setAttribute("value", provenance());
+
+  if (SERVICE) { parLeRelais(); }
+  else if (FORMULAIRE) { parLeService(); }
+  else if (COURRIEL) { parLeCourrier(); }
+  else { aucuneVoie(); }
+
+  // --------------------------------------------------------------- aucune ---
+  /* Vide est un etat, pas un oubli. C'est tout le gain du deplacement des
+     adresses dans service.js : une adresse a moitie posee ne ressemble pas a
+     une adresse. */
+  function aucuneVoie() {
+    avis("retours-attente").textContent =
+      "Le moyen d'acheminer les retours n'est pas encore en place. Écrire ici ne "
+      + "mènerait nulle part, donc le formulaire est retiré plutôt que de vous "
+      + "faire écrire pour rien. En attendant, dites-le de vive voix à la "
+      + "personne qui tient ce planning.";
+  }
+
+  // --------------------------------------------------------------- reseau ---
+  /* Les deux voies qui envoient pour de bon (le relais, et un service de
+     formulaires) ne different que par trois choses : l'adresse jointe, ce
+     qu'on lui poste, et comment lire ce qu'elle repond. Elles sont donc
+     decrites par une « porte », et tout le reste ne s'ecrit qu'une fois : le
+     brouillon garde, le bouton rendu, et la distinction entre un refus du
+     service et une panne de reseau, qui ne se disent pas de la meme facon. */
+  function envoieParLeReseau(porte) {
+    form.action = porte.adresse;
+    form.hidden = false;
+    gardeLeBrouillon();
+
+    /* L'adresse de repli, si un envoi echoue. C'est celle du courrier quand
+       elle est posee : la meme, et au meme endroit. Vide, le message d'echec se
+       contente de dire que le texte est garde. */
+    var ADRESSE_DE_REPLI = COURRIEL;
+
+    form.addEventListener("submit", function (evenement) {
+      form.classList.add("tentee");
+      if (!form.checkValidity()) { return; }    // le navigateur dit quoi corriger
+      if (!window.fetch) { return; }            // envoi natif, rien a faire ici
+      evenement.preventDefault();
+
+      form.dataset.envoi = "en-cours";
+      envoi.disabled = true;
+      dit("Envoi en cours.");
+
+      fetch(porte.adresse, {
+        method: "POST",
+        headers: porte.entetes,
+        body: JSON.stringify(porte.charge())
+      }).then(function (reponse) {
+        /* Un corps illisible n'est pas une panne en soi : la porte sait encore
+           trancher sur le seul code HTTP. */
+        return reponse.json().catch(function () { return null; })
+          .then(function (corps) { return porte.lit(reponse, corps); });
+      }).then(function (verdict) {
+        /* Le refus porte la phrase du service dans une propriete a lui, et non
+           dans le message de l'Error. Le .catch plus bas attrape aussi les
+           pannes levees par fetch, dont le message est celui du navigateur et
+           en anglais : « Failed to fetch ». Sans cette distinction, c'est ce
+           texte-la que la lectrice lisait des que le reseau coupait, ce qui est
+           pourtant la panne la plus probable des deux. */
+        if (!verdict.ok) {
+          var refus = new Error("refus");
+          refus.dire = verdict.dire || "";
+          throw refus;
+        }
+        form.reset();
+        try { sessionStorage.removeItem(CLE); } catch (e) { }
+        dit("Merci. Votre retour est parti.", "ok");
+        laSuite();
+      }).catch(function (erreur) {
+        /* Le brouillon reste en place : personne ne doit retaper son message.
+
+           Quand le service a dit pourquoi il refuse, sa phrase vaut mieux que
+           la notre et elle dit deja quoi faire : on n'ajoute que la garde du
+           texte. Ajouter aussi le conseil generique donnait deux delais qui se
+           contredisent, « reessayez dans un quart d'heure » suivi de « vous
+           pouvez reessayer dans un moment ». */
+        if (erreur && erreur.dire) {
+          dit(erreur.dire + " Votre texte est gardé ici.", "rate");
+        } else if (ADRESSE_DE_REPLI) {
+          dit("L'envoi a échoué. Votre texte est gardé ici, et vous pouvez l'écrire à "
+              + ADRESSE_DE_REPLI + ".", "rate");
+        } else {
+          dit("L'envoi a échoué. Votre texte est gardé ici, vous pouvez réessayer "
+              + "dans un moment.", "rate");
+        }
+      }).then(function () {
+        delete form.dataset.envoi;
+        envoi.disabled = false;
+      });
+    });
+  }
+
+  /* Un champ que la lectrice ne voit pas et que le service attend. On pose
+     l'attribut, pas seulement la propriete : sinon form.reset() le vide, et la
+     voie sans JavaScript cesserait de marcher apres le premier envoi. */
+  function champCache(nom, valeur) {
+    var champ = document.createElement("input");
+    champ.type = "hidden";
+    champ.name = nom;
+    champ.setAttribute("value", valeur);
+    form.appendChild(champ);
+  }
+
+  // --------------------------------------------------------------- relais ---
+  function parLeRelais() {
+    /* La route du relais qui recoit les retours. L'autre, /c/<etiquette>, garde
+       les casiers de la synchronisation : meme service, meme port, rien de
+       commun d'autre. Voir relais/serveur.js. */
+    envoieParLeReseau({
+      adresse: SERVICE + "/retour",
+      entetes: { "content-type": "application/json" },
+      charge: function () {
+        return {
+          message: message.value,
+          nature: form.querySelector('[name="nature"]').value,
+          contact: form.querySelector('[name="contact"]').value,
+          page: form.querySelector('[name="page"]').value
+        };
+      },
+      lit: function (reponse, corps) {
+        /* Le relais repond du JSON et met sa phrase de refus dans « dire » :
+           c'est la sienne qu'on montre, puisqu'elle est ecrite pour la
+           lectrice et dit deja quoi faire. */
+        if (!corps) { return { ok: reponse.ok, dire: "" }; }
+        return {
+          ok: !!corps.ok,
+          dire: typeof corps.dire === "string" ? corps.dire : ""
+        };
+      }
+    });
+  }
+
+  // -------------------------------------------------------------- service ---
+  /* Un service de formulaires : il recoit l'envoi et le remet par courriel.
+
+     Ce qu'il apporte par rapport au courrier : l'envoi part vraiment, depuis
+     n'importe quel poste, sans dependre d'un logiciel de courrier installe, et
+     l'adresse de destination n'est nulle part dans la page. La cle, elle, est
+     publique par construction : elle ne donne acces a rien, elle designe la
+     boite a servir.
+
+     Ce qu'il coute : un tiers voit passer le message. La note du pied disait
+     « et nulle part ailleurs » ; elle ne peut plus le dire. */
+  function parLeService() {
+    envoieParLeReseau({
+      adresse: "https://api.web3forms.com/submit",
+      entetes: {
+        "content-type": "application/json",
+        "accept": "application/json"
+      },
+      charge: function () {
+        var contact = form.querySelector('[name="contact"]').value.trim();
+        var charge = {
+          access_key: FORMULAIRE,
+          subject: "Retour sur le planning : " + natureDite(),
+          from_name: "Planning M2 PIF-EXFA",
+          nature: natureDite(),
+          page: form.querySelector('[name="page"]').value || "non précisée",
+          contact: contact || "aucun",
+          message: message.value,
+          /* Le piege de cette page, rendu sous le nom que le service attend :
+             c'est lui qui ecarte l'envoi, et nous qui gardons le champ. */
+          botcheck: !!form.querySelector('[name="annee_de_naissance"]').value
+        };
+        /* Repondre d'un clic quand une adresse a ete laissee, et seulement
+           alors : un « replyto » qui n'est pas une adresse ferait refuser tout
+           l'envoi, pour un confort qui n'etait pas demande. */
+        if (contact.indexOf("@") > 0) { charge.replyto = contact; }
+        return charge;
+      },
+      lit: function (reponse, corps) {
+        /* Le service dit « success », pas « ok ». Sa phrase est en anglais et
+           s'adresse a qui a pose la cle, pas a qui ecrit : on ne la montre
+           pas, le message generique dit deja quoi faire. */
+        if (!corps) { return { ok: reponse.ok, dire: "" }; }
+        return { ok: corps.success === true, dire: "" };
+      }
+    });
+
+    /* La voie sans JavaScript reste praticable : le service accepte un envoi de
+       formulaire ordinaire, a condition que la cle y soit et qu'on lui dise ou
+       renvoyer la lectrice ensuite. */
+    champCache("access_key", FORMULAIRE);
+    champCache("redirect", new URL("retour-envoye.html", location.href).href);
+
+    /* Le meme « replyto » pour cette voie-la. La charge JSON le pose elle-meme,
+       mais l'envoi natif ne porte que les champs presents dans le document :
+       une adresse laissee partait donc sans que la reponse puisse arriver, et la
+       page de confirmation promet le contraire. Le cas est rare au point d'etre
+       theorique, un navigateur qui execute ce script sans connaitre fetch, et
+       c'est bien pour cela qu'il valait d'etre corrige : personne ne l'aurait
+       jamais vu echouer.
+
+       Le champ entre dans la page au moment de l'envoi et seulement s'il y a une
+       adresse. Ni vide ni invalide : un champ reserve mal rempli peut faire
+       refuser tout l'envoi, et quatre cents mots avec lui. La valeur s'ecrit
+       dans la propriete et non dans l'attribut, a l'inverse de champCache, pour
+       que form.reset() l'efface apres un envoi reussi : l'adresse de la
+       personne d'avant n'a rien a faire dans un onglet qu'une autre reprend. */
+    var repondreA = document.createElement("input");
+    repondreA.type = "hidden";
+    repondreA.name = "replyto";
+    form.addEventListener("submit", function () {
+      var laisse = form.querySelector('[name="contact"]').value.trim();
+      if (laisse.indexOf("@") > 0) {
+        repondreA.value = laisse;
+        if (!repondreA.parentNode) { form.appendChild(repondreA); }
+      } else if (repondreA.parentNode) {
+        form.removeChild(repondreA);
+      }
+    });
+
+    /* Ce que la note promettait n'est plus exact, donc la note change. Le
+       contact reste facultatif, et c'est lui seul qui decide si le retour est
+       anonyme : on continue de le dire. */
+    if (note) {
+      note.textContent =
+        "Ce que vous écrivez est remis par courriel à la personne qui tient cette "
+        + "page, en passant par Web3Forms, un service qui ne fait que cela. Le "
+        + "site n'en garde rien, aucun compte n'est demandé, et le contact reste "
+        + "facultatif : sans lui, le retour est anonyme.";
+    }
+  }
+
+  // ------------------------------------------------------------- courrier ---
+  /* Ce qu'un « mailto » peut porter. La norme n'en fixe pas la longueur, les
+     systemes si : autour de deux mille caracteres pour l'URL entiere, au-dela
+     de quoi certains coupent le corps en silence. On s'arrete avant, et quand
+     ca ne passe pas, on ne coupe rien : on propose de copier. Le formulaire
+     accepte quatre mille caracteres parce que le relais les accepte ; c'est
+     donc un cas normal et non une erreur de la lectrice. */
+  var PLAFOND_MAILTO = 1800;
+
+  function parLeCourrier() {
+    form.hidden = false;
+    gardeLeBrouillon();
+
+    /* Le bouton dit ce qu'il fait. « Envoyer » serait faux : il ouvre un
+       logiciel de courrier, et c'est la lectrice qui envoie. */
+    envoi.textContent = "Préparer le message";
+
+    /* Le champ de contact n'a plus de sens ici : elle ecrit depuis sa propre
+       adresse, donc la reponse a deja ou aller. Le laisser demanderait deux
+       fois la meme chose, et son « ou rien du tout » serait un mensonge. */
+    var contact = form.querySelector("#retours-contact");
+    var champContact = contact && contact.closest(".retours-champ");
+    if (champContact) { champContact.hidden = true; }
+
+    /* Ce que cette voie change, dit avant d'ecrire et non apres. Les deux
+       points ne sont pas du meme ordre : le premier est une perte pour la
+       lectrice, le second une limite du site, et c'est le premier qui est en
+       gras. */
+    var a = avis("retours-attente retours-courrier");
+    a.appendChild(document.createTextNode(
+      "Ce planning n'a pas encore de service pour acheminer les retours, donc ce "
+      + "formulaire prépare un message dans votre propre logiciel de courrier, et "
+      + "c'est vous qui l'envoyez. Deux conséquences, qu'il vaut mieux lire avant "
+      + "d'écrire : "));
+    var fort = document.createElement("strong");
+    fort.textContent = "votre adresse de courrier partira avec le message";
+    a.appendChild(fort);
+    a.appendChild(document.createTextNode(
+      ", donc ce retour ne peut pas être anonyme ; et le site ne saura pas si vous "
+      + "l'avez envoyé, donc il ne vous dira pas que c'est parti."));
+
+    /* La note du pied disait « aucun compte n'est demandé », ce qui cesse
+       d'etre vrai des qu'il faut un logiciel de courrier. */
+    if (note) {
+      note.textContent = "Ce que vous écrivez part à la personne qui tient cette "
+        + "page, et nulle part ailleurs. Le site n'en garde rien : le message vit "
+        + "dans votre logiciel de courrier jusqu'à ce que vous l'envoyiez, et il "
+        + "est supprimé une fois traité.";
+    }
+
+    var derniereLettre = "";
+    var filet = null;
+
+    /* La lettre, telle qu'elle arrivera. Les sauts de ligne sont des CRLF :
+       c'est ce que demande la norme du mailto, qui decrit le corps comme des
+       lignes separees par CRLF. L'adresse n'est pas encodee : elle vient de
+       service.js, pas de la page, et « mailto:nom@exemple.fr » est la forme
+       canonique. */
+    function lettre() {
+      var dite = natureDite();
+      var page = form.querySelector('[name="page"]').value;
+      derniereLettre = [
+        "Nature : " + dite,
+        "Page : " + (page || "non précisée"),
+        "",
+        message.value,
+        "",
+        "Écrit depuis « Dire ce qui ne va pas », sur le planning M2 PIF-EXFA."
+      ].join("\r\n");
+      return "mailto:" + COURRIEL
+        + "?subject=" + encodeURIComponent("Retour sur le planning : " + dite)
+        + "&body=" + encodeURIComponent(derniereLettre);
+    }
+
+    form.addEventListener("submit", function (evenement) {
+      form.classList.add("tentee");
+      if (!form.checkValidity()) { return; }
+      evenement.preventDefault();
+
+      var url = lettre();
+      if (url.length > PLAFOND_MAILTO) {
+        montreLeFilet("Votre message est trop long pour être passé à un logiciel "
+          + "de courrier : certains le couperaient sans rien dire. Copiez-le "
+          + "d'ici et envoyez-le vous-même : rien n'est perdu.");
+        dit("Trop long pour être passé au courrier. Le texte est ici, entier.", "rate");
+        return;
+      }
+
+      /* Si aucun logiciel de courrier n'est declare (un poste de salle
+         informatique, souvent), ceci ne fait rien du tout : pas d'erreur, pas
+         de navigation, rien a detecter. C'est pourquoi le filet s'affiche dans
+         tous les cas et non seulement en cas d'echec. */
+      window.location.href = url;
+      montreLeFilet("Votre logiciel de courrier devrait s'ouvrir, le message "
+        + "déjà écrit. S'il ne s'est rien passé, copiez le message d'ici.");
+      dit("Le message ne part que lorsque vous l'envoyez depuis votre courrier.");
+    });
+
+    // Construit une fois : deux clics ne doivent pas empiler deux filets.
+    function montreLeFilet(phrase) {
+      if (!filet) { filet = construitLeFilet(); }
+      filet.querySelector(".retours-secours-dit").textContent = phrase;
+      filet.querySelector("textarea").value = derniereLettre;
+      filet.hidden = false;
+      if (filet.scrollIntoView) {
+        filet.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function construitLeFilet() {
+      var bloc = document.createElement("div");
+      bloc.className = "retours-secours";
+
+      var phrase = document.createElement("p");
+      phrase.className = "retours-secours-dit";
+      phrase.setAttribute("role", "status");
+      phrase.setAttribute("aria-live", "polite");
+      bloc.appendChild(phrase);
+
+      var zone = document.createElement("textarea");
+      zone.rows = 8;
+      zone.readOnly = true;
+      zone.setAttribute("aria-label", "Le message à copier");
+      bloc.appendChild(zone);
+
+      var pied = document.createElement("div");
+      pied.className = "retours-secours-pied";
+
+      var bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "retours-copie";
+      bouton.textContent = "Copier le message";
+      bouton.addEventListener("click", function () { copie(zone, bouton); });
+      pied.appendChild(bouton);
+
+      /* L'adresse en clair, et cliquable. C'est le seul endroit de la page ou
+         elle apparait, et elle y est posee par le script : aucun attribut du
+         HTML ne la porte, donc les moissonneurs qui ne lisent que le HTML ne la
+         trouvent pas. Ceux qui executent le JavaScript, si : voir service.js,
+         qui dit ce que cela vaut et ce que cela ne vaut pas. */
+      var ou = document.createElement("p");
+      ou.className = "retours-adresse";
+      ou.appendChild(document.createTextNode("À envoyer à "));
+      var lien = document.createElement("a");
+      lien.href = "mailto:" + COURRIEL;
+      lien.textContent = COURRIEL;
+      ou.appendChild(lien);
+      pied.appendChild(ou);
+
+      bloc.appendChild(pied);
+      form.parentNode.insertBefore(bloc, form.nextSibling);
+      return bloc;
+    }
+
+    /* Deux chemins, et le second n'est pas un repli honteux : l'API du
+       presse-papier demande une page servie en HTTPS et une permission que
+       certains navigateurs refusent. Quand elle manque, on selectionne le texte
+       et on dit quoi taper, ce qui marche partout. */
+    function copie(zone, bouton) {
+      function rend(mot) {
+        bouton.textContent = mot;
+        setTimeout(function () { bouton.textContent = "Copier le message"; }, 4000);
+      }
+      function aLaMain() {
+        zone.focus();
+        zone.select();
+        rend("Sélectionné : Ctrl+C");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(zone.value).then(function () {
+          rend("Copié");
+        }).catch(aLaMain);
+        return;
+      }
+      aLaMain();
+    }
+  }
+}());
+</script>
+</body>
+</html>

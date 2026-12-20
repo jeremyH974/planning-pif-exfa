@@ -1,0 +1,217 @@
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--corps);
+  font-size: var(--t4);
+  line-height: 1.6;
+  padding: 0 var(--e8) var(--e13);
+  padding-left: max(var(--e8), env(safe-area-inset-left));
+  padding-right: max(var(--e8), env(safe-area-inset-right));
+}
+.page { max-width: var(--lecture); margin: 0 auto; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-vif); }
+
+/* Texte lu mais non affiche, pour la mention de nouvelle fenetre. */
+
+header { padding: var(--e11) 0 var(--e8); }
+.retour { font-size: var(--t3); margin: 0 0 var(--e8); }
+h1 {
+  font-family: var(--titre); font-weight: 600;
+  font-size: clamp(var(--t7), 1.3rem + 2vw, var(--t8));
+  line-height: 1.15; margin: 0 0 var(--e6);
+}
+.chapeau { font-size: var(--t5); color: var(--encre-douce); margin: 0; max-width: 36rem; }
+
+h2 {
+  font-family: var(--titre); font-weight: 600;
+  font-size: clamp(var(--t6), 1.1rem + 1vw, var(--t7));
+  line-height: 1.2; margin: 0 0 var(--e6);
+}
+h3 {
+  font-family: var(--corps); font-weight: 700; font-size: var(--t4);
+  margin: var(--e10) 0 var(--e4); color: var(--encre);
+}
+p { margin: 0 0 var(--e6); }
+
+section.bloc {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: var(--r3);
+  padding: var(--e10) var(--e8);
+  margin: var(--e10) 0;
+  box-shadow: var(--ombre);
+}
+@media (min-width: 34rem) { section.bloc { padding: var(--e11); } }
+section.bloc > :last-child { margin-bottom: 0; }
+
+.rang {
+  display: inline-block;
+  font-size: var(--t1); font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: var(--e4);
+}
+
+/* ---------- le choix du calendrier et l'adresse ---------- */
+.segments {
+  display: flex; flex-wrap: wrap; gap: var(--e2);
+  background: var(--surface-creuse);
+  border-radius: var(--r-commande); padding: var(--e2);
+  margin-bottom: var(--e6);
+}
+.segment {
+  flex: 1 1 8rem; min-height: 2.75rem;
+  border: 1px solid transparent; border-radius: var(--r-commande);
+  background: transparent; color: var(--encre-douce);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  cursor: pointer; padding: var(--e4);
+}
+.segment[aria-checked="true"] {
+  background: var(--surface); color: var(--accent);
+  border-color: var(--trait-fort); box-shadow: var(--ombre);
+}
+.boite-adresse { margin: var(--e6) 0; }
+.boite-adresse label { display: block; font-size: var(--t3); color: var(--encre-tenue); margin-bottom: var(--e2); }
+.ligne { display: flex; flex-wrap: wrap; gap: var(--e4); }
+.champ-adresse {
+  flex: 1 1 14rem; min-width: 0; min-height: 2.75rem;
+  font-family: var(--donnee); font-size: var(--t2);
+  padding: var(--e4); color: var(--encre);
+  background: var(--surface-pose);
+  border: 1px solid var(--trait-fort); border-radius: var(--r-commande);
+}
+.bouton-fort {
+  min-height: 2.75rem; padding: var(--e4) var(--e8);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--sur-teinte); background: var(--accent);
+  border: 1px solid var(--accent); border-radius: var(--r-commande); cursor: pointer;
+}
+.bouton-fort:hover { background: var(--accent-vif); border-color: var(--accent-vif); }
+.etat { font-size: var(--t3); color: var(--calme); margin: var(--e4) 0 0; min-height: 1.4em; }
+/* Sur un telephone, le champ ne montre que le debut de l'adresse, et ce qui
+   distingue les trois calendriers est a la fin. Le nom est donc ecrit en
+   clair sous le champ, puisque personne ne doit avoir a lire une adresse
+   pour savoir ce qu'il ajoute. */
+.quel-cal { font-size: var(--t3); color: var(--encre-tenue); margin: var(--e4) 0 0; }
+.quel-cal strong { color: var(--encre); font-weight: 600; }
+
+.raccourci {
+  display: inline-block; margin-bottom: var(--e6);
+  padding: var(--e4) var(--e8); min-height: 2.75rem;
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  background: var(--accent-doux); color: var(--accent);
+  font-weight: 600; font-size: var(--t3); text-decoration: none;
+}
+
+/* ---------- le choix de la plateforme ---------- */
+.plateformes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e6); }
+@media (min-width: 34rem) { .plateformes { grid-template-columns: 1fr 1fr; } }
+/* Pas de liseré d'accent sur le côté de ces cartes : elles ont déjà un filet
+   et un fond, et la bordure n'ajouterait aucune information. Le nom de la
+   plateforme porte la couleur du lien, ce qu'il est. */
+.plateformes a {
+  display: block; height: 100%;
+  background: var(--surface-pose);
+  border: 1px solid var(--trait);
+  border-radius: var(--r2); padding: var(--e6) var(--e8);
+  text-decoration: none; color: var(--encre);
+}
+.plateformes a:hover { background: var(--accent-doux); border-color: var(--trait-fort); }
+.plateformes b { display: block; font-size: var(--t4); color: var(--accent); }
+.plateformes span { display: block; font-size: var(--t3); color: var(--encre-douce); line-height: 1.45; }
+
+/* ---------- les etapes ---------- */
+ol.pas { list-style: none; counter-reset: pas; margin: 0; padding: 0; }
+ol.pas > li {
+  counter-increment: pas; position: relative;
+  padding: 0 0 var(--e10) var(--e12); margin: 0;
+}
+ol.pas > li::before {
+  content: counter(pas);
+  position: absolute; left: 0; top: .05rem;
+  width: 1.85rem; height: 1.85rem; border-radius: var(--r-cercle);
+  background: var(--accent); color: var(--sur-teinte);
+  font-weight: 700; font-size: var(--t4);
+  display: grid; place-items: center;
+}
+ol.pas > li::after {
+  content: ""; position: absolute;
+  left: .9rem; top: 2.2rem; bottom: .4rem; width: 1px;
+  background: var(--trait);
+}
+ol.pas > li:last-child { padding-bottom: 0; }
+ol.pas > li:last-child::after { display: none; }
+ol.pas > li > :last-child { margin-bottom: 0; }
+
+figure.sch {
+  margin: var(--e6) 0 0; padding: var(--e6);
+  background: var(--surface-pose);
+  border: 1px solid var(--trait); border-radius: var(--r2);
+}
+figure.sch svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+figure.sch.petit svg { max-width: 15rem; }
+figure.sch.large svg { max-width: 24rem; }
+figcaption { font-size: var(--t2); color: var(--encre-tenue); margin-top: var(--e4); line-height: 1.45; }
+
+/* Les pieces des schemas. Le texte reste du texte, donc il se cherche, se
+   traduit et grossit avec la page. */
+.cadre { fill: var(--surface); stroke: var(--trait-fort); stroke-width: 1.2; }
+.panneau { fill: var(--surface-pose); stroke: var(--trait); stroke-width: 1; }
+.creux { fill: var(--surface-creuse); stroke: none; }
+.ligne-fine { stroke: var(--trait); stroke-width: 1; fill: none; }
+.mot { font-family: var(--corps); font-size: var(--t0); fill: var(--encre); }
+.mot.gras { font-weight: 700; }
+.mot.petit { font-size: var(--t0); fill: var(--encre-tenue); }
+.mot.mono { font-family: var(--donnee); font-size: var(--t0); fill: var(--encre-douce); }
+.mot.pose { fill: var(--sur-teinte); }
+.plein { fill: var(--accent); stroke: none; }
+.vise { fill: none; stroke: var(--accent-vif); stroke-width: 2.4; stroke-dasharray: 5 4; }
+.doux { fill: var(--accent-doux); stroke: none; }
+.fleche { stroke: var(--trait-fort); stroke-width: 1.6; fill: none; }
+
+/* ---------- pannes, notes ---------- */
+/* Un filet d'un pixel, assez pour grouper les pannes et les distinguer de la
+   prose, trop peu pour ressembler à un onglet latéral. */
+.panne {
+  border-left: 1px solid var(--trait);
+  padding: 0 0 0 var(--e6); margin: 0 0 var(--e6);
+  font-size: var(--t4);
+}
+.panne .signe { display: block; font-weight: 600; color: var(--encre); }
+.note {
+  background: var(--proche-fond); color: var(--encre);
+  border: 1px solid var(--trait); border-radius: var(--r2);
+  padding: var(--e6) var(--e8); margin: var(--e8) 0; font-size: var(--t4);
+}
+.note > :last-child { margin-bottom: 0; }
+.appareil {
+  background: var(--calme-fond); border: 1px solid var(--trait);
+  border-radius: var(--r2); padding: var(--e6) var(--e8);
+  margin: var(--e8) 0; font-size: var(--t4);
+}
+details {
+  border: 1px solid var(--trait); border-radius: var(--r2);
+  padding: var(--e4) var(--e6); margin: var(--e8) 0;
+  background: var(--surface-pose);
+}
+summary { cursor: pointer; font-weight: 600; font-size: var(--t4); padding: var(--e4) 0; }
+details > :last-child { margin-bottom: var(--e4); }
+.sources { font-size: var(--t3); }
+.sources li { margin-bottom: var(--e4); }
+.sources a { word-break: break-word; }
+footer { font-size: var(--t3); color: var(--encre-tenue); padding-top: var(--e10); }
+
+@media print {
+  body { padding: 0; font-size: var(--papier); }
+  .evite, .segments, .bouton-fort, .raccourci, .plateformes, .etat { display: none !important; }
+  section.bloc { box-shadow: none; page-break-inside: avoid; border-color: #999; }
+  ol.pas > li { page-break-inside: avoid; }
+  figure.sch { page-break-inside: avoid; }
+  a { color: #000; }
+  .champ-adresse { border: none; padding-left: 0; }
+}

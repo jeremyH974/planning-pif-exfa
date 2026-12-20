@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Le point d'entree des retours redirige ici quand l'envoi echoue et que le
+     navigateur n'a pas execute le script. Page autonome : elle ne depend
+     d'aucun style des autres pages, puisqu'elle est servie seule.
+
+     Elle n'affiche aucune adresse de contact, et ce n'est pas un oubli. Aucune
+     adresse n'est publiee pour ce projet a ce jour, et en inventer une ou
+     laisser un gabarit ici le mettrait en ligne tel quel. Si une adresse est un
+     jour arretee, le paragraphe qui l'indique se pose a l'endroit marque plus
+     bas, et nulle part ailleurs dans cette page. L'adresse elle-meme, le jour ou
+     il y en a une, s'ecrit dans window.COURRIEL de app/service.js. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L'envoi a échoué</title>
+<style>
+  :root {
+    --fond: #f1f4f8; --surface: #ffffff; --encre: #11161f;
+    --encre-douce: #455063; --accent: #1f4f8f; --retard: #94202f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0f1319; --surface: #171d26; --encre: #e8ecf3;
+      --encre-douce: #aab4c4; --accent: #8fb4e8; --retard: #e8909b;
+    }
+  }
+  body {
+    margin: 0; padding: 2rem 1rem; background: var(--fond); color: var(--encre);
+    font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; line-height: 1.6;
+  }
+  main {
+    max-width: 34rem; margin: 0 auto; background: var(--surface);
+    padding: 1.5rem; border-radius: .5rem;
+  }
+  h1 { font-family: Spectral, Georgia, serif; font-size: 1.5rem; margin: 0 0 .75rem; }
+  p { color: var(--encre-douce); }
+  .marque { color: var(--retard); font-weight: 600; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="marque">L'envoi a échoué.</span> Votre message n'est pas parti.</h1>
+  <p>
+    Le service qui achemine les retours n'a pas répondu. Votre texte n'a pas été
+    conservé par cette page, il faut donc le réécrire, et nous en sommes désolés.
+  </p>
+  <p>
+    Vous pouvez réessayer dans un moment depuis la page d'aide. Si l'échec se
+    répète, dites-le de vive voix à la personne qui tient ce planning : c'est
+    moins commode et cela marche toujours.
+  </p>
+  <p>
+    Et s'il s'agit d'une erreur dans un cours ou dans un travail à rendre,
+    l'enseignant concerné est de toute façon mieux placé que nous pour la
+    corriger à la source.
+  </p>
+  <!-- Si une adresse de contact est un jour publiee, son paragraphe se pose
+       ici, et seulement ici. -->
+  <p><a href="dire.html">Retourner au formulaire</a> ou <a href="index.html">au planning</a>.</p>
+</main>
+</body>
+</html>

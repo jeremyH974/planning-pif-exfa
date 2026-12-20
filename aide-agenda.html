@@ -1,0 +1,1669 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Ajouter le planning à son agenda, pas à pas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Marche à suivre illustrée pour abonner Google Agenda, un téléphone Android, un iPhone ou Outlook au planning du M2 PIF-EXFA.">
+<link rel="manifest" href="manifeste.json">
+<meta name="theme-color" content="#f1f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-ios-180.png">
+
+<style id="socle">
+/* ---------------------------------------------------------------------------
+   Le socle du site : les polices et les jetons, et rien d'autre.
+
+   Ce fichier est la source unique. scripts/socle.py le recopie dans les quatre
+   pages, a l'interieur de leur balise de style portant l'identifiant « socle ».
+   Il ne faut donc pas modifier ces blocs dans les pages : ils sont ecrases au
+   prochain passage du script. Tout se change ici, puis
+   `python -I scripts/socle.py` repose le socle partout.
+
+   Ce fichier ne doit jamais ecrire une balise de style fermante, meme dans un
+   commentaire : elle couperait la balise de la page qui l'accueille. Le script
+   refuse d'ecrire si le cas se presente.
+
+   Les quatre pages restent autonomes, chacune portant sa copie. C'est
+   necessaire : la page du planning est aussi publiee en Artifact, et un
+   hebergeur statique ne fournit pas d'enveloppe.
+
+   Ce que ces jetons veulent dire et quand les employer : dossier/design-systeme.md
+   Comment reprendre ce socle dans un autre projet : socle/LISEZ-MOI.md
+
+   Deux passages de ce fichier appartiennent a ce planning et se jettent si on
+   le reprend ailleurs : les douze teintes de matiere et les trois mesures de
+   l'agenda. Les deux portent la mention PROPRE A CE PLANNING.
+   --------------------------------------------------------------------------- */
+
+/* Les trois familles sont servies depuis app/polices/ et non depuis Google, pour
+   qu'ouvrir la page n'envoie l'adresse IP de personne a un tiers. Les regles
+   ci-dessous sont celles que Google servait, a l'adresse des fichiers pres, donc
+   la page rend exactement la meme chose. Plages latin et latin-ext seulement.
+   Les licences voyagent avec les fichiers, voir app/polices/LISEZ-MOI.txt. */
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(polices/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-italique-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-italique-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(polices/spectral-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/spectral-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(polices/spectral-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Coquille d'agenda : un rail de navigation a gauche, la grille a droite, comme
+   dans les agendas que tout le monde connait. Sous 68rem le rail disparait et
+   la page redevient une colonne a onglets. Tout etat est ecrit en mots et porte
+   par une forme en plus d'etre colore, pour que la page reste lisible en noir
+   et blanc, ce que le fichier d'origine ne permet pas. */
+:root {
+  --fond: #f1f4f8;
+  --surface: #ffffff;
+  --surface-creuse: #e7ebf2;
+  --surface-pose: #fbfcfe;
+  --encre: #11161f;
+  --encre-douce: #455063;
+  --encre-tenue: #606b7c;
+  --trait: #d4dae4;
+  --trait-fort: #a9b3c3;
+  --accent: #1f4f8f;
+  --accent-vif: #2a66b8;
+  --accent-doux: #e3ecf9;
+  --retard: #94202f;
+  --retard-fond: #fbeaec;
+  --proche: #74460a;
+  --proche-fond: #fbf2e1;
+  --calme: #1d5742;
+  --calme-fond: #e4f0ea;
+  --maintenant: #c0392b;
+  --ombre: 0 1px 2px rgba(17, 22, 31, .05), 0 6px 16px -10px rgba(17, 22, 31, .22);
+  --ombre-haute: 0 2px 4px rgba(17, 22, 31, .06), 0 18px 40px -16px rgba(17, 22, 31, .3);
+
+  /* PROPRE A CE PLANNING, a jeter si vous reprenez ce socle ailleurs :
+     les douze teintes de matiere et les deux encres qui s'y posent.
+     Douze teintes de matiere. Elles ne portent jamais une information a elles
+     seules : le nom de la matiere est toujours ecrit dedans ou a cote.
+     Elles sont reparties sur quatre niveaux de clarte, repetes trois fois sur
+     la roue, si bien que deux matieres quelconques different soit par la
+     clarte, soit de 120 degres de nuance. La clarte est le canal qui survit a
+     un petit ecran en plein jour ; la nuance est le premier a tomber. */
+  --m0: #555c64;
+  --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+  --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+  --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+  /* l'encre qui se pose sur une teinte pleine, et la direction qui renforce ce
+     contraste au lieu de l'eroder */
+  --sur-teinte: #ffffff;
+  --sous-teinte: #000000;
+
+  --titre: "Spectral", Georgia, "Times New Roman", serif;
+  --corps: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --donnee: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Treize degres d'espacement, de 2 px a 48 px.
+
+     Il y en avait sept, et ils ne suffisaient pas. Mesure faite sur les quatre
+     pages avant de toucher a quoi que ce soit : 231 declarations de marge, de
+     remplissage ou d'ecart, pour 34 valeurs distinctes, dont 193 occurrences
+     hors de l'echelle. La raison saute aux yeux une fois le relevé fait :
+     entre 0 et 16 px, l'echelle n'offrait que 4, 8 et 12 px, alors qu'une
+     interface dense passe son temps dans le fin. Les valeurs les plus
+     employees etaient 4,8 px, 3,2 px, 5,6 px et 7,2 px, c'est-a-dire quatre
+     degres qui n'existaient pas.
+
+     Le pas est de 2 px jusqu'a 16, puis il s'ouvre. Les sept anciens degres
+     sont tous dans la nouvelle echelle, a la meme valeur : --e1 d'hier est le
+     --e2 d'aujourd'hui, --e2 est --e4, --e3 est --e6, --e4 est --e8, --e5 est
+     --e10, --e6 est --e11 et --e7 est --e13. Les 219 usages ont ete renommes
+     d'un coup, sans qu'un seul pixel bouge pour eux.
+
+     Les 229 valeurs ecrites en clair ont rejoint le degre le plus proche.
+     L'ecart moyen est de 0,56 px et le plus grand de 1,6 px. */
+  --e1: .125rem;  /*  2 px */
+  --e2: .25rem;   /*  4 px */
+  --e3: .375rem;  /*  6 px */
+  --e4: .5rem;    /*  8 px */
+  --e5: .625rem;  /* 10 px */
+  --e6: .75rem;   /* 12 px */
+  --e7: .875rem;  /* 14 px */
+  --e8: 1rem;     /* 16 px */
+  --e9: 1.25rem;  /* 20 px */
+  --e10: 1.5rem;  /* 24 px */
+  --e11: 2rem;    /* 32 px */
+  --e12: 2.5rem;  /* 40 px */
+  --e13: 3rem;    /* 48 px */
+  --r1: 4px; --r2: 7px; --r3: 11px;
+  /* Deux formes qui ne sont pas des degres de l'echelle : le cercle parfait des
+     pastilles et la pilule des etiquettes. Elles sont nommees pour qu'on
+     n'ecrive pas 9999px ailleurs en croyant faire pareil. */
+  --r-cercle: 50%; --r-pilule: 999px;
+
+  /* Le rayon de tout ce qui se clique ou se saisit : bouton, champ, groupe de
+     segments, onglet. Il vaut la pilule, comme dans les agendas d'aujourd'hui.
+     Il porte son propre nom plutot que --r-pilule pour qu'on puisse changer la
+     forme des commandes sans toucher aux etiquettes, qui sont des pilules pour
+     une autre raison. Un coin n'a jamais porte d'information : c'est ce qui se
+     reprend d'un autre produit sans rien risquer. */
+  --r-commande: var(--r-pilule);
+  /* PROPRE A CE PLANNING, a jeter aussi : les trois mesures de l'agenda.
+
+     L'echelle est calee sur le creneau le plus court du fichier, un quart
+     d'heure, dont il y a 29. A 3,6 rem l'heure il mesurait 20 px de contenu,
+     moins que la ligne de texte qu'il devait porter, et la case tombait sur sa
+     hauteur minimale ; son intitule passait sous le bord. A 6,5 rem il mesure
+     26 px, soit une ligne pleine a la taille normale, et la hauteur minimale ne
+     sert plus : toutes les cases retrouvent leur duree exacte.
+
+     Ce que les autres durees y gagnent : une case d'une heure passe de 47 a
+     94 px de contenu, donc de son seul intitule a la salle et aux enseignants ;
+     une heure et demie atteint 146 px et montre la modalite avec. La journee de
+     9h a 18h fait 936 px au lieu de 518. C'est un ecran de plus a parcourir, et
+     c'est le prix d'un planning qui se lit sans ouvrir chaque case. */
+  --h-heure: 6.5rem;      /* hauteur d'une heure dans la grille semaine */
+  --axe: 3.4rem;          /* largeur de la colonne des horaires */
+  --rail: 17rem;
+
+  /* Neuf degres de taille, de l'etiquette dense au titre de page.
+
+     Ils remplacent 43 valeurs distinctes, comptees sur les quatre pages pour
+     199 declarations, etalees de 8,5 px a 25,6 px. Quarante-trois valeurs dans
+     un intervalle ou l'oeil en distingue neuf, c'etait la premiere raison pour
+     laquelle les quatre pages ne se ressemblaient pas : chacune reinventait sa
+     taille a chaque regle.
+
+     Le plancher monte de 8,5 px a 11 px. Aucun critere des WCAG n'impose de
+     taille minimale, donc 8,5 px n'etait pas une non-conformite ; c'etait
+     seulement trop petit pour un nom de matiere lu sur un telephone. 11 px
+     plutot que 12 parce que la grille d'agenda est dense et qu'un degre de
+     plus l'aurait fait deborder, ce qui aurait coute au critere 10.4.
+
+     --t4 vaut 16 px et c'est la taille du corps, celle du body. */
+  --t0: .6875rem;  /* 11 px, etiquette dans une case d'agenda, mention serree */
+  --t1: .75rem;    /* 12 px, pastille, legende, note de bas de bloc */
+  --t2: .8125rem;  /* 13 px, texte secondaire */
+  --t3: .875rem;   /* 14 px, texte d'interface, bouton, champ */
+  --t4: 1rem;      /* 16 px, corps de texte */
+  --t5: 1.125rem;  /* 18 px, intertitre, chapeau */
+  --t6: 1.25rem;   /* 20 px, titre de section, h2 */
+  --t7: 1.5rem;    /* 24 px, titre de page, h1 */
+  --t8: 2rem;      /* 32 px, titre des pages de texte */
+
+  /* Le corps du texte imprime. Il se mesure en points parce qu'une feuille de
+     papier n'a pas de pixels. Les quatre pages ne disaient pas la meme chose,
+     10,5 pt pour le planning et 11 pt pour les trois autres, sans raison. */
+  --papier: 10.5pt;
+
+  /* Trois graisses, pour que le meme niveau pese pareil d'une page a l'autre. */
+  --g-corps: 400;
+  --g-appuye: 600;
+  --g-fort: 700;
+
+  /* Trois interlignes. 1.55 au corps, parce qu'entre 1.5 et 1.75 un
+     paragraphe se lit sans que l'oeil saute de ligne. */
+  --i-serre: 1.25;
+  --i-corps: 1.55;
+  --i-large: 1.7;
+
+  /* Le focus. L'audit du 31 octobre a verifie qu'il est visible sur les deux
+     pages d'alors ; ces trois jetons sont ce qui empechera quatre pages de le
+     redefinir chacune de son cote. */
+  --focus: var(--accent-vif);
+  --focus-trait: 2px;
+  --focus-ecart: 2px;
+
+  /* La colonne de lecture. Les trois pages de texte etaient a 42rem ou 44rem,
+     et l'on a d'abord pris 42 parce que c'etait la valeur majoritaire. Mesure
+     faite ensuite sur un vrai paragraphe, en comptant les caracteres ligne par
+     ligne dans Source Sans 3 a 16 px : 91 caracteres, quand une ligne se lit
+     confortablement entre 65 et 75. La valeur majoritaire n'etait donc pas la
+     bonne. 34rem en donne environ 74. */
+  --lecture: 34rem;
+
+  /* La plus petite cible admise, critere 2.5.8 des WCAG 2.2 en niveau AA.
+     Les liens poses dans une phrase en sont exemptes par le critere lui-meme,
+     et ce sont les seuls de la page a passer dessous. */
+  --cible: 24px;
+}
+
+/* Le theme suit l'appareil, et la bascule de la page a le dernier mot : ses
+   deux blocs sont ecrits apres, donc ils l'emportent a specificite egale. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #0f1319;
+    --surface: #171d27;
+    --surface-creuse: #202836;
+    --surface-pose: #1d2531;
+    --encre: #e8ecf3;
+    --encre-douce: #b0bac9;
+    --encre-tenue: #8690a2;
+    --trait: #2b3341;
+    --trait-fort: #434d5d;
+    --accent: #8fb0e2;
+    --accent-vif: #a8c4ef;
+    --accent-doux: #1b2738;
+    --retard: #f0989f;
+    --retard-fond: #311419;
+    --proche: #e3b572;
+    --proche-fond: #2b2113;
+    --calme: #8ccfae;
+    --calme-fond: #14261e;
+    --maintenant: #f2756a;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px -10px rgba(0, 0, 0, .6);
+    --ombre-haute: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 40px -16px rgba(0, 0, 0, .7);
+    --m0: #9ba3ac;
+    --m1: #ba6964;  --m2: #c78752; --m3: #bdac5a; --m4: #acd188;
+    --m5: #458e5e;  --m6: #32a693; --m7: #4eb9d5; --m8: #99cafd;
+    --m9: #6e7cc0;  --m10: #a687cd; --m11: #d797ce; --m12: #feafc9;
+    --sur-teinte: #11161f;
+    --sous-teinte: #ffffff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], :root[data-choix="sombre"] {
+  --fond: #0f1319;
+  --surface: #171d27;
+  --surface-creuse: #202836;
+  --surface-pose: #1d2531;
+  --encre: #e8ecf3;
+  --encre-douce: #b0bac9;
+  --encre-tenue: #8690a2;
+  --trait: #2b3341;
+  --trait-fort: #434d5d;
+  --accent: #8fb0e2;
+  --accent-vif: #a8c4ef;
+  --accent-doux: #1b2738;
+  --retard: #f0989f;
+  --retard-fond: #311419;
+  --proche: #e3b572;
+  --proche-fond: #2b2113;
+  --calme: #8ccfae;
+  --calme-fond: #14261e;
+  --maintenant: #f2756a;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 16px -10px rgba(0, 0, 0, .6);
+  --ombre-haute: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 40px -16px rgba(0, 0, 0, .7);
+  --m0: #9ba3ac;
+  --m1: #ba6964;  --m2: #c78752; --m3: #bdac5a; --m4: #acd188;
+  --m5: #458e5e;  --m6: #32a693; --m7: #4eb9d5; --m8: #99cafd;
+  --m9: #6e7cc0;  --m10: #a687cd; --m11: #d797ce; --m12: #feafc9;
+  --sur-teinte: #11161f;
+  --sous-teinte: #ffffff;
+  color-scheme: dark;
+}
+:root[data-choix="clair"] {
+  --fond: #f1f4f8;
+  --surface: #ffffff;
+  --surface-creuse: #e7ebf2;
+  --surface-pose: #fbfcfe;
+  --encre: #11161f;
+  --encre-douce: #455063;
+  --encre-tenue: #606b7c;
+  --trait: #d4dae4;
+  --trait-fort: #a9b3c3;
+  --accent: #1f4f8f;
+  --accent-vif: #2a66b8;
+  --accent-doux: #e3ecf9;
+  --retard: #94202f;
+  --retard-fond: #fbeaec;
+  --proche: #74460a;
+  --proche-fond: #fbf2e1;
+  --calme: #1d5742;
+  --calme-fond: #e4f0ea;
+  --maintenant: #c0392b;
+  --ombre: 0 1px 2px rgba(17, 22, 31, .05), 0 6px 16px -10px rgba(17, 22, 31, .22);
+  --ombre-haute: 0 2px 4px rgba(17, 22, 31, .06), 0 18px 40px -16px rgba(17, 22, 31, .3);
+  --m0: #555c64;
+  --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+  --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+  --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+  /* l'encre qui se pose sur une teinte pleine, et la direction qui renforce ce
+     contraste au lieu de l'eroder */
+  --sur-teinte: #ffffff;
+  --sous-teinte: #000000;
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Les quelques recettes qui font exception. Le socle porte des jetons, pas de
+   la mise en page : chaque page garde la sienne. Celles-ci font exception parce
+   qu'une divergence entre les pages y serait un defaut, et qu'elles avaient
+   deja commence a diverger. Le decompte disait « trois » quand il y en avait
+   cinq : c'est le genre de chiffre qu'on n'incremente jamais, donc il n'y en a
+   plus.
+   --------------------------------------------------------------------------- */
+
+/* Masque une information a l'ecran en la laissant lisible a la voix. index.html
+   l'appelait lecteur-seul et aide.html dit-seul, pour exactement les memes huit
+   declarations. Un seul nom, donc, et celui qui dit ce qu'il fait. */
+/* Une touche du clavier. Elle vivait dans index.html, qui etait la seule page a
+   en afficher ; la page d'aide porte maintenant les memes raccourcis, et deux
+   copies d'une meme regle finissent toujours par differer. */
+kbd {
+  font-family: var(--donnee); font-size: var(--t0); font-weight: 600;
+  background: var(--surface-creuse); color: var(--encre);
+  border: 1px solid var(--trait-fort); border-bottom-width: 2px;
+  border-radius: var(--r1); padding: var(--e1) var(--e2); white-space: nowrap;
+}
+.lecteur-seul {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* L'anneau de focus. Il etait a 2px sur trois pages et a 3px sur la quatrieme,
+   avec deux rayons differents. Le critere 10.7 du RGAA demande qu'il soit
+   visible ; il ne dit pas qu'il doit etre le meme partout, mais un anneau qui
+   change d'epaisseur d'une page a l'autre est un defaut de soin.
+
+   Pas de border-radius ici, et c'est une correction. Cette propriete ne dessine
+   pas l'anneau, elle change la forme de l'element lui-meme au moment ou il
+   recoit le focus : mesure dans le navigateur, un segment sans rayon en
+   prenait un de 4 px, et un bouton en pilule retombait de 999 px a 4 px rien
+   qu'en etant atteint au clavier. L'outline suit deja le rayon de l'element
+   dans les navigateurs d'aujourd'hui. */
+:focus-visible {
+  outline: var(--focus-trait) solid var(--focus);
+  outline-offset: var(--focus-ecart);
+}
+
+/* Sans elle, les barres d'outils d'un onglet restent visibles sous l'autre.
+   Le !important est la pour passer devant les display que les composants
+   posent sur eux-memes. */
+[hidden] { display: none !important; }
+
+/* Le lien d'evitement, premier element atteignable au clavier de chaque page,
+   invisible jusqu'a ce qu'il recoive le focus. C'est la cinquieme des six
+   corrections de l'audit du 31 octobre, et il avait quatre formes : avec ou
+   sans bordure, a deux distances du bord. */
+.evite {
+  position: absolute; left: -9999px; top: 0; z-index: 40;
+  background: var(--surface); color: var(--encre);
+  padding: var(--e4) var(--e6);
+  border: 1px solid var(--trait-fort); border-radius: var(--r-commande);
+}
+.evite:focus { left: var(--e6); top: var(--e4); }
+
+/* Le renvoi vers le formulaire de retours. Quatrieme exception, et celle qui
+   illustre le mieux la regle : ce bloc a vecu en trois copies pendant une
+   heure, et les trois avaient deja divergé : filet de 3 px ici, d'un pixel la,
+   deux rayons differents. Une page du site qui demande un retour autrement que
+   les autres n'est pas une variante, c'est un oubli de mise a jour.
+
+   Il est pose sur TOUTES les pages publiees, et non sur le planning seul : on
+   ne sait pas d'avance sur quelle page quelqu'un butera, et c'est justement sur
+   celles qu'on croit finies qu'on n'apprend jamais rien.
+
+   Le filet fait un pixel et porte --trait, pas l'accent. Sur le planning la
+   barre de 3 px veut dire quelque chose (c'est la teinte de la matiere, sur
+   chaque cours et chaque travail), et la reprendre ici pour un bandeau qui ne
+   designe aucune matiere affaiblirait les deux. Ce qui fait voir le bandeau est
+   le fond creux et le bouton plein. Les guides avaient d'ailleurs deja tranche
+   la question pour leurs pannes : « trop peu pour ressembler a un onglet
+   lateral ». */
+.retours-renvoi {
+  margin: var(--e10) 0 0;
+  border: 1px solid var(--trait); border-radius: var(--r1);
+  background: var(--surface-creuse);
+  padding: var(--e8) var(--e9);
+  color: var(--encre);
+}
+/* p + p, et non une marge sur chaque ligne : « .retours-renvoi p » est plus
+   specifique qu'une classe seule, donc une marge posee sur
+   .retours-renvoi-choix serait perdue sans que rien ne le dise. */
+.retours-renvoi p { margin: 0; }
+.retours-renvoi p + p { margin-top: var(--e6); }
+.retours-renvoi-appel { font-size: var(--t4); font-weight: 600; }
+/* Les trois voies. En ligne tant qu'elles tiennent, repliees sinon : sur un
+   telephone en portrait elles passent a la ligne d'elles-memes, et aucune ne
+   descend sous la cible de 24 px du critere 2.5.8 des WCAG 2.2. */
+.retours-renvoi-choix { display: flex; flex-wrap: wrap; gap: var(--e4); }
+.retours-renvoi-choix a {
+  display: inline-flex; align-items: center; min-height: var(--cible);
+  padding: var(--e3) var(--e8);
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  background: var(--surface);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--accent); text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.retours-renvoi-choix a:hover { background: var(--accent); color: var(--sur-teinte); }
+/* Un seul geste est mis en avant, et c'est l'idee : une panne trouve toujours
+   son chemin, une amelioration a besoin qu'on l'invite. */
+.retours-renvoi-choix a.retours-renvoi-fort {
+  background: var(--accent); color: var(--sur-teinte);
+}
+.retours-renvoi-choix a.retours-renvoi-fort:hover {
+  background: var(--accent-vif); border-color: var(--accent-vif);
+}
+.retours-renvoi-note { font-size: var(--t2); color: var(--encre-douce); }
+
+@media print {
+  /* Le reglage de l'ecran ne decide pas de ce qui sort de l'imprimante. Les
+     cinq selecteurs reprennent un a un ceux des deux blocs sombres, choix
+     explicite de la page comme theme suivi de l'appareil : ecrits apres eux et
+     a specificite egale, ils l'emportent. Le deuxieme n'est pas un doublon du
+     premier, c'est celui du bloc prefers-color-scheme, qui pese plus lourd que
+     :root seul. La specification n'oblige pas le navigateur a passer
+     prefers-color-scheme a clair pour une impression, elle l'y encourage
+     seulement : on ne s'appuie pas dessus. */
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-choix="clair"],
+  :root[data-choix="sombre"],
+  :root[data-theme="dark"] {
+    --fond: #ffffff; --surface: #ffffff;
+    --surface-creuse: #ffffff; --surface-pose: #ffffff;
+    --encre: #000000; --encre-douce: #1b1b1b; --encre-tenue: #3a3a3a;
+    --trait: #9a9a9a; --trait-fort: #4a4a4a;
+    --accent: #000000; --accent-vif: #000000; --accent-doux: #ffffff;
+    --retard: #000000; --retard-fond: #ffffff;
+    --proche: #000000; --proche-fond: #ffffff;
+    --calme: #000000; --calme-fond: #ffffff;
+    --maintenant: #000000;
+    --ombre: none; --ombre-haute: none;
+    /* Les douze teintes de matiere reviennent a leur version claire. Celles du
+       theme sombre sont eclaircies pour tenir sur un fond noir : sur du papier
+       blanc elles passeraient en gris pales, et le trait de matiere ne se
+       verrait plus. Elles ne portent jamais une information a elles seules,
+       mais un trait qu'on ne voit pas ne sert a rien non plus. */
+    --m0: #555c64;
+    --m1: #6f2524;  --m2: #7a4206;  --m3: #726209;  --m4: #5d7e38;
+    --m5: #044824;  --m6: #075a4f;  --m7: #0b6c81;  --m8: #4177af;
+    --m9: #303876;  --m10: #604281; --m11: #894e82; --m12: #a95c77;
+    /* l'encre qui se posait en blanc sur une teinte pleine passe au noir :
+       l'aplat, lui, ne sera pas imprime */
+    --sur-teinte: #000000; --sous-teinte: #000000;
+    color-scheme: light;
+  }
+  /* Un lien pour dire ce qui ne va pas ne sert a rien sur du papier. */
+  .retours-renvoi { display: none; }
+}
+</style>
+
+<style id="guides">
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--corps);
+  font-size: var(--t4);
+  line-height: 1.6;
+  padding: 0 var(--e8) var(--e13);
+  padding-left: max(var(--e8), env(safe-area-inset-left));
+  padding-right: max(var(--e8), env(safe-area-inset-right));
+}
+.page { max-width: var(--lecture); margin: 0 auto; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-vif); }
+
+/* Texte lu mais non affiche, pour la mention de nouvelle fenetre. */
+
+header { padding: var(--e11) 0 var(--e8); }
+.retour { font-size: var(--t3); margin: 0 0 var(--e8); }
+h1 {
+  font-family: var(--titre); font-weight: 600;
+  font-size: clamp(var(--t7), 1.3rem + 2vw, var(--t8));
+  line-height: 1.15; margin: 0 0 var(--e6);
+}
+.chapeau { font-size: var(--t5); color: var(--encre-douce); margin: 0; max-width: 36rem; }
+
+h2 {
+  font-family: var(--titre); font-weight: 600;
+  font-size: clamp(var(--t6), 1.1rem + 1vw, var(--t7));
+  line-height: 1.2; margin: 0 0 var(--e6);
+}
+h3 {
+  font-family: var(--corps); font-weight: 700; font-size: var(--t4);
+  margin: var(--e10) 0 var(--e4); color: var(--encre);
+}
+p { margin: 0 0 var(--e6); }
+
+section.bloc {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: var(--r3);
+  padding: var(--e10) var(--e8);
+  margin: var(--e10) 0;
+  box-shadow: var(--ombre);
+}
+@media (min-width: 34rem) { section.bloc { padding: var(--e11); } }
+section.bloc > :last-child { margin-bottom: 0; }
+
+.rang {
+  display: inline-block;
+  font-size: var(--t1); font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: var(--e4);
+}
+
+/* ---------- le choix du calendrier et l'adresse ---------- */
+.segments {
+  display: flex; flex-wrap: wrap; gap: var(--e2);
+  background: var(--surface-creuse);
+  border-radius: var(--r-commande); padding: var(--e2);
+  margin-bottom: var(--e6);
+}
+.segment {
+  flex: 1 1 8rem; min-height: 2.75rem;
+  border: 1px solid transparent; border-radius: var(--r-commande);
+  background: transparent; color: var(--encre-douce);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  cursor: pointer; padding: var(--e4);
+}
+.segment[aria-checked="true"] {
+  background: var(--surface); color: var(--accent);
+  border-color: var(--trait-fort); box-shadow: var(--ombre);
+}
+.boite-adresse { margin: var(--e6) 0; }
+.boite-adresse label { display: block; font-size: var(--t3); color: var(--encre-tenue); margin-bottom: var(--e2); }
+.ligne { display: flex; flex-wrap: wrap; gap: var(--e4); }
+.champ-adresse {
+  flex: 1 1 14rem; min-width: 0; min-height: 2.75rem;
+  font-family: var(--donnee); font-size: var(--t2);
+  padding: var(--e4); color: var(--encre);
+  background: var(--surface-pose);
+  border: 1px solid var(--trait-fort); border-radius: var(--r-commande);
+}
+.bouton-fort {
+  min-height: 2.75rem; padding: var(--e4) var(--e8);
+  font-family: var(--corps); font-size: var(--t3); font-weight: 600;
+  color: var(--sur-teinte); background: var(--accent);
+  border: 1px solid var(--accent); border-radius: var(--r-commande); cursor: pointer;
+}
+.bouton-fort:hover { background: var(--accent-vif); border-color: var(--accent-vif); }
+.etat { font-size: var(--t3); color: var(--calme); margin: var(--e4) 0 0; min-height: 1.4em; }
+/* Sur un telephone, le champ ne montre que le debut de l'adresse, et ce qui
+   distingue les trois calendriers est a la fin. Le nom est donc ecrit en
+   clair sous le champ, puisque personne ne doit avoir a lire une adresse
+   pour savoir ce qu'il ajoute. */
+.quel-cal { font-size: var(--t3); color: var(--encre-tenue); margin: var(--e4) 0 0; }
+.quel-cal strong { color: var(--encre); font-weight: 600; }
+
+.raccourci {
+  display: inline-block; margin-bottom: var(--e6);
+  padding: var(--e4) var(--e8); min-height: 2.75rem;
+  border: 1px solid var(--accent); border-radius: var(--r-commande);
+  background: var(--accent-doux); color: var(--accent);
+  font-weight: 600; font-size: var(--t3); text-decoration: none;
+}
+
+/* ---------- le choix de la plateforme ---------- */
+.plateformes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e6); }
+@media (min-width: 34rem) { .plateformes { grid-template-columns: 1fr 1fr; } }
+/* Pas de liseré d'accent sur le côté de ces cartes : elles ont déjà un filet
+   et un fond, et la bordure n'ajouterait aucune information. Le nom de la
+   plateforme porte la couleur du lien, ce qu'il est. */
+.plateformes a {
+  display: block; height: 100%;
+  background: var(--surface-pose);
+  border: 1px solid var(--trait);
+  border-radius: var(--r2); padding: var(--e6) var(--e8);
+  text-decoration: none; color: var(--encre);
+}
+.plateformes a:hover { background: var(--accent-doux); border-color: var(--trait-fort); }
+.plateformes b { display: block; font-size: var(--t4); color: var(--accent); }
+.plateformes span { display: block; font-size: var(--t3); color: var(--encre-douce); line-height: 1.45; }
+
+/* ---------- les etapes ---------- */
+ol.pas { list-style: none; counter-reset: pas; margin: 0; padding: 0; }
+ol.pas > li {
+  counter-increment: pas; position: relative;
+  padding: 0 0 var(--e10) var(--e12); margin: 0;
+}
+ol.pas > li::before {
+  content: counter(pas);
+  position: absolute; left: 0; top: .05rem;
+  width: 1.85rem; height: 1.85rem; border-radius: var(--r-cercle);
+  background: var(--accent); color: var(--sur-teinte);
+  font-weight: 700; font-size: var(--t4);
+  display: grid; place-items: center;
+}
+ol.pas > li::after {
+  content: ""; position: absolute;
+  left: .9rem; top: 2.2rem; bottom: .4rem; width: 1px;
+  background: var(--trait);
+}
+ol.pas > li:last-child { padding-bottom: 0; }
+ol.pas > li:last-child::after { display: none; }
+ol.pas > li > :last-child { margin-bottom: 0; }
+
+figure.sch {
+  margin: var(--e6) 0 0; padding: var(--e6);
+  background: var(--surface-pose);
+  border: 1px solid var(--trait); border-radius: var(--r2);
+}
+figure.sch svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+figure.sch.petit svg { max-width: 15rem; }
+figure.sch.large svg { max-width: 24rem; }
+figcaption { font-size: var(--t2); color: var(--encre-tenue); margin-top: var(--e4); line-height: 1.45; }
+
+/* Les pieces des schemas. Le texte reste du texte, donc il se cherche, se
+   traduit et grossit avec la page. */
+.cadre { fill: var(--surface); stroke: var(--trait-fort); stroke-width: 1.2; }
+.panneau { fill: var(--surface-pose); stroke: var(--trait); stroke-width: 1; }
+.creux { fill: var(--surface-creuse); stroke: none; }
+.ligne-fine { stroke: var(--trait); stroke-width: 1; fill: none; }
+.mot { font-family: var(--corps); font-size: var(--t0); fill: var(--encre); }
+.mot.gras { font-weight: 700; }
+.mot.petit { font-size: var(--t0); fill: var(--encre-tenue); }
+.mot.mono { font-family: var(--donnee); font-size: var(--t0); fill: var(--encre-douce); }
+.mot.pose { fill: var(--sur-teinte); }
+.plein { fill: var(--accent); stroke: none; }
+.vise { fill: none; stroke: var(--accent-vif); stroke-width: 2.4; stroke-dasharray: 5 4; }
+.doux { fill: var(--accent-doux); stroke: none; }
+.fleche { stroke: var(--trait-fort); stroke-width: 1.6; fill: none; }
+
+/* ---------- pannes, notes ---------- */
+/* Un filet d'un pixel, assez pour grouper les pannes et les distinguer de la
+   prose, trop peu pour ressembler à un onglet latéral. */
+.panne {
+  border-left: 1px solid var(--trait);
+  padding: 0 0 0 var(--e6); margin: 0 0 var(--e6);
+  font-size: var(--t4);
+}
+.panne .signe { display: block; font-weight: 600; color: var(--encre); }
+.note {
+  background: var(--proche-fond); color: var(--encre);
+  border: 1px solid var(--trait); border-radius: var(--r2);
+  padding: var(--e6) var(--e8); margin: var(--e8) 0; font-size: var(--t4);
+}
+.note > :last-child { margin-bottom: 0; }
+.appareil {
+  background: var(--calme-fond); border: 1px solid var(--trait);
+  border-radius: var(--r2); padding: var(--e6) var(--e8);
+  margin: var(--e8) 0; font-size: var(--t4);
+}
+details {
+  border: 1px solid var(--trait); border-radius: var(--r2);
+  padding: var(--e4) var(--e6); margin: var(--e8) 0;
+  background: var(--surface-pose);
+}
+summary { cursor: pointer; font-weight: 600; font-size: var(--t4); padding: var(--e4) 0; }
+details > :last-child { margin-bottom: var(--e4); }
+.sources { font-size: var(--t3); }
+.sources li { margin-bottom: var(--e4); }
+.sources a { word-break: break-word; }
+footer { font-size: var(--t3); color: var(--encre-tenue); padding-top: var(--e10); }
+
+@media print {
+  body { padding: 0; font-size: var(--papier); }
+  .evite, .segments, .bouton-fort, .raccourci, .plateformes, .etat { display: none !important; }
+  section.bloc { box-shadow: none; page-break-inside: avoid; border-color: #999; }
+  ol.pas > li { page-break-inside: avoid; }
+  figure.sch { page-break-inside: avoid; }
+  a { color: #000; }
+  .champ-adresse { border: none; padding-left: 0; }
+}
+</style>
+</head>
+<body>
+<a class="evite" href="#debut">Aller au contenu</a>
+
+<div class="page">
+<header>
+  <p class="retour"><a href="./">Retour au planning</a></p>
+  <h1>Ajouter le planning à votre agenda</h1>
+  <p class="chapeau">Les cours et les travaux à rendre peuvent s'installer dans l'agenda
+     que vous utilisez déjà. Vous le faites une fois, et la liste se met à jour toute
+     seule ensuite, sans rien avoir à refaire.</p>
+</header>
+
+<main id="debut">
+
+<section class="bloc" id="avant">
+  <p class="rang">À lire avant de commencer</p>
+  <h2>Pourquoi ça ne marche pas depuis le téléphone</h2>
+  <p>Si vous avez cherché dans l'application Agenda de votre téléphone sans rien trouver,
+     vous n'avez rien manqué. L'option n'y est pas. Google l'écrit sur sa propre page
+     d'aide : on ne peut pas s'abonner à un agenda depuis son application mobile, ni sur
+     Android ni sur iPhone, et l'opération doit démarrer dans un navigateur, sur un
+     ordinateur.</p>
+  <p>Le calendrier s'attache alors à votre compte Google. Il descend ensuite tout seul
+     dans le téléphone, sans rien installer. Une seule visite sur un ordinateur suffit
+     donc, et le reste de votre vie d'agenda se passe sur le téléphone comme avant.</p>
+  <p>L'iPhone fait exception. L'application Calendrier d'Apple, celle qui est livrée avec
+     le téléphone, sait s'abonner elle-même. Si c'est celle que vous utilisez, tout se
+     fait depuis l'appareil.</p>
+  <p>Dernière chose utile à savoir. S'abonner garde un lien vivant avec le fichier publié
+     par l'université, de sorte qu'une échéance corrigée finit par arriver chez vous.
+     Importer recopie les événements une fois pour toutes et rien ne bouge plus jamais.
+     Les marches à suivre ci-dessous créent toutes un abonnement.</p>
+</section>
+
+<section class="bloc" id="adresse">
+  <p class="rang">Étape commune</p>
+  <h2>Choisissez ce que vous voulez voir, et copiez l'adresse</h2>
+  <p>Chacune des trois adresses correspond à un calendrier séparé. Vous pouvez en ajouter
+     une maintenant et une autre plus tard.</p>
+  <div class="segments" role="radiogroup" aria-label="Ce que vous voulez dans votre agenda">
+    <button class="segment" type="button" role="radio" id="ics-cours"
+            aria-checked="false" tabindex="-1">Les cours</button>
+    <button class="segment" type="button" role="radio" id="ics-travaux"
+            aria-checked="false" tabindex="-1">Les travaux à rendre</button>
+    <button class="segment" type="button" role="radio" id="ics-cours-et-travaux"
+            aria-checked="true">Les deux</button>
+  </div>
+  <div class="boite-adresse">
+    <label for="adr-1">Adresse du calendrier, à coller dans votre agenda</label>
+    <div class="ligne">
+      <input type="text" class="champ-adresse" id="adr-1" readonly
+             value="https://jeremyh974.github.io/planning-pif-exfa/cours-et-travaux.ics">
+      <button type="button" class="bouton-fort copier" data-champ="adr-1">Copier l'adresse</button>
+    </div>
+    <p class="quel-cal">Vous ajoutez le calendrier
+       <strong>M2 PIF-EXFA : cours et travaux</strong>.</p>
+    <p class="etat" aria-live="polite" id="etat-1"></p>
+  </div>
+  <p>Gardez cette page ouverte pendant l'opération. L'adresse se recolle à l'étape qui la
+     demande, et elle est rappelée dans chaque marche à suivre.</p>
+  <div class="note">
+    <p>Ne cliquez pas sur l'adresse comme sur un lien. Le navigateur téléchargerait le
+       fichier, et un fichier téléchargé ne se met jamais à jour. Elle est faite pour
+       être copiée puis collée dans votre agenda.</p>
+  </div>
+</section>
+
+<section class="bloc" id="appareil-detecte" hidden>
+  <p class="rang">Votre appareil</p>
+  <h2 id="titre-detecte">Quelle marche à suivre pour vous</h2>
+  <p id="texte-detecte"></p>
+</section>
+
+<section class="bloc">
+  <p class="rang">Quatre marches à suivre</p>
+  <h2>Choisissez votre agenda</h2>
+  <ul class="plateformes">
+    <li><a href="#google"><b>Google Agenda</b>
+      <span>Depuis un ordinateur. La voie la plus courante, et celle qui fait apparaître
+            le planning sur votre téléphone ensuite.</span></a></li>
+    <li><a href="#android"><b>Téléphone Android</b>
+      <span>Ce qu'il faut faire quand le planning n'apparaît pas dans l'application, et
+            quoi tenter si vous n'avez pas d'ordinateur.</span></a></li>
+    <li><a href="#iphone"><b>iPhone, iPad ou Mac</b>
+      <span>L'application Calendrier d'Apple s'abonne toute seule, sans passer par un
+            ordinateur.</span></a></li>
+    <li><a href="#outlook"><b>Outlook</b>
+      <span>Celui de l'université comme le vôtre. Le plus rapide des quatre à voir une
+            correction arriver.</span></a></li>
+  </ul>
+</section>
+
+<!-- ===================== GOOGLE ===================== -->
+<section class="bloc" id="google">
+  <p class="rang">Marche à suivre</p>
+  <h2>Google Agenda, depuis un ordinateur</h2>
+  <p>Comptez deux minutes. Il faut un ordinateur, le vôtre, celui d'un proche ou celui de
+     la bibliothèque, et être connectée à votre compte Google.</p>
+
+  <a class="raccourci" id="vers-google" target="_blank" rel="noopener"
+     href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fjeremyh974.github.io%2Fplanning-pif-exfa%2Fcours-et-travaux.ics">Ouvrir
+     directement l'écran d'ajout<span class="lecteur-seul"> (nouvelle fenêtre)</span></a>
+  <p>Ce bouton saute les quatre premières étapes quand vous êtes déjà connectée sur
+     l'ordinateur où vous lisez cette page. S'il vous amène sur une page qui vante Google
+     Agenda, connectez-vous puis recliquez. Et s'il ne donne rien, la marche à suivre
+     complète ci-dessous mène au même endroit.</p>
+
+  <ol class="pas">
+    <li>
+      <p>Sur un ordinateur, ouvrez <strong>calendar.google.com</strong>. Vérifiez en haut
+         à droite que c'est bien votre compte qui est connecté.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 200" role="img" aria-label="Schéma de la fenêtre de Google Agenda sur ordinateur, avec sa colonne de gauche et sa grille de semaine">
+          <rect class="cadre" x="2" y="2" width="356" height="196" rx="9"/>
+          <path class="ligne-fine" d="M2 32 H358"/>
+          <circle cx="16" cy="17" r="3.5" fill="var(--trait-fort)"/>
+          <circle cx="27" cy="17" r="3.5" fill="var(--trait-fort)"/>
+          <circle cx="38" cy="17" r="3.5" fill="var(--trait-fort)"/>
+          <rect class="creux" x="52" y="9" width="214" height="16" rx="8"/>
+          <text class="mot mono" x="60" y="20">calendar.google.com</text>
+          <circle cx="340" cy="17" r="9" class="plein"/>
+          <text class="mot pose gras" x="336" y="21">A</text>
+          <rect class="panneau" x="2" y="32" width="96" height="166"/>
+          <rect class="creux" x="12" y="42" width="54" height="18" rx="9"/>
+          <text class="mot petit" x="20" y="54">Créer</text>
+          <text class="mot gras" x="12" y="82">Mes agendas</text>
+          <rect class="creux" x="12" y="90" width="68" height="7" rx="3"/>
+          <rect class="creux" x="12" y="102" width="56" height="7" rx="3"/>
+          <text class="mot gras" x="12" y="130">Autres agendas</text>
+          <rect class="creux" x="12" y="138" width="60" height="7" rx="3"/>
+          <path class="ligne-fine" d="M128 32 V198 M186 32 V198 M244 32 V198 M302 32 V198"/>
+          <path class="ligne-fine" d="M98 64 H358 M98 96 H358 M98 128 H358 M98 160 H358"/>
+          <rect class="doux" x="131" y="66" width="52" height="28" rx="3"/>
+          <rect class="doux" x="189" y="98" width="52" height="42" rx="3"/>
+          <rect class="doux" x="305" y="66" width="50" height="24" rx="3"/>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Dans la colonne de gauche, descendez jusqu'au titre
+         <strong>Autres agendas</strong>. Cliquez sur le signe plus posé juste à côté.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 170" role="img" aria-label="Schéma de la colonne de gauche : le signe plus à côté du titre Autres agendas est entouré">
+          <rect class="cadre" x="2" y="2" width="356" height="166" rx="9"/>
+          <text class="mot gras" x="20" y="28">Mes agendas</text>
+          <rect x="20" y="40" width="12" height="12" rx="3" class="plein"/>
+          <text class="mot" x="40" y="50">Anne-Kelly</text>
+          <rect x="20" y="62" width="12" height="12" rx="3" fill="var(--trait-fort)"/>
+          <text class="mot" x="40" y="72">Anniversaires</text>
+          <rect x="20" y="84" width="12" height="12" rx="3" fill="var(--trait-fort)"/>
+          <text class="mot" x="40" y="94">Fêtes en France</text>
+          <path class="ligne-fine" d="M20 112 H340"/>
+          <text class="mot gras" x="20" y="136">Autres agendas</text>
+          <path d="M306 130 h18 M315 121 v18" stroke="var(--encre)" stroke-width="2" fill="none"/>
+          <rect class="vise" x="298" y="113" width="34" height="34" rx="17"/>
+        </svg>
+        <figcaption>Le signe plus n'apparaît parfois qu'au passage de la souris sur le
+           titre. Il ouvre le menu de l'étape suivante.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <p>Dans le menu qui s'ouvre, choisissez <strong>À partir de l'URL</strong>. Le mot
+         URL désigne simplement une adresse.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 185" role="img" aria-label="Schéma du menu d'ajout d'agenda : la ligne À partir de l'URL est entourée">
+          <rect class="cadre" x="2" y="2" width="356" height="181" rx="9"/>
+          <text class="mot gras" x="18" y="26">Autres agendas</text>
+          <path d="M112 20 h16 M120 12 v16" stroke="var(--encre)" stroke-width="2" fill="none"/>
+          <rect class="panneau" x="140" y="14" width="206" height="156" rx="7"/>
+          <text class="mot" x="154" y="36">S'abonner à l'agenda</text>
+          <text class="mot" x="154" y="62">Créer un agenda</text>
+          <text class="mot" x="154" y="88">Parcourir les agendas d'intérêt</text>
+          <rect class="doux" x="144" y="100" width="198" height="26" rx="4"/>
+          <text class="mot gras" x="154" y="117">À partir de l'URL</text>
+          <text class="mot" x="154" y="146">Importer</text>
+          <rect class="vise" x="142" y="98" width="202" height="30" rx="6"/>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Collez l'adresse dans le champ, puis cliquez sur
+         <strong>Ajouter l'agenda</strong>. Ne cochez rien d'autre sur cet écran.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 185" role="img" aria-label="Schéma de l'écran À partir de l'URL : le champ contient l'adresse et le bouton Ajouter l'agenda est entouré">
+          <rect class="cadre" x="2" y="2" width="356" height="181" rx="9"/>
+          <text class="mot gras" x="24" y="34">À partir de l'URL</text>
+          <text class="mot petit" x="24" y="62">URL de l'agenda</text>
+          <rect class="creux" x="24" y="70" width="312" height="28" rx="4"/>
+          <text class="mot mono" x="32" y="88">https://jeremyh974.github.io/…/cours-et-travaux.ics</text>
+          <rect class="plein" x="24" y="118" width="124" height="32" rx="5"/>
+          <text class="mot pose gras" x="44" y="138">Ajouter l'agenda</text>
+          <rect class="vise" x="20" y="114" width="132" height="40" rx="7"/>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Google revient à l'écran précédent. Le planning est maintenant dans la colonne de
+         gauche, sous <strong>Autres agendas</strong>, au nom de
+         <strong>M2 PIF-EXFA</strong>. Ouvrez une semaine de cours pour vérifier : chaque
+         intitulé commence par M2.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 120" role="img" aria-label="Schéma de la colonne de gauche après l'ajout : la ligne M2 PIF-EXFA, cours et travaux apparaît sous Autres agendas, sa case cochée">
+          <rect class="cadre" x="2" y="2" width="356" height="116" rx="9"/>
+          <text class="mot gras" x="20" y="32">Autres agendas</text>
+          <rect x="20" y="48" width="13" height="13" rx="3" class="plein"/>
+          <path d="M23 55 l3.2 3.4 L30.5 51" stroke="var(--sur-teinte)" stroke-width="2"
+                fill="none" stroke-linecap="round"/>
+          <text class="mot" x="42" y="59">M2 PIF-EXFA : cours et travaux</text>
+          <rect class="vise" x="14" y="42" width="268" height="26" rx="6"/>
+          <text class="mot petit" x="20" y="96">Décochez cette case pour masquer le planning sans rien supprimer.</text>
+        </svg>
+      </figure>
+    </li>
+  </ol>
+
+  <h3>Si ça n'a pas marché</h3>
+  <p class="panne"><span class="signe">Google affiche une page de présentation de son
+     agenda au lieu de l'écran d'ajout.</span> Vous n'êtes pas connectée à votre compte
+     dans ce navigateur. Connectez-vous, puis recommencez.</p>
+  <p class="panne"><span class="signe">L'adresse est acceptée mais rien n'apparaît à
+     gauche.</span> Vérifiez qu'elle finit bien par <code>.ics</code> et qu'aucune espace
+     ne traîne au début ou à la fin. Le plus sûr est de la recopier avec le bouton de
+     cette page, puis de recommencer l'étape 4.</p>
+  <p class="panne"><span class="signe">La page d'aide de Google dit qu'on ne peut pas
+     s'abonner à des agendas autres que Google.</span> Cette phrase vaut pour la demande
+     d'abonnement envoyée à une autre personne, par courriel. L'ajout par adresse, lui,
+     accepte n'importe quel calendrier publié au format <code>.ics</code>, et c'est bien
+     ce que nous publions.</p>
+  <p class="panne"><span class="signe">Les cours sont là, mais une correction récente
+     manque.</span> Google relit les calendriers auxquels il est abonné à son propre
+     rythme, sans proposer de bouton pour l'accélérer. Comptez jusqu'à une journée. La
+     page du planning, elle, est à jour trois fois par jour en semaine et fait foi en cas
+     de doute.</p>
+</section>
+
+<!-- ===================== ANDROID ===================== -->
+<section class="bloc" id="android">
+  <p class="rang">Marche à suivre</p>
+  <h2>Téléphone Android</h2>
+  <p>Votre téléphone n'ajoute pas l'abonnement lui-même, il le reçoit de votre compte
+     Google. Le dessin résume le trajet.</p>
+
+  <figure class="sch">
+    <svg viewBox="0 0 360 150" role="img" aria-label="Schéma du trajet : on ajoute l'adresse sur un ordinateur, le compte Google garde l'abonnement, le téléphone l'affiche tout seul">
+      <rect class="panneau" x="6" y="18" width="94" height="58" rx="6"/>
+      <rect class="creux" x="18" y="28" width="70" height="34" rx="3"/>
+      <rect class="creux" x="40" y="64" width="26" height="4" rx="2"/>
+      <text class="mot gras" x="22" y="94">Ordinateur</text>
+      <text class="mot petit" x="10" y="110">on colle l'adresse</text>
+      <text class="mot petit" x="14" y="124">une seule fois</text>
+      <path class="fleche" d="M106 47 H128" marker-end="none"/>
+      <path class="fleche" d="M122 42 l6 5 l-6 5"/>
+      <rect class="panneau" x="133" y="18" width="94" height="58" rx="6"/>
+      <path d="M152 52 a11 11 0 0 1 2 -21 a14 14 0 0 1 26 3 a9 9 0 0 1 -2 18 z"
+            fill="var(--accent-doux)" stroke="var(--accent)" stroke-width="1.3"/>
+      <text class="mot gras" x="142" y="94">Compte Google</text>
+      <text class="mot petit" x="139" y="110">il garde l'abonnement</text>
+      <text class="mot petit" x="146" y="124">et le relit seul</text>
+      <path class="fleche" d="M233 47 H255"/>
+      <path class="fleche" d="M249 42 l6 5 l-6 5"/>
+      <rect class="panneau" x="260" y="18" width="94" height="58" rx="6"/>
+      <rect class="cadre" x="294" y="24" width="26" height="46" rx="4"/>
+      <rect class="doux" x="298" y="34" width="18" height="6" rx="2"/>
+      <rect class="doux" x="298" y="44" width="18" height="6" rx="2"/>
+      <text class="mot gras" x="284" y="94">Téléphone</text>
+      <text class="mot petit" x="268" y="110">le planning apparaît</text>
+      <text class="mot petit" x="272" y="124">sans rien installer</text>
+    </svg>
+  </figure>
+
+  <ol class="pas">
+    <li>
+      <p>Faites l'ajout une fois depuis un ordinateur, en suivant
+         <a href="#google">la marche à suivre Google Agenda</a> ci-dessus. Si vous n'avez
+         pas d'ordinateur du tout, lisez la fin de cette section.</p>
+    </li>
+    <li>
+      <p>Sur le téléphone, ouvrez l'application <strong>Agenda</strong>. Touchez les trois
+         traits en haut à gauche pour ouvrir le panneau de côté.</p>
+    </li>
+    <li>
+      <p>Le planning est dans la liste, sous votre adresse Gmail, avec une case devant son
+         nom. Si la case est vide, touchez-la. Le calendrier était là, simplement
+         masqué.</p>
+      <figure class="sch petit">
+        <svg viewBox="0 0 200 300" role="img" aria-label="Schéma du panneau de côté de l'application Agenda sur Android : la case devant M2 PIF-EXFA est entourée">
+          <rect class="cadre" x="4" y="4" width="192" height="292" rx="18"/>
+          <rect class="creux" x="80" y="12" width="40" height="5" rx="2.5"/>
+          <rect class="panneau" x="10" y="26" width="140" height="262" rx="8"/>
+          <path d="M24 42 h18 M24 48 h18 M24 54 h18" stroke="var(--encre)" stroke-width="2"/>
+          <text class="mot gras" x="24" y="82">Anne-Kelly</text>
+          <text class="mot petit" x="24" y="96">votre.nom@gmail.com</text>
+          <rect x="24" y="112" width="13" height="13" rx="3" class="plein"/>
+          <path d="M27 119 l3.2 3.4 L34.5 115" stroke="var(--sur-teinte)" stroke-width="2"
+                fill="none" stroke-linecap="round"/>
+          <text class="mot" x="46" y="123">Événements</text>
+          <rect x="24" y="138" width="13" height="13" rx="3" class="plein"/>
+          <path d="M27 145 l3.2 3.4 L34.5 141" stroke="var(--sur-teinte)" stroke-width="2"
+                fill="none" stroke-linecap="round"/>
+          <text class="mot" x="46" y="149">Anniversaires</text>
+          <rect x="24" y="176" width="13" height="13" rx="3" fill="none"
+                stroke="var(--trait-fort)" stroke-width="1.6"/>
+          <text class="mot" x="46" y="181">M2 PIF-EXFA :</text>
+          <text class="mot" x="46" y="195">cours et travaux</text>
+          <rect class="vise" x="16" y="166" width="128" height="40" rx="7"/>
+          <text class="mot petit" x="24" y="230">Touchez la case pour</text>
+          <text class="mot petit" x="24" y="244">afficher ce calendrier.</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>S'il n'apparaît pas du tout, laissez le téléphone se synchroniser. Tirez l'écran
+         de l'agenda vers le bas, attendez une minute, puis rouvrez le panneau. Si rien ne
+         vient, ouvrez les <strong>Paramètres</strong> du téléphone, la rubrique des
+         comptes, votre compte Google, et vérifiez que la synchronisation de l'Agenda est
+         bien active.</p>
+      <figure class="sch petit">
+        <svg viewBox="0 0 200 300" role="img" aria-label="Schéma des paramètres du téléphone : dans la synchronisation du compte, l'interrupteur de la ligne Agenda est activé">
+          <rect class="cadre" x="4" y="4" width="192" height="292" rx="18"/>
+          <rect class="creux" x="80" y="12" width="40" height="5" rx="2.5"/>
+          <text class="mot gras" x="22" y="48">Synchronisation du compte</text>
+          <text class="mot petit" x="22" y="64">votre.nom@gmail.com</text>
+          <path class="ligne-fine" d="M16 78 H184"/>
+          <text class="mot" x="22" y="104">Contacts</text>
+          <rect x="140" y="95" width="34" height="16" rx="8" class="creux"/>
+          <circle cx="166" cy="103" r="6" fill="var(--trait-fort)"/>
+          <text class="mot gras" x="22" y="142">Agenda</text>
+          <rect x="140" y="133" width="34" height="16" rx="8" class="plein"/>
+          <circle cx="166" cy="141" r="6" fill="var(--sur-teinte)"/>
+          <rect class="vise" x="14" y="124" width="170" height="34" rx="7"/>
+          <text class="mot" x="22" y="186">Gmail</text>
+          <rect x="140" y="177" width="34" height="16" rx="8" class="plein"/>
+          <circle cx="166" cy="185" r="6" fill="var(--sur-teinte)"/>
+          <text class="mot petit" x="22" y="224">L'interrupteur doit être</text>
+          <text class="mot petit" x="22" y="238">du côté droit.</text>
+        </svg>
+      </figure>
+    </li>
+  </ol>
+
+  <div class="appareil">
+    <p>Votre téléphone affiche peut-être son propre agenda, celui de Samsung par exemple,
+       plutôt que celui de Google. Ces applications lisent les calendriers du téléphone et
+       montrent donc le planning elles aussi, dès lors que le compte Google est connecté à
+       l'appareil. Nous n'avons pas pu l'essayer sur un Samsung, faute d'en avoir un sous
+       la main.</p>
+  </div>
+
+  <h3>Si vous n'avez pas d'ordinateur sous la main</h3>
+  <p>Il existe une voie gratuite qui se fait entièrement depuis le téléphone, sans rien
+     installer. Elle demande un peu de patience, parce que l'écran est petit. Nous ne vous
+     proposons aucune application à acheter, et il n'en existe pas de gratuite et sûre qui
+     fasse ce travail sur le Play Store.</p>
+  <ol class="pas">
+    <li>
+      <p>Dans Chrome sur le téléphone, ouvrez <strong>calendar.google.com</strong>, touchez
+         les trois points en haut à droite, puis cochez
+         <strong>Site pour ordinateur</strong>.</p>
+      <figure class="sch petit">
+        <svg viewBox="0 0 200 300" role="img" aria-label="Schéma du menu de Chrome sur Android : la ligne Site pour ordinateur est entourée, sa case à cocher à droite">
+          <rect class="cadre" x="4" y="4" width="192" height="292" rx="18"/>
+          <rect class="creux" x="80" y="12" width="40" height="5" rx="2.5"/>
+          <rect class="creux" x="18" y="30" width="140" height="18" rx="9"/>
+          <text class="mot mono" x="26" y="43">calendar.google.com</text>
+          <circle cx="174" cy="35" r="1.8" fill="var(--encre)"/>
+          <circle cx="174" cy="41" r="1.8" fill="var(--encre)"/>
+          <circle cx="174" cy="47" r="1.8" fill="var(--encre)"/>
+          <rect class="panneau" x="58" y="56" width="128" height="166" rx="7"/>
+          <text class="mot" x="70" y="78">Nouvel onglet</text>
+          <text class="mot" x="70" y="104">Favoris</text>
+          <text class="mot" x="70" y="130">Historique</text>
+          <rect class="doux" x="62" y="142" width="120" height="28" rx="4"/>
+          <text class="mot gras" x="70" y="153">Site pour</text>
+          <text class="mot gras" x="70" y="166">ordinateur</text>
+          <rect x="162" y="149" width="13" height="13" rx="2" class="plein"/>
+          <path d="M165 156 l3.2 3.4 L172.5 152" stroke="var(--sur-teinte)" stroke-width="2"
+                fill="none" stroke-linecap="round"/>
+          <rect class="vise" x="60" y="140" width="124" height="32" rx="6"/>
+          <text class="mot" x="70" y="196">Paramètres</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>La page se recharge dans sa version d'ordinateur, en tout petit. Tournez le
+         téléphone en paysage, puis écartez deux doigts pour zoomer sur la colonne de
+         gauche. Le titre <strong>Autres agendas</strong> et son signe plus sont là, au
+         même endroit que sur un vrai écran.</p>
+    </li>
+    <li>
+      <p>Suivez les étapes 2 à 5 de la marche à suivre Google, juste au-dessus. Le planning
+         rejoint votre compte, exactement comme s'il avait été ajouté depuis un
+         ordinateur.</p>
+    </li>
+    <li>
+      <p>Revenez dans l'application Agenda et cochez le planning, comme à l'étape 3 de
+         cette section.</p>
+    </li>
+  </ol>
+  <div class="note">
+    <p>Cette voie dépend de la façon dont Google sert sa page aux téléphones, et nous
+       n'avons pas pu l'essayer faute d'appareil Android. Les guides publics s'accordent
+       sur le principe et divergent sur sa fiabilité, l'un d'eux signalant que la version
+       pour téléphone revient parfois d'elle-même. Si elle vous résiste, dix minutes sur
+       n'importe quel ordinateur règlent la question pour l'année, celui d'un camarade,
+       d'une salle de l'INSPÉ ou d'une bibliothèque. Sur un ordinateur partagé, pensez à
+       vous déconnecter de votre compte Google en partant : l'abonnement, lui, reste
+       attaché à votre compte et vous suit.</p>
+  </div>
+</section>
+
+<!-- ===================== IPHONE ===================== -->
+<section class="bloc" id="iphone">
+  <p class="rang">Marche à suivre</p>
+  <h2>iPhone, iPad ou Mac</h2>
+  <p>Ici tout se fait depuis l'appareil, dans l'application Calendrier d'Apple. Si vous
+     utilisez l'application Google Agenda sur votre iPhone, c'est la marche à suivre
+     Google qu'il vous faut, depuis un ordinateur.</p>
+
+  <a class="raccourci" id="vers-apple"
+     href="webcal://jeremyh974.github.io/planning-pif-exfa/cours-et-travaux.ics">Ouvrir
+     directement la fenêtre d'abonnement</a>
+  <p>Ce bouton demande au téléphone d'ouvrir son application Calendrier avec l'adresse
+     déjà remplie. Selon l'endroit d'où vous lisez cette page, il peut rester sans effet.
+     La marche à suivre ci-dessous aboutit au même résultat.</p>
+
+  <ol class="pas">
+    <li>
+      <p>Copiez l'adresse, avec le bouton ci-dessous.</p>
+      <div class="boite-adresse">
+        <label for="adr-2">Adresse à copier</label>
+        <div class="ligne">
+          <input type="text" class="champ-adresse" id="adr-2" readonly
+                 value="https://jeremyh974.github.io/planning-pif-exfa/cours-et-travaux.ics">
+          <button type="button" class="bouton-fort copier" data-champ="adr-2">Copier</button>
+        </div>
+        <p class="quel-cal">Vous ajoutez le calendrier
+           <strong>M2 PIF-EXFA : cours et travaux</strong>.</p>
+        <p class="etat" aria-live="polite" id="etat-2"></p>
+      </div>
+    </li>
+    <li>
+      <p>Ouvrez l'application <strong>Calendrier</strong> et touchez le bouton
+         <strong>Calendriers</strong>. Il est en haut de l'écran sur iOS 26, au bas de
+         l'écran sur les versions précédentes.</p>
+      <figure class="sch petit">
+        <svg viewBox="0 0 200 300" role="img" aria-label="Schéma de l'application Calendrier : le bouton Calendriers est entouré en haut pour iOS 26 et en bas pour les versions précédentes">
+          <rect class="cadre" x="4" y="4" width="192" height="292" rx="18"/>
+          <rect class="creux" x="80" y="12" width="40" height="5" rx="2.5"/>
+          <text class="mot gras" x="20" y="44">Novembre</text>
+          <text class="mot petit" x="120" y="44">Calendriers</text>
+          <rect class="vise" x="112" y="30" width="72" height="22" rx="6"/>
+          <text class="mot petit" x="112" y="66">iOS 26</text>
+          <path class="ligne-fine" d="M14 78 H186"/>
+          <g class="creux">
+            <rect x="18" y="88" width="20" height="20" rx="3"/>
+            <rect x="44" y="88" width="20" height="20" rx="3"/>
+            <rect x="70" y="88" width="20" height="20" rx="3"/>
+            <rect x="96" y="88" width="20" height="20" rx="3"/>
+            <rect x="122" y="88" width="20" height="20" rx="3"/>
+            <rect x="148" y="88" width="20" height="20" rx="3"/>
+            <rect x="18" y="114" width="20" height="20" rx="3"/>
+            <rect x="44" y="114" width="20" height="20" rx="3"/>
+            <rect x="70" y="114" width="20" height="20" rx="3"/>
+            <rect x="96" y="114" width="20" height="20" rx="3"/>
+            <rect x="122" y="114" width="20" height="20" rx="3"/>
+            <rect x="148" y="114" width="20" height="20" rx="3"/>
+          </g>
+          <path class="ligne-fine" d="M14 240 H186"/>
+          <text class="mot petit" x="22" y="258">Aujourd'hui</text>
+          <text class="mot petit" x="86" y="258">Calendriers</text>
+          <text class="mot petit" x="150" y="258">Boîte</text>
+          <rect class="vise" x="78" y="244" width="66" height="22" rx="6"/>
+          <text class="mot petit" x="78" y="282">iOS 18 et avant</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Touchez <strong>Nouv. calendrier</strong>, puis
+         <strong>Ajouter un calendrier avec abonnement</strong>. Sur iOS 18 et avant, les
+         libellés sont <strong>Ajouter un calendrier</strong> puis
+         <strong>Ajouter un calendrier d'abonnement</strong>.</p>
+      <figure class="sch petit">
+        <svg viewBox="0 0 200 260" role="img" aria-label="Schéma du menu : la ligne Ajouter un calendrier avec abonnement est entourée">
+          <rect class="cadre" x="4" y="4" width="192" height="252" rx="18"/>
+          <text class="mot gras" x="20" y="34">Calendriers</text>
+          <path class="ligne-fine" d="M14 46 H186"/>
+          <rect class="panneau" x="14" y="58" width="172" height="150" rx="8"/>
+          <text class="mot" x="26" y="82">Nouveau calendrier</text>
+          <rect class="doux" x="18" y="96" width="164" height="40" rx="4"/>
+          <text class="mot gras" x="26" y="112">Ajouter un calendrier</text>
+          <text class="mot gras" x="26" y="128">avec abonnement</text>
+          <rect class="vise" x="16" y="94" width="168" height="44" rx="6"/>
+          <text class="mot" x="26" y="160">Ajouter un calendrier</text>
+          <text class="mot" x="26" y="174">de jours fériés</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Collez l'adresse, puis touchez <strong>S'abonner</strong>.</p>
+      <figure class="sch petit">
+        <svg viewBox="0 0 200 180" role="img" aria-label="Schéma de la fenêtre d'abonnement : le champ contient l'adresse et le bouton S'abonner est entouré">
+          <rect class="cadre" x="4" y="4" width="192" height="172" rx="14"/>
+          <text class="mot gras" x="20" y="34">S'abonner à un calendrier</text>
+          <rect class="creux" x="18" y="52" width="164" height="26" rx="4"/>
+          <text class="mot mono" x="24" y="68">https://…/cours-et-travaux.ics</text>
+          <rect class="plein" x="108" y="100" width="74" height="30" rx="5"/>
+          <text class="mot pose gras" x="124" y="119">S'abonner</text>
+          <rect class="vise" x="104" y="96" width="82" height="38" rx="7"/>
+          <text class="mot petit" x="20" y="120">Annuler</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Donnez-lui un nom si celui qui est proposé ne vous plaît pas, choisissez une
+         couleur, laissez le compte sur <strong>iCloud</strong> pour que le planning suive
+         sur vos autres appareils, et touchez <strong>Terminé</strong>. Sur iOS 18 et
+         avant, le bouton s'appelle <strong>Ajouter</strong>.</p>
+    </li>
+  </ol>
+
+  <h3>Sur un Mac</h3>
+  <p>Dans Calendrier, ouvrez le menu <strong>Fichier</strong> puis
+     <strong>Nouvel abonnement à un calendrier</strong>. Collez l'adresse, cliquez sur
+     <strong>S'abonner</strong>, laissez l'emplacement sur iCloud, et validez. Avec le
+     même identifiant Apple sur les deux appareils, l'ajout fait d'un côté apparaît de
+     l'autre.</p>
+
+  <h3>Si ça n'a pas marché</h3>
+  <p class="panne"><span class="signe">Le bouton d'ouverture directe ne fait rien.</span>
+     Il demande au système d'ouvrir une application, ce que certains cadres de lecture
+     interdisent. Passez par la marche à suivre, qui ne dépend de rien.</p>
+  <p class="panne"><span class="signe">Le calendrier apparaît puis reste vide.</span>
+     Vérifiez dans Réglages, à la rubrique Calendrier, que le compte iCloud est bien
+     activé pour les calendriers, puis rouvrez l'application.</p>
+</section>
+
+<!-- ===================== OUTLOOK ===================== -->
+<section class="bloc" id="outlook">
+  <p class="rang">Marche à suivre</p>
+  <h2>Outlook, celui de l'université ou le vôtre</h2>
+  <p>Cette voie est la plus rapide des quatre à voir arriver une correction. Microsoft
+     annonce une relecture toutes les trois heures environ pour un compte personnel, et
+     toutes les six heures pour la version professionnelle, en prévenant qu'une mise à
+     jour peut dépasser vingt-quatre heures.</p>
+
+  <ol class="pas">
+    <li>
+      <p>Ouvrez Outlook sur le web et cliquez sur l'icône du <strong>Calendrier</strong>,
+         dans la colonne de gauche. Puis cliquez sur
+         <strong>Ajouter un calendrier</strong>.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 180" role="img" aria-label="Schéma d'Outlook sur le web : l'icône du calendrier et le bouton Ajouter un calendrier sont entourés">
+          <rect class="cadre" x="2" y="2" width="356" height="176" rx="9"/>
+          <rect class="panneau" x="2" y="2" width="42" height="176"/>
+          <rect class="creux" x="12" y="18" width="22" height="22" rx="4"/>
+          <rect class="doux" x="12" y="50" width="22" height="22" rx="4"/>
+          <rect class="vise" x="8" y="46" width="30" height="30" rx="7"/>
+          <rect class="creux" x="12" y="82" width="22" height="22" rx="4"/>
+          <rect class="plein" x="58" y="18" width="120" height="28" rx="5"/>
+          <text class="mot pose gras" x="70" y="36">Ajouter un calendrier</text>
+          <rect class="vise" x="54" y="14" width="128" height="36" rx="7"/>
+          <text class="mot gras" x="58" y="76">Vos calendriers</text>
+          <rect class="creux" x="58" y="86" width="90" height="7" rx="3"/>
+          <rect class="creux" x="58" y="100" width="70" height="7" rx="3"/>
+          <path class="ligne-fine" d="M196 2 V178 M248 2 V178 M300 2 V178"/>
+          <path class="ligne-fine" d="M196 58 H358 M196 98 H358 M196 138 H358"/>
+          <rect class="doux" x="199" y="60" width="46" height="34" rx="3"/>
+          <rect class="doux" x="251" y="100" width="46" height="30" rx="3"/>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Dans la fenêtre qui s'ouvre, choisissez
+         <strong>S'abonner à partir du web</strong>.</p>
+      <figure class="sch large">
+        <svg viewBox="0 0 360 180" role="img" aria-label="Schéma de la fenêtre Ajouter un calendrier : la ligne S'abonner à partir du web est entourée">
+          <rect class="cadre" x="2" y="2" width="356" height="176" rx="9"/>
+          <text class="mot gras" x="20" y="28">Ajouter un calendrier</text>
+          <path class="ligne-fine" d="M14 40 H346"/>
+          <rect class="panneau" x="14" y="50" width="132" height="116" rx="6"/>
+          <text class="mot" x="26" y="72">Recommandé</text>
+          <text class="mot" x="26" y="96">Créer un calendrier</text>
+          <rect class="doux" x="18" y="108" width="124" height="26" rx="4"/>
+          <text class="mot gras" x="26" y="118">S'abonner à</text>
+          <text class="mot gras" x="26" y="130">partir du web</text>
+          <rect class="vise" x="16" y="106" width="128" height="30" rx="6"/>
+          <text class="mot" x="26" y="154">Jours fériés</text>
+          <text class="mot petit" x="162" y="68">Lien vers le calendrier</text>
+          <rect class="creux" x="162" y="76" width="180" height="26" rx="4"/>
+          <text class="mot mono" x="168" y="92">https://…/cours-et-travaux.ics</text>
+          <rect class="plein" x="162" y="118" width="76" height="28" rx="5"/>
+          <text class="mot pose gras" x="184" y="136">Importer</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <p>Collez l'adresse, puis cliquez sur <strong>Importer</strong>. Le mot est
+         trompeur. Microsoft s'en sert pour valider l'abonnement, et le calendrier reste
+         bien relié au fichier publié.</p>
+      <div class="boite-adresse">
+        <label for="adr-3">Adresse à coller</label>
+        <div class="ligne">
+          <input type="text" class="champ-adresse" id="adr-3" readonly
+                 value="https://jeremyh974.github.io/planning-pif-exfa/cours-et-travaux.ics">
+          <button type="button" class="bouton-fort copier" data-champ="adr-3">Copier</button>
+        </div>
+        <p class="quel-cal">Vous ajoutez le calendrier
+           <strong>M2 PIF-EXFA : cours et travaux</strong>.</p>
+        <p class="etat" aria-live="polite" id="etat-3"></p>
+      </div>
+    </li>
+    <li>
+      <p>Le planning apparaît dans la colonne de gauche, sous
+         <strong>Autres calendriers</strong>, et vous pouvez le masquer en décochant son
+         nom.</p>
+    </li>
+  </ol>
+
+  <p>Les deux boutons de la page du planning ouvrent cet écran avec l'adresse et le nom
+     déjà remplis, l'un pour le compte de l'université, l'autre pour un compte personnel.
+     Essayez-les d'abord, cette marche à suivre est là pour le jour où ils cesseront de
+     fonctionner.</p>
+</section>
+
+<!-- ===================== APRES ===================== -->
+<section class="bloc" id="apres">
+  <p class="rang">Une fois que c'est fait</p>
+  <h2>Ce que vous allez voir</h2>
+  <p>Le planning arrive dans un calendrier à part, nommé M2 PIF-EXFA. Vos rendez-vous
+     personnels et professionnels ne sont pas touchés, et vous pouvez faire disparaître le
+     planning d'un seul clic en décochant son nom, puis le faire revenir de la même
+     façon.</p>
+  <p>Chaque intitulé commence par M2, pour que vos cours se repèrent au premier coup
+     d'œil au milieu du reste. Les événements sont marqués comme vous laissant
+     disponible, donc ils ne vous font pas passer pour occupée aux yeux de ceux qui
+     consultent vos disponibilités.</p>
+  <p>Les travaux dont le fichier de l'université ne donne que la semaine occupent la
+     semaine entière, sur la journée entière. Vous verrez une barre qui traverse les sept
+     jours, et son intitulé dit que le jour n'est pas précisé. Le fichier ne dit pas quel
+     jour il faut rendre, et nous préférons une barre un peu encombrante à une fausse date
+     qui aurait l'air sûre.</p>
+  <h3>Combien de temps avant qu'une correction arrive</h3>
+  <p>Deux attentes s'ajoutent. Le robot relit le fichier de l'université à six heures,
+     midi et dix-huit heures, du lundi au vendredi. Votre agenda relit ensuite le
+     calendrier à son propre rythme, long chez Google, où il faut compter jusqu'à une
+     journée. En semaine, comptez une trentaine d'heures au pire entre la correction faite
+     par l'université et son apparition chez vous. Une modification du vendredi soir
+     n'arrive qu'au début de la semaine suivante, le robot ne travaillant pas le week-end.
+     En cas de doute sur une échéance, <a href="./">la page du planning</a> est la
+     référence.</p>
+  <h3>Pour s'en aller</h3>
+  <p>Un abonnement se retire sans rien casser. Chez Google, le menu des trois points à
+     côté du nom du calendrier propose de s'en désabonner. Sur iPhone, un appui long sur
+     le nom permet de le supprimer. Dans Outlook, le même menu porte la commande de
+     suppression. Rien de tout cela ne touche à vos autres rendez-vous.</p>
+</section>
+
+<section class="bloc" id="sources">
+  <p class="rang">Honnêteté</p>
+  <h2>D'où viennent ces indications</h2>
+  <p>Le texte de chaque bouton cité ici est celui que les éditeurs écrivent dans leurs
+     propres pages d'aide, relues le 30 octobre 2026. Les libellés changent parfois d'une
+     version à l'autre, et le plus souvent ils bougent peu.</p>
+  <p>Les images sont des schémas dessinés, pas des captures d'écran. Photographier ces
+     écrans demanderait d'entrer dans un compte Google, Apple ou Microsoft, ce que nous
+     n'avons pas à faire avec les identifiants de quelqu'un. Les schémas gardent la place
+     des éléments et le texte exact des boutons, en laissant tomber le détail graphique.
+     Si un écran ne ressemble pas tout à fait au dessin, cherchez les mots, ils sont
+     justes.</p>
+  <p>Deux points n'ont pas pu être vérifiés depuis notre poste de travail, et ils sont
+     signalés à l'endroit où ils apparaissent. Le mode bureau du navigateur sur un
+     téléphone Android, faute d'appareil Android. L'affichage du planning dans un agenda
+     préinstallé comme celui de Samsung, pour la même raison.</p>
+  <p>Cette page s'imprime proprement, si vous préférez l'avoir sous les yeux pendant la
+     manipulation.</p>
+  <ul class="sources">
+    <li>Google, aide de Google Agenda, ajouter un agenda à partir de l'URL et
+      impossibilité de s'abonner depuis l'application mobile.
+      <a href="https://support.google.com/calendar/answer/37100?hl=fr">support.google.com/calendar/answer/37100</a></li>
+    <li>Apple, assistance, s'abonner à un calendrier sur iPhone, iPad et Mac, avec les
+      libellés d'iOS 26 et ceux d'iOS 18.
+      <a href="https://support.apple.com/fr-fr/102301">support.apple.com/fr-fr/102301</a></li>
+    <li>Microsoft, assistance Outlook, importer un calendrier ou s'y abonner, et les
+      fréquences de relecture annoncées.
+      <a href="https://support.microsoft.com/fr-fr/office/importer-ou-s-abonner-%C3%A0-un-calendrier-dans-outlook-com-ou-outlook-sur-le-web-cff1429c-5af6-41ec-a5b4-74f2c278e98c">support.microsoft.com</a></li>
+    <li>Pour le téléphone seul, aucune source officielle n'existe. Le mode bureau du
+      navigateur est décrit par plusieurs guides publics, qui s'accordent sur le chemin et
+      divergent sur sa fiabilité. Nous avons cherché une application gratuite qui ferait
+      ce travail sur le Play Store, et nous n'en avons pas trouvé.</li>
+    <li>Les choix techniques du calendrier lui-même, et ce qu'ils coûtent, sont expliqués
+      dans la note du projet, <code>dossier/agenda-abonnement.md</code>.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Page d'aide du planning M2 PIF-EXFA. <a href="./">Retour au planning</a></p>
+  <!-- Le formulaire de retours a vecu ici, en dixieme section. Il a sa page :
+       celle-ci s'appelle « Ajouter le planning a votre agenda » et n'a pas a
+       en faire deux.
+
+       Le renvoi vers cette page porte les memes trois voies que le pied du
+       planning, et le meme motif : la question est dans les boutons, pas dans
+       une phrase a laquelle on repond « non » sans la lire. La nature voyage
+       dans l'adresse, et dire.html la pose dans son menu en arrivant. -->
+<div class="retours-renvoi">
+  <p class="retours-renvoi-appel">Cette marche à suivre s'améliore avec ce que vous
+     en dites.</p>
+  <p class="retours-renvoi-choix">
+    <a class="retours-renvoi-fort" href="dire.html?nature=idee">Proposer une idée</a>
+    <a href="dire.html?nature=gene">Signaler une étape qui bloque</a>
+    <a href="dire.html">Dire autre chose</a>
+  </p>
+  <p class="retours-renvoi-note">Deux lignes suffisent. Aucun compte à créer, et vous
+     pouvez rester anonyme : c'est lu par la personne qui tient cette page.</p>
+</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var BASE = "https://jeremyh974.github.io/planning-pif-exfa/";
+  var CALENDRIERS = ["cours", "travaux", "cours-et-travaux"];
+  // Les noms que portent les fichiers eux-memes. La page nomme ce qu'elle
+  // fait ajouter, plutot que de laisser deviner depuis une adresse dont un
+  // telephone ne montre que le debut.
+  var LIBELLES = {
+    "cours": "M2 PIF-EXFA : cours",
+    "travaux": "M2 PIF-EXFA : travaux à rendre",
+    "cours-et-travaux": "M2 PIF-EXFA : cours et travaux"
+  };
+  var choisi = "cours-et-travaux";
+
+  function majAdresses() {
+    var adresse = BASE + choisi + ".ics";
+    var champs = document.querySelectorAll(".champ-adresse");
+    for (var i = 0; i < champs.length; i++) { champs[i].value = adresse; }
+    var noms = document.querySelectorAll(".quel-cal strong");
+    for (var j = 0; j < noms.length; j++) { noms[j].textContent = LIBELLES[choisi]; }
+    var google = document.getElementById("vers-google");
+    if (google) {
+      // Forme verifiee a la main, non documentee par Google : le parametre cid
+      // attend une adresse webcal.
+      google.href = "https://calendar.google.com/calendar/r?cid=" +
+        encodeURIComponent(adresse.replace(/^https:/, "webcal:"));
+    }
+    var apple = document.getElementById("vers-apple");
+    if (apple) { apple.href = adresse.replace(/^https:/, "webcal:"); }
+  }
+
+  function choisit(nom) {
+    choisi = nom;
+    CALENDRIERS.forEach(function (calendrier) {
+      var bouton = document.getElementById("ics-" + calendrier);
+      if (!bouton) { return; }
+      bouton.setAttribute("aria-checked", String(calendrier === nom));
+      bouton.tabIndex = calendrier === nom ? 0 : -1;
+    });
+    majAdresses();
+  }
+
+  CALENDRIERS.forEach(function (calendrier, rang) {
+    var bouton = document.getElementById("ics-" + calendrier);
+    if (!bouton) { return; }
+    bouton.addEventListener("click", function () { choisit(calendrier); });
+    bouton.addEventListener("keydown", function (evenement) {
+      var pas = evenement.key === "ArrowRight" || evenement.key === "ArrowDown" ? 1
+              : evenement.key === "ArrowLeft" || evenement.key === "ArrowUp" ? -1 : 0;
+      if (!pas) { return; }
+      evenement.preventDefault();
+      var suivant = CALENDRIERS[(rang + pas + CALENDRIERS.length) % CALENDRIERS.length];
+      choisit(suivant);
+      document.getElementById("ics-" + suivant).focus();
+    });
+  });
+
+  // La copie dans le presse-papier echoue dans certains cadres de lecture. On
+  // le dit, et on selectionne le texte pour que le raccourci clavier reste
+  // possible, plutot que de laisser croire que c'est fait.
+  var boutons = document.querySelectorAll(".copier");
+  for (var i = 0; i < boutons.length; i++) {
+    boutons[i].addEventListener("click", function () {
+      var champ = document.getElementById(this.getAttribute("data-champ"));
+      var etat = document.getElementById(champ.id.replace("adr-", "etat-"));
+      function dit(message) { if (etat) { etat.textContent = message; } }
+      champ.focus();
+      champ.setSelectionRange(0, champ.value.length);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(champ.value).then(function () {
+          dit("Adresse copiée. Collez-la dans votre agenda.");
+        }, function () {
+          dit("La copie automatique est refusée ici. L'adresse est sélectionnée, faites Ctrl+C.");
+        });
+      } else {
+        dit("L'adresse est sélectionnée, faites Ctrl+C pour la copier.");
+      }
+    });
+  }
+
+  // Un coup de main, pas un verdict : la detection se trompe parfois, donc elle
+  // propose et les quatre marches a suivre restent toutes accessibles.
+  var ua = navigator.userAgent || "";
+  var bloc = document.getElementById("appareil-detecte");
+  var texte = document.getElementById("texte-detecte");
+  var titre = document.getElementById("titre-detecte");
+  var devine = null;
+  if (/Android/i.test(ua)) {
+    devine = ["Vous lisez depuis un téléphone Android",
+      "L'ajout ne peut pas se faire ici, l'application Agenda de Google ne sait pas " +
+      "s'abonner par adresse. Suivez la marche à suivre Android, qui explique le détour " +
+      "par un ordinateur et ce qu'il faut vérifier ensuite sur le téléphone.",
+      "#android", "Aller à la marche à suivre Android"];
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    devine = ["Vous lisez depuis un appareil Apple",
+      "Tout peut se faire ici même, dans l'application Calendrier d'Apple. Si vous " +
+      "utilisez plutôt l'application Google Agenda, il vous faudra un ordinateur.",
+      "#iphone", "Aller à la marche à suivre iPhone"];
+  }
+  if (devine && bloc && texte && titre) {
+    titre.textContent = devine[0];
+    texte.innerHTML = devine[1] + ' <a href="' + devine[2] + '">' + devine[3] + "</a>.";
+    bloc.hidden = false;
+  }
+
+  majAdresses();
+}());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Cette page reprend le planning interne d'une promotion de l'INSPÉ de Limoges.
+# Elle doit rester accessible à qui en connaît l'adresse, et à personne d'autre.
+# Le fichier d'origine de l'université est lui-même partagé par lien, sans être
+# référencé : on ne va pas plus loin que ce niveau d'exposition.
+User-agent: *
+Disallow: /

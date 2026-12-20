@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mesure PRF, planning PIF-EXFA</title>
+
+<!-- CETTE PAGE EST UN INSTRUMENT, PAS UNE PAGE DU PLANNING.
+
+     Elle repond a une seule question, posee par la section 7 de
+     dossier/synchro-appareils.md : l'extension PRF rend-elle LA MEME valeur sur
+     deux appareils qui partagent la meme passkey synchronisee ? Personne ne le
+     garantit (ni Apple, ni Google, ni Microsoft, ni le W3C) et un fil du
+     forum developpeurs d'Apple rapporte le contraire en flux hybride.
+
+     Ce que couterait l'hypothese fausse est le pire des cas, parce que rien ne
+     leverait : le second appareil deriverait une autre cle, chercherait un
+     coffre a une autre adresse, recevrait un 404 qui ressemble trait pour trait
+     a « vous n'avez encore rien synchronise », et deposerait son etat dans un
+     second coffre. Deux appareils, deux coffres, aucune erreur, et une personne
+     a qui l'on avait promis que ses cases suivraient. D'ou cette mesure, avant
+     de livrer le bouton a qui que ce soit.
+
+     POURQUOI ELLE EST DANS app/, QUI EST PUBLIE. Ce n'est pas un confort. La
+     valeur rendue par PRF est liee au domaine de la passkey, le « Relying Party
+     ID », qui vaut ici jeremyh974.github.io. Mesuree depuis une autre adresse,
+     elle porterait sur une autre passkey et ne dirait rien de celle du
+     planning. Et WebAuthn exige un contexte securise : http://192.168.x.x sur
+     un telephone n'en est pas un, donc servir cette page sur le reseau local ne
+     marche pas non plus. Le seul endroit ou la mesure a un sens est le site
+     lui-meme.
+
+     Elle ne porte aucun lien depuis le planning, elle est en noindex, et elle
+     peut etre supprimee le jour ou la mesure est faite et consignee.
+
+     CE QU'ELLE N'AFFICHE JAMAIS : la valeur PRF elle-meme. Elle en affiche
+     l'empreinte SHA-256, ce qui repond exactement a la meme question (deux
+     empreintes egales valent deux valeurs egales) sans montrer a l'ecran un
+     secret de trente-deux octets. -->
+
+<style>
+:root {
+  --fond: #fbfaf8; --encre: #1b1f27; --tenue: #5a6372; --trait: #d9d5cd;
+  --surface: #fff; --accent: #2b5fa8; --bon: #1c6b45; --mauvais: #9d2b2b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #11141a; --encre: #e8eaef; --tenue: #98a1b2; --trait: #2b313c;
+    --surface: #171b23; --accent: #7ba6e8; --bon: #5fc795; --mauvais: #f07f7f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 1.5rem 1rem 4rem; background: var(--fond); color: var(--encre);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 44rem; margin: 0 auto; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 .25rem; }
+h2 {
+  font-size: .82rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--tenue); border-bottom: 1px solid var(--trait);
+  padding-bottom: .35rem; margin: 2.25rem 0 .9rem;
+}
+p { margin: .7rem 0; }
+.chapeau { color: var(--tenue); }
+.carte {
+  background: var(--surface); border: 1px solid var(--trait);
+  border-radius: .6rem; padding: 1rem 1.1rem; margin: .9rem 0;
+}
+button {
+  font: inherit; font-size: .95rem; padding: .55rem 1rem; border-radius: .4rem;
+  border: 1px solid var(--trait); background: var(--surface); color: var(--encre);
+  cursor: pointer; margin: .35rem .4rem .35rem 0;
+}
+button.fort { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button[disabled] { opacity: .5; cursor: default; }
+code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.empreinte {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 1.6rem; letter-spacing: .06em; font-weight: 600;
+  word-break: break-all; line-height: 1.35; margin: .4rem 0;
+}
+.complet { font-size: .8rem; color: var(--tenue); word-break: break-all; }
+.etat { font-size: .92rem; color: var(--tenue); min-height: 1.4em; }
+.bon { color: var(--bon); } .mauvais { color: var(--mauvais); }
+ol { padding-left: 1.3rem; } li { margin: .45rem 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; margin: .5rem 0 0; font-size: .88rem; }
+dt { color: var(--tenue); } dd { margin: 0; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Mesure de la valeur PRF</h1>
+<p class="chapeau">Cette page sert à répondre à une seule question, avant que la
+   synchronisation par passkey soit proposée à qui que ce soit&#8239;: deux appareils
+   qui partagent la même passkey en tirent-ils <strong>la même valeur</strong>&#8239;?</p>
+
+<div class="carte">
+  <p style="margin-top:0">Si les deux valeurs diffèrent, cette voie échoue
+     <strong>en silence</strong>. Le second appareil ne verrait aucune erreur&#8239;: il
+     dériverait une autre clé, chercherait un dépôt à une autre adresse, recevrait un
+     «&#8239;rien ici&#8239;» impossible à distinguer d'un premier usage, et repartirait avec
+     son propre dépôt. Deux appareils, deux dépôts, aucun message, et des cases qui ne
+     suivent pas.</p>
+  <p style="margin-bottom:0">C'est pourquoi la mesure précède la livraison du bouton, et
+     non l'inverse.</p>
+</div>
+
+<h2>Marche à suivre</h2>
+<ol>
+  <li>Sur le <strong>premier</strong> appareil&#8239;: créez la passkey d'essai, puis mesurez.</li>
+  <li>Attendez que votre gestionnaire de mots de passe l'ait synchronisée (iCloud,
+      Google ou Microsoft selon l'appareil). Comptez une minute.</li>
+  <li>Sur le <strong>second</strong> appareil, ouvrez cette même adresse et mesurez.
+      Ne recréez pas de passkey.</li>
+  <li>Comparez les deux empreintes à l'œil. Elles font seize caractères.</li>
+</ol>
+<p>Notez au passage ce que répond chaque appareil, et son navigateur&#8239;: la page les
+   affiche sous le résultat. Sous Windows, PRF demande la mise à jour KB5077181 et
+   Chrome ou Edge 147 au moins : la version 146 sait vérifier une passkey mais pas en
+   créer une avec cette extension.</p>
+
+<h2>Mesurer</h2>
+<div class="carte">
+  <button type="button" id="creer">Créer la passkey d'essai</button>
+  <button type="button" id="mesurer" class="fort">Mesurer sur cet appareil</button>
+  <p class="etat" id="etat">Prêt.</p>
+</div>
+
+<div class="carte" id="resultat" hidden>
+  <p style="margin-top:0"><strong>Empreinte de cette valeur, sur cet appareil</strong></p>
+  <p class="empreinte" id="empreinte"></p>
+  <p class="complet" id="complet"></p>
+  <dl>
+    <dt>Sel</dt><dd class="mono" id="vu-sel"></dd>
+    <dt>Domaine</dt><dd class="mono" id="vu-domaine"></dd>
+    <dt>Appareil</dt><dd id="vu-appareil"></dd>
+    <dt>Relevé le</dt><dd id="vu-date"></dd>
+  </dl>
+  <p style="margin-bottom:0"><button type="button" id="copier">Copier ce relevé</button></p>
+</div>
+
+<h2>Cette page dit-elle la vérité&#8239;?</h2>
+<p>Elle refait la cérémonie WebAuthn à l'identique de <code>socle/appairage.js</code>
+   plutôt que d'appeler le module, qui ne rend pas la valeur brute. Deux copies peuvent
+   diverger, et une mesure faite sur une cérémonie qui n'est plus celle du planning ne
+   vaudrait rien. Le bouton ci-dessous va chercher la page du planning et vérifie que le
+   sel et les paramètres qui comptent y sont bien les mêmes.</p>
+<div class="carte">
+  <button type="button" id="verifier">Vérifier que cette page n'a pas dérivé</button>
+  <p class="etat" id="etat-verif">Non vérifié. Le contrôle télécharge la page du
+     planning, environ 500 ko.</p>
+</div>
+
+<h2>Ensuite</h2>
+<p><strong>Si les deux empreintes sont identiques</strong>, la voie par passkey tient, et
+   le bouton peut être livré avec son garde-fou. Consignez les deux relevés dans la
+   section 7 de <code>dossier/synchro-appareils.md</code>.</p>
+<p><strong>Si elles diffèrent</strong>, la voie est à abandonner, pas à corriger&#8239;:
+   le code à scanner reste le seul chemin dont on sache qu'il fonctionne, et lui
+   transporte la clé elle-même, donc l'égalité y est acquise par construction.</p>
+<p class="chapeau">La passkey créée par cette page s'appelle «&#8239;Mesure PRF&#8239;» dans
+   votre gestionnaire. Elle ne sert à rien d'autre et peut être supprimée une fois la
+   mesure consignée. Cette page aussi.</p>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* LA CEREMONIE. Copie conforme de secretPasskey, dans socle/appairage.js.
+     Toute divergence rendrait la mesure fausse sans que rien ne le dise : le
+     bouton « verifier » plus bas est la pour ca. */
+  var SEL_PRF = "planning-pif-exfa/prf/v1";
+
+  function octetsAleatoires(n) {
+    var o = new Uint8Array(n);
+    crypto.getRandomValues(o);
+    return o;
+  }
+
+  function enHexa(octets) {
+    var s = "";
+    for (var i = 0; i < octets.length; i++) {
+      s += (octets[i] < 16 ? "0" : "") + octets[i].toString(16);
+    }
+    return s;
+  }
+
+  function lis() {
+    var sel = new TextEncoder().encode(SEL_PRF);
+    return navigator.credentials.get({
+      publicKey: {
+        challenge: octetsAleatoires(32),
+        userVerification: "preferred",
+        extensions: { prf: { eval: { first: sel } } }
+      }
+    }).then(function (preuve) {
+      var ext = preuve.getClientExtensionResults();
+      if (!ext || !ext.prf || !ext.prf.results || !ext.prf.results.first) {
+        throw new Error("cet appareil ne sait pas dériver de clé depuis une passkey");
+      }
+      return new Uint8Array(ext.prf.results.first);
+    });
+  }
+
+  function cree() {
+    // Le nom differe de celui du planning, volontairement : cette passkey-ci est
+    // jetable et doit se reconnaitre dans le gestionnaire. Le nom n'entre pas
+    // dans la valeur PRF, qui depend de la cle et du sel, donc la mesure reste
+    // celle de la vraie ceremonie.
+    return navigator.credentials.create({
+      publicKey: {
+        challenge: octetsAleatoires(32),
+        rp: { name: "Planning M2 PIF-EXFA" },
+        user: {
+          id: octetsAleatoires(16),
+          name: "mesure-prf",
+          displayName: "Mesure PRF"
+        },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: {
+          residentKey: "required",
+          userVerification: "preferred"
+        },
+        extensions: { prf: {} }
+      }
+    });
+  }
+
+  /* L'empreinte plutot que la valeur. Deux empreintes egales valent deux
+     valeurs egales, et c'est toute la question ; afficher les trente-deux
+     octets eux-memes mettrait un secret a l'ecran pour rien. */
+  function empreinte(octets) {
+    return crypto.subtle.digest("SHA-256", octets).then(function (sortie) {
+      return enHexa(new Uint8Array(sortie));
+    });
+  }
+
+  function groupe(hexa, combien) {
+    return (hexa.slice(0, combien).match(/.{1,4}/g) || []).join(" ");
+  }
+
+  var etat = document.getElementById("etat");
+  var boutons = [document.getElementById("creer"), document.getElementById("mesurer")];
+
+  function dit(texte, classe) {
+    etat.textContent = texte;
+    etat.className = "etat" + (classe ? " " + classe : "");
+  }
+
+  function occupe(oui) {
+    boutons.forEach(function (b) { b.disabled = oui; });
+  }
+
+  function expliqueEchec(erreur) {
+    var nom = erreur && erreur.name;
+    // Annuler le dialogue du systeme ne doit pas ressembler a une panne : c'est
+    // le cas le plus frequent, et la recette demande expressement que le bouton
+    // reste utilisable apres.
+    if (nom === "NotAllowedError") {
+      return "Le dialogue du système n'a pas abouti : annulé, ou expiré. "
+           + "Vous pouvez réessayer tout de suite.";
+    }
+    if (nom === "NotSupportedError" || nom === "SecurityError") {
+      return "Cet appareil ou ce navigateur refuse la demande (" + nom + "). "
+           + "Notez-le : c'est un résultat, pas un échec de la page.";
+    }
+    return String((erreur && erreur.message) || erreur);
+  }
+
+  function possible() {
+    if (!window.isSecureContext) {
+      dit("Cette page n'est pas servie en contexte sécurisé : WebAuthn n'existe pas ici. "
+        + "Ouvrez-la en https, sur le site lui-même.", "mauvais");
+      return false;
+    }
+    if (!window.PublicKeyCredential || !navigator.credentials) {
+      dit("Ce navigateur ne connaît pas les passkeys.", "mauvais");
+      return false;
+    }
+    return true;
+  }
+
+  document.getElementById("creer").addEventListener("click", function () {
+    if (!possible()) { return; }
+    occupe(true);
+    dit("Votre appareil va demander confirmation…");
+    cree().then(function () {
+      occupe(false);
+      dit("Passkey d'essai créée. Mesurez maintenant sur cet appareil, puis passez au "
+        + "second.", "bon");
+    }, function (e) {
+      occupe(false);
+      dit(expliqueEchec(e), "mauvais");
+    });
+  });
+
+  document.getElementById("mesurer").addEventListener("click", function () {
+    if (!possible()) { return; }
+    occupe(true);
+    dit("Votre appareil va demander confirmation…");
+    lis().then(empreinte).then(function (hexa) {
+      occupe(false);
+      dit("Mesure faite.", "bon");
+      document.getElementById("empreinte").textContent = groupe(hexa, 16);
+      document.getElementById("complet").textContent = "Empreinte complète : " + hexa;
+      document.getElementById("vu-sel").textContent = SEL_PRF;
+      document.getElementById("vu-domaine").textContent = location.hostname;
+      document.getElementById("vu-appareil").textContent = navigator.userAgent;
+      document.getElementById("vu-date").textContent = new Date().toISOString();
+      document.getElementById("resultat").hidden = false;
+    }, function (e) {
+      occupe(false);
+      dit(expliqueEchec(e), "mauvais");
+    });
+  });
+
+  document.getElementById("copier").addEventListener("click", function () {
+    var lignes = [
+      "Mesure PRF",
+      "empreinte : " + document.getElementById("complet").textContent.replace("Empreinte complète : ", ""),
+      "sel       : " + SEL_PRF,
+      "domaine   : " + location.hostname,
+      "appareil  : " + navigator.userAgent,
+      "le        : " + document.getElementById("vu-date").textContent
+    ].join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lignes).then(function () {
+        dit("Relevé copié.", "bon");
+      }, function () { dit("La copie a échoué, recopiez à la main.", "mauvais"); });
+      return;
+    }
+    dit("Ce navigateur ne sait pas copier tout seul, recopiez à la main.");
+  });
+
+  /* Le controle anti-derive. Il va chercher la page du planning, qui porte le
+     module injecte, et verifie que ce que cette page-ci emploie s'y trouve mot
+     pour mot. Ce n'est pas une preuve d'equivalence complete, c'est la detection
+     du seul accident probable, un sel ou un parametre change d'un cote. */
+  document.getElementById("verifier").addEventListener("click", function () {
+    var ligne = document.getElementById("etat-verif");
+    var bouton = document.getElementById("verifier");
+    var attendus = [
+      ['var SEL_PRF = "' + SEL_PRF + '"', "le sel"],
+      ['extensions: { prf: { eval: { first: sel } } }', "la lecture avec eval"],
+      ['residentKey: "required"', "la passkey découvrable"],
+      ['userVerification: "preferred"', "la vérification de l'utilisateur"],
+      ['extensions: { prf: {} }', "la création sans eval"]
+    ];
+    bouton.disabled = true;
+    ligne.className = "etat";
+    ligne.textContent = "Téléchargement de la page du planning…";
+    fetch("index.html", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) { throw new Error("la page du planning a répondu " + r.status); }
+      return r.text();
+    }).then(function (page) {
+      var manquants = attendus.filter(function (a) { return page.indexOf(a[0]) < 0; });
+      bouton.disabled = false;
+      if (!manquants.length) {
+        ligne.className = "etat bon";
+        ligne.textContent = "Les cinq points vérifiés sont identiques dans "
+          + "socle/appairage.js tel qu'il est posé dans le planning. La mesure porte "
+          + "bien sur la cérémonie du projet.";
+        return;
+      }
+      ligne.className = "etat mauvais";
+      ligne.textContent = "Cette page a dérivé du module : "
+        + manquants.map(function (a) { return a[1]; }).join(", ")
+        + " ne s'y retrouve pas. Ne vous fiez pas à la mesure tant que ce n'est pas repris.";
+    }, function (e) {
+      bouton.disabled = false;
+      ligne.className = "etat mauvais";
+      ligne.textContent = "Le contrôle n'a pas pu aboutir (" + String(e.message || e) + ").";
+    });
+  });
+
+  if (!window.isSecureContext) {
+    dit("Cette page n'est pas servie en contexte sécurisé : WebAuthn n'existe pas ici. "
+      + "La mesure n'a de sens que depuis le site lui-même, en https.", "mauvais");
+  } else if (!window.PublicKeyCredential) {
+    dit("Ce navigateur ne connaît pas les passkeys.", "mauvais");
+  }
+})();
+</script>
+</body>
+</html>
